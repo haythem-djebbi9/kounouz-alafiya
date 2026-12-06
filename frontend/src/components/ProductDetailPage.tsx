@@ -166,7 +166,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   const images = product.images.length > 0 ? product.images : [product.image];
 
   const parameters = analysis?.parameters ?? [];
-  const passedCount = parameters.filter((p) => PASSED.has(p.status)).length;
+  // Seuls les paramètres normés comptent : les profils descriptifs (sucres,
+  // pollens) n'ont pas de seuil, les compter ferait croire à un échec.
+  const normedParameters = parameters.filter((p) => p.status !== 'NOT_APPLICABLE');
+  const passedCount = normedParameters.filter((p) => PASSED.has(p.status)).length;
   const highlight: PublicLabParameter | undefined =
     HIGHLIGHT_KEYS.map((key) => parameters.find((p) => p.parameterKey === key && p.value)).find(Boolean) ??
     parameters.find((p) => p.value);
@@ -180,7 +183,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
   const whyPoints = [
     analysis && t('marketplace:productPage.why.lab', { lab: analysis.laboratory.name, date: formatDate(analysis.analysisDate) }),
-    parameters.length > 0 && t('marketplace:productPage.why.params', { passed: passedCount, total: parameters.length }),
+    normedParameters.length > 0 &&
+      t('marketplace:productPage.why.params', { passed: passedCount, total: normedParameters.length }),
     farmName && location && t('marketplace:productPage.why.farm', { farm: farmName, location }),
     product.batchCode && t('marketplace:productPage.why.batch', { code: product.batchCode }),
     t('marketplace:productPage.why.natural'),
@@ -341,7 +345,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 <div className="relative mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-300">
                     <CheckCircle2 className="w-4 h-4" />
-                    {t('marketplace:productPage.labCard.passed', { passed: passedCount, total: parameters.length })}
+                    {t('marketplace:productPage.labCard.passed', { passed: passedCount, total: normedParameters.length })}
                   </span>
                   <button onClick={scrollToLab} className="text-sm font-bold text-[#E5AC44] hover:text-white underline underline-offset-4 cursor-pointer">
                     {t('marketplace:productPage.labCard.viewAll')}

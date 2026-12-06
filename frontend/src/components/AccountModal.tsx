@@ -1,9 +1,89 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { useQuery } from '@tanstack/react-query';
 import { X, User, LogOut, ShieldCheck, Inbox, Settings, HelpCircle } from 'lucide-react';
 import { useAuth } from '../lib/auth-context';
+import { api } from '../lib/api';
+import { usePriceFormatter } from '../lib/format-price';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import type { PageView } from '../types';
+
+// Clé partagée avec le panier : une commande passée rafraîchit la liste.
+export const CUSTOMER_ORDERS_KEY = ['orders', 'mine'] as const;
+
+type CustomerOrderStatus = 'PENDING' | 'CONFIRMED' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
+
+interface CustomerOrder {
+  id: string;
+  orderNumber: string;
+  status: CustomerOrderStatus;
+  total: string | number;
+  createdAt: string;
+  items: { id: string; productName: string; packageSize: string | null; quantity: number }[];
+}
+
+const STATUS_TONE: Record<CustomerOrderStatus, string> = {
+  PENDING: 'bg-amber-50 text-amber-800 border-amber-200',
+  CONFIRMED: 'bg-sky-50 text-sky-800 border-sky-200',
+  SHIPPED: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+  DELIVERED: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  CANCELLED: 'bg-rose-50 text-rose-700 border-rose-200',
+};
+
+const DATE_LOCALES: Record<string, string> = { ar: 'ar-TN', fr: 'fr-FR', en: 'en-GB' };
+
+// Commandes passées depuis ce compte, avec leur suivi (en attente → livrée).
+// Avant, la rubrique affichait toujours « aucune commande ».
+const CustomerOrders: React.FC = () => {
+  const { t, i18n } = useTranslation(['auth']);
+  const formatPrice = usePriceFormatter();
+  const { data, isLoading, isError } = useQuery({
+    queryKey: CUSTOMER_ORDERS_KEY,
+    queryFn: () => api.get<CustomerOrder[]>('/orders/mine'),
+  });
+  const locale = DATE_LOCALES[i18n.language] ?? 'fr-FR';
+
+  if (isLoading) {
+    return <p className="py-8 text-center text-xs text-[#8C7A60]">{t('auth:account.ordersLoading')}</p>;
+  }
+  if (isError) {
+    return <p className="py-8 text-center text-xs text-rose-600">{t('auth:account.ordersError')}</p>;
+  }
+  if (!data || data.length === 0) {
+    return (
+      <div className="py-10 text-center bg-white rounded-xl border border-[#EAE1D2]">
+        <Inbox className="w-8 h-8 text-[#D5C7B0] mx-auto mb-2" />
+        <p className="text-xs text-[#8C7A60]">{t('auth:account.noOrders')}</p>
+      </div>
+    );
+  }
+  return (
+    <ul className="space-y-2">
+      {data.map((order) => (
+        <li key={order.id} className="bg-white rounded-xl border border-[#EAE1D2] p-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-[#0C261B]" dir="ltr">
+              {order.orderNumber}
+            </span>
+            <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${STATUS_TONE[order.status]}`}>
+              {t(`auth:account.orderStatus.${order.status}`)}
+            </span>
+          </div>
+          <p className="mt-1 text-[11px] text-[#8C7A60]">
+            {new Date(order.createdAt).toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' })}
+            {' · '}
+            {formatPrice(Number(order.total))}
+          </p>
+          <p className="mt-1 text-xs text-[#3F524B]">
+            {order.items
+              .map((item) => `${item.quantity} × ${item.productName}${item.packageSize ? ` (${item.packageSize})` : ''}`)
+              .join(' · ')}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
 interface AccountModalProps {
   isOpen: boolean;
@@ -82,10 +162,14 @@ export const AccountModal: React.FC<AccountModalProps> = ({ isOpen, onClose, onN
 
           <div>
             <p className="text-xs font-bold text-[#0C261B] mb-2">{t('auth:account.ordersHeading')}</p>
-            <div className="py-10 text-center bg-white rounded-xl border border-[#EAE1D2]">
-              <Inbox className="w-8 h-8 text-[#D5C7B0] mx-auto mb-2" />
-              <p className="text-xs text-[#8C7A60]">{t('auth:account.noOrders')}</p>
-            </div>
+            {user.role === 'CONSUMER' ? (
+              <CustomerOrders />
+            ) : (
+              <div className="py-10 text-center bg-white rounded-xl border border-[#EAE1D2]">
+                <Inbox className="w-8 h-8 text-[#D5C7B0] mx-auto mb-2" />
+                <p className="text-xs text-[#8C7A60]">{t('auth:account.noOrders')}</p>
+              </div>
+            )}
           </div>
         </div>
 

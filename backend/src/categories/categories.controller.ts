@@ -13,9 +13,11 @@ export class CategoriesController {
   constructor(private readonly service: CategoriesService) {}
 
   // Catalogue public (marketplace) : catégories actives uniquement.
+  // Cache navigateur court : une catégorie créée depuis la console doit
+  // apparaître dans la boutique à la visite suivante (avant : jusqu'à 15 min).
   @Public()
   @Get()
-  @Header('Cache-Control', 'public, max-age=300, stale-while-revalidate=600')
+  @Header('Cache-Control', 'public, max-age=30, stale-while-revalidate=60')
   findPublic() {
     return this.service.findPublic();
   }

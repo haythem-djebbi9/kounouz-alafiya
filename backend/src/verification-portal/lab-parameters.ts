@@ -34,6 +34,57 @@ export const LAB_PARAMETERS: LabParameter[] = [
 
 export const LAB_PARAMETER_BY_KEY = new Map(LAB_PARAMETERS.map((p) => [p.key, p]));
 
+// Résultats « absent » d'un bulletin, en français, en anglais et en arabe
+// (langue par défaut de l'interface), ainsi que la valeur NOT_DETECTED que
+// propose la liste du portail. Avant, seuls « non détecté », « not detected »,
+// « nd » et « 0 » étaient compris : « غير مكتشف » ou « NOT_DETECTED » faisaient
+// déclarer le miel non conforme.
+const ABSENCE_PREFIXES = [
+  'non detect',
+  'not detect',
+  'nd',
+  'n d',
+  'absen',
+  'negati',
+  'inferieur',
+  'below',
+  '<',
+  'غير مكتشف',
+  'لم يكتشف',
+  'لم يتم الكشف',
+  'غير موجود',
+  'سلبي',
+  'منعدم',
+];
+
+/** Normalise une saisie : minuscules, sans accents, sans « _ », « - » ni « . ». */
+function normalizeLabText(raw: string): string {
+  return raw
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[_.\-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function isAbsenceValue(raw: string): boolean {
+  const normalized = normalizeLabText(raw);
+  return normalized === '0' || ABSENCE_PREFIXES.some((prefix) => normalized.startsWith(prefix));
+}
+
+/**
+ * Lit la mesure d'un bulletin : virgule décimale (bulletins francophones) et
+ * unité recopiée par l'analyste (« 17,2 % ») sont tolérées. Une saisie sans
+ * nombre (« abc ») renvoie null : elle ne peut pas compter comme mesurée.
+ */
+export function parseLabNumber(raw: string): number | null {
+  const match = raw.trim().replace(',', '.').match(/^[<>≤≥~]?\s*(-?\d+(?:\.\d+)?)/);
+  if (!match) return null;
+  const numeric = Number(match[1]);
+  return Number.isFinite(numeric) ? numeric : null;
+}
+
 /**
  * Positionne une valeur saisie vis-à-vis de sa plage de référence.
  *
@@ -45,24 +96,15 @@ export function evaluateParameter(parameter: LabParameter, value: string | null 
   if (!raw) return LabTestStatus.NOT_APPLICABLE;
 
   if (parameter.kind === 'ABSENCE') {
-    // On accepte les libellés usuels du bulletin ainsi que « 0 ».
-    const normalized = raw.toLowerCase();
-    const absent =
-      normalized === '0' ||
-      normalized.startsWith('non détect') ||
-      normalized.startsWith('non detect') ||
-      normalized.startsWith('not detect') ||
-      normalized.startsWith('nd');
-    return absent ? LabTestStatus.NOT_DETECTED : LabTestStatus.DETECTED;
+    return isAbsenceValue(raw) ? LabTestStatus.NOT_DETECTED : LabTestStatus.DETECTED;
   }
 
   if (parameter.kind === 'QUALITATIVE') {
     return LabTestStatus.NOT_APPLICABLE;
   }
 
-  // Tolère la virgule décimale, courante sur les bulletins francophones.
-  const numeric = Number(raw.replace(',', '.'));
-  if (!Number.isFinite(numeric)) return LabTestStatus.NOT_APPLICABLE;
+  const numeric = parseLabNumber(raw);
+  if (numeric === null) return LabTestStatus.NOT_APPLICABLE;
   if (parameter.min !== null && numeric < parameter.min) return LabTestStatus.OUT_OF_RANGE;
   if (parameter.max !== null && numeric > parameter.max) return LabTestStatus.OUT_OF_RANGE;
   return LabTestStatus.WITHIN_RANGE;

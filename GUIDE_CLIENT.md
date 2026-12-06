@@ -1,312 +1,383 @@
-# Kounouz Alafiya — Guide de découverte
+# Kounouz Alafiya — Guide de prise en main
 
-**Plateforme de traçabilité et de vérification du miel tunisien**
+**Version en ligne https://kounouzalafia.io : comptes de test, scénario complet et mode d'emploi de chaque espace.**
 
-Version 1.0 · Septembre 2026
+Version 2.0 · Décembre 2026
 
 ---
 
 ## Sommaire
 
 1. [Ce que fait la plateforme](#1-ce-que-fait-la-plateforme)
-2. [Accéder à la démonstration](#2-accéder-à-la-démonstration)
-3. [Découvrir en quinze minutes](#3-découvrir-en-quinze-minutes)
-4. [Vérifier un pot de miel](#4-vérifier-un-pot-de-miel)
-5. [Les cinq espaces de travail](#5-les-cinq-espaces-de-travail)
-6. [Le parcours d'un miel, du rucher au pot](#6-le-parcours-dun-miel-du-rucher-au-pot)
-7. [Bon à savoir pendant la démonstration](#7-bon-à-savoir-pendant-la-démonstration)
-8. [Questions fréquentes](#8-questions-fréquentes)
+2. [Accéder à la plateforme](#2-accéder-à-la-plateforme)
+3. [Les cinq rôles en un coup d'œil](#3-les-cinq-rôles-en-un-coup-dœil)
+4. [Scénario de test complet : un miel, du rucher à la livraison](#4-scénario-de-test-complet--un-miel-du-rucher-à-la-livraison)
+5. [Ajouter un miel à vendre : l'essentiel](#5-ajouter-un-miel-à-vendre--lessentiel)
+6. [Gérer les catégories de la boutique](#6-gérer-les-catégories-de-la-boutique)
+7. [Accueillir un nouveau producteur ou un membre de l'équipe](#7-accueillir-un-nouveau-producteur-ou-un-membre-de-léquipe)
+8. [Vérifier un pot de miel](#8-vérifier-un-pot-de-miel)
+9. [Après le test : retirer les données d'essai](#9-après-le-test--retirer-les-données-dessai)
+10. [Bon à savoir](#10-bon-à-savoir)
+11. [Questions fréquentes](#11-questions-fréquentes)
 
 ---
 
 ## 1. Ce que fait la plateforme
 
-Kounouz Alafiya répond à une question simple que se pose l'acheteur devant un pot de miel :
+Kounouz Alafiya répond à la question que se pose l'acheteur devant un pot de miel :
 **comment savoir s'il est authentique ?**
 
-La réponse tient en une règle : **aucun miel n'est mis en vente sans preuve.** Avant qu'un pot
-n'arrive en rayon, son miel a été prélevé chez l'apiculteur, scellé, analysé dans un laboratoire
-agréé, puis approuvé par l'équipe qualité de Kounouz. Chaque pot reçoit alors un code QR unique.
+La règle de la plateforme : **aucun miel n'est mis en vente sans preuve.** Avant d'arriver en
+boutique, le miel est prélevé chez l'apiculteur par un agent Kounouz, scellé, analysé dans un
+laboratoire partenaire, puis approuvé par l'équipe de vérification. Chaque pot reçoit alors un code
+QR unique : le client le scanne et voit le producteur, le lot, la date de mise en pot et les
+résultats du laboratoire.
 
-Le client scanne ce code et voit, en quelques secondes : l'origine du miel, le nom du rucher, la
-région, le numéro de lot et les résultats de l'analyse.
-
-La plateforme couvre l'ensemble de cette chaîne — de la demande de l'apiculteur jusqu'au scan du
-consommateur — et conserve la trace de chaque étape.
-
-### Ce qui distingue cette approche
+L'application couvre toute la chaîne — de la demande de l'apiculteur jusqu'à la livraison du
+client — et garde la trace de chaque action dans un journal d'audit.
 
 | | |
 |---|---|
-| **Preuve, pas promesse** | Chaque affirmation portée par un pot est adossée à une analyse de laboratoire enregistrée dans le système. |
-| **Traçabilité continue** | Du prélèvement au scan, chaque étape est datée et signée. Rien ne se perd entre deux intervenants. |
-| **Échantillon de référence** | Une part de chaque lot analysé est conservée par Kounouz. En cas de contestation, une contre-analyse reste possible. |
-| **Détection des contrefaçons** | Les scans sont analysés : un code scanné trop souvent, ou depuis des lieux incohérents, déclenche une alerte. |
-| **Producteurs identifiés** | Chaque miel est rattaché à un apiculteur connu, avec son dossier et sa région. |
+| **Preuve, pas promesse** | Chaque pot vendu renvoie à un bulletin de laboratoire enregistré. |
+| **Traçabilité continue** | Prélèvement, scellé, transport, laboratoire, décision, emballage : chaque étape est datée et signée. |
+| **Échantillon de référence** | Une portion de chaque lot est conservée par Kounouz pour une éventuelle contre-analyse. |
+| **Anti-contrefaçon** | Un code scanné trop souvent ou depuis des lieux incohérents déclenche une alerte. |
+| **Vente intégrée** | Boutique, panier, paiement à la livraison, suivi des commandes, commission et règlements producteurs. |
 
 ---
 
-## 2. Accéder à la démonstration
+## 2. Accéder à la plateforme
 
 ### Le site
 
-**https://kounouz-alafiya.vercel.app**
+**https://kounouzalafia.io** — sur ordinateur comme sur téléphone, rien à installer.
 
-Le site s'ouvre dans n'importe quel navigateur, sur ordinateur comme sur téléphone. Rien à
-installer. L'interface est en **arabe** par défaut ; le bouton 🌐 en haut de page bascule en
-**français** ou en **anglais**. Les prix sont en dinars tunisiens.
+- L'interface s'ouvre en **arabe** ; le bouton 🌐 en haut de page passe en **français** ou en
+  **anglais**.
+- Les prix sont en **dinars tunisiens (DT)**. Livraison : 25 DT, **offerte dès 200 DT** d'achat.
+  Paiement à la livraison.
+- Pour se connecter : icône **compte** en haut de page → **Se connecter** → e-mail et mot de
+  passe. Chaque compte arrive directement dans son espace.
 
-> **Premier chargement un peu lent ?** C'est normal, et cela n'arrive qu'une fois. L'hébergement
-> de démonstration met le serveur en veille après une période d'inactivité ; le réveil prend
-> jusqu'à une minute. Les pages suivantes s'affichent normalement.
+### Les comptes de test
 
-### Les comptes de démonstration
+<!-- ACCES:DEBUT -->
 
-Chaque métier dispose de son espace. Connectez-vous avec l'un de ces comptes pour le découvrir :
+Cinq comptes de test ont été créés sur la version en ligne, un par rôle. Leurs identifiants et
+mots de passe figurent sur la **fiche d'accès** remise avec ce guide (document confidentiel, à
+ne pas publier).
 
-| Espace | Identifiant | Mot de passe |
+| Rôle | Espace | Adresse de l'espace |
 |---|---|---|
-| **Administrateur** | `admin@kounouzalafiya.com` | `Admin123!` |
-| **Équipe de vérification** | `verification@kounouzalafiya.com` | `Verif123!` |
-| **Agent terrain** | `agent@kounouzalafiya.com` | `Agent123!` |
-| **Producteur** | `producteur@kounouzalafiya.com` | `Prod123!` |
-| **Client** | `client@kounouzalafiya.com` | `Client123!` |
+| **Administrateur** | Console d'administration | `/admin` |
+| **Équipe de vérification** | Portail de vérification | `/verificateur` |
+| **Agent terrain** | Espace agent | `/agent` |
+| **Producteur** | Espace producteur — « Démo — Apiculteur », rucher de Zaghouan | `/producteur` |
+| **Client** | Boutique et « Mon compte » | `/` |
 
-Après connexion, chaque compte arrive directement sur son espace de travail.
+<!-- ACCES:FIN -->
+
+Le compte **Producteur** est prêt à l'emploi : profil validé, rucher déclaré (« Rucher de
+démonstration », Zaghouan) et pièces obligatoires déjà vérifiées. Il peut envoyer une demande
+de vérification immédiatement.
+
+> **Astuce pour le test.** Ouvrez chaque rôle dans une **fenêtre de navigation privée
+> différente** (ou dans un autre navigateur) : vous restez connecté à plusieurs comptes en même
+> temps et passez de l'un à l'autre sans vous déconnecter.
+
+### Le guide intégré à l'application
+
+Le mode d'emploi est aussi disponible **dans l'application**, en arabe, français et anglais :
+
+- **https://kounouzalafia.io/guide** — six onglets : *Parcours complet, Client, Producteur,
+  Agent terrain, Équipe de vérification, Administrateur*.
+- Dans chaque espace, le menu **Aide** affiche en premier la carte **« Guide d'utilisation »**,
+  qui ouvre directement l'onglet du rôle connecté.
 
 ---
 
-## 3. Découvrir en quinze minutes
+## 3. Les cinq rôles en un coup d'œil
 
-Si vous n'avez qu'un quart d'heure, suivez ce parcours : il traverse toute la chaîne, du pot dans
-la main du consommateur jusqu'au pilotage de la direction.
-
-### Étape 1 — Le point de vue du client (3 minutes)
-
-Ouvrez **https://kounouz-alafiya.vercel.app** sans vous connecter.
-
-Faites défiler la page d'accueil : les produits vérifiés et leurs prix, le parcours de confiance
-en six étapes, les régions des ruchers.
-
-Puis, dans la section de vérification, saisissez ce code :
-
-```
-KZ-QR-2026-000001
-```
-
-C'est exactement ce que voit un consommateur qui scanne un pot : **produit vérifié**, avec son
-rucher, sa région, son lot et ses résultats d'analyse.
-
-Essayez ensuite `KZ-QR-2026-000002` : ce produit est **suspendu**. La plateforme sait retirer un
-lot de la circulation, et le dit au consommateur.
-
-### Étape 2 — Le producteur qui demande une vérification (3 minutes)
-
-Connectez-vous avec le compte **Producteur**.
-
-Regardez son tableau de bord, puis **Demandes de vérification** : ses dossiers en cours et leur
-avancement. Ouvrez-en un pour suivre son parcours étape par étape.
-
-Passez ensuite sur **Ventes & gains** : le producteur suit ce que son miel a rapporté et les
-règlements qui lui sont dus.
-
-### Étape 3 — L'équipe qui vérifie (5 minutes)
-
-Connectez-vous avec le compte **Équipe de vérification**. C'est le cœur du métier.
-
-Le **tableau de bord** montre ce qui attend une décision aujourd'hui. Parcourez ensuite le menu
-dans l'ordre — il suit le cheminement réel d'un dossier :
-
-**Revue des demandes** → **Gestion des échantillons** → **Laboratoire** → **Décision de
-vérification** → **Lots vérifiés** → **Emballage** → **Produits** → **QR codes**
-
-Arrêtez-vous sur **Laboratoire** : c'est là que les résultats d'analyse sont saisis et que se
-décide la suite. Puis sur **QR codes** : c'est là que naissent les codes imprimés sur les pots.
-
-### Étape 4 — La direction qui pilote (4 minutes)
-
-Connectez-vous avec le compte **Administrateur**.
-
-Le tableau de bord rassemble l'activité : scans dans le temps, lieux de scan, régions actives,
-alertes ouvertes.
-
-Deux écrans méritent l'attention :
-
-- **Analyses → Alertes anti-contrefaçon** : les codes au comportement suspect et les
-  signalements envoyés par les consommateurs.
-- **Journal d'audit** : qui a fait quoi, quand, avec l'ancien et le nouveau statut. Chaque
-  décision est traçable.
-- **Ventes → Commission** : le pourcentage que Kounouz prélève sur chaque vente — **20 % par
-  défaut**, modifiable ici, avec un simulateur et l'historique des changements.
-- **Blog** : les articles du site, rédigés, publiés ou retirés directement depuis la console.
+| Rôle | Son travail | Menus principaux |
+|---|---|---|
+| **Producteur** | Demande la vérification de son miel, suit son dossier, voit ses lots, produits et ventes | Tableau de bord · Mon profil · Demandes de vérification · Mes échantillons · Mes lots · Mes produits · Ventes & gains · Notifications |
+| **Agent terrain** | Se rend au rucher, prélève, scelle, trace le transport | Tableau de bord · Mes missions · Collecte d'échantillon · Enregistrement des scellés · Chaîne de possession · Mes visites |
+| **Équipe de vérification** | Étudie les demandes, planifie la collecte, gère le laboratoire, décide, puis transforme le lot vérifié en miel à vendre | Revue des demandes · Gestion des échantillons · Laboratoire · Échantillons de référence · Décision de vérification · Lots vérifiés · Emballage · Produits · Gestion des QR |
+| **Administrateur** | Pilote : comptes, producteurs, laboratoires, catégories, commandes, commission, alertes, audit | Utilisateurs & rôles · Producteurs · Laboratoires · Catégories · Produits · Analyses · Ventes (Commandes, Règlements producteurs, Commission) · Blog · Journal d'audit |
+| **Client** | Achète, suit ses commandes, vérifie ses pots | Boutique · Vérifier votre produit · Mon compte · Panier |
 
 ---
 
-## 4. Vérifier un pot de miel
+## 4. Scénario de test complet : un miel, du rucher à la livraison
 
-C'est la fonction que verra le grand public. Elle fonctionne de trois façons :
+Ce scénario fait passer **un vrai miel** par toute l'application : vous créez chaque élément
+vous-même, avec les cinq comptes. Comptez **40 minutes environ**. Suivez les étapes dans l'ordre :
+chacune débloque la suivante, et l'application refuse une étape faite dans le désordre (par
+exemple une analyse sans scellé) en expliquant ce qui manque.
 
-1. **Scanner le QR** imprimé sur le pot avec l'appareil photo du téléphone — la page s'ouvre
-   directement, sans passer par le site.
-2. **Saisir le code** imprimé sous le QR (par exemple `KZ-QR-2026-000001`) dans la section de
-   vérification de la page d'accueil.
-3. **Ouvrir l'adresse** `…/verify/KZ-QR-2026-000001`.
+> Dans ce scénario, nommez le miel **« Miel de thym de Zaghouan (test) »** pour le reconnaître
+> facilement, puis retirez-le de la boutique à la fin (section 9).
 
-### Ce que voit le consommateur
+### Acte 0 — Administrateur : la catégorie du miel *(5 min)*
 
-| Résultat | Signification | Ce qu'il doit faire |
+1. **Catégories** → **Nouvelle catégorie**. Nom : `Miel de thym` · Catégorie parente : `Miels` ·
+   *Catégorie active* cochée → **Enregistrer**.
+   *Résultat :* la catégorie apparaît dans les filtres de la boutique.
+
+### Acte 1 — Producteur : demander la vérification *(5 min)*
+
+2. **Demandes de vérification** → **Nouvelle demande de vérification**.
+
+    - Étape 1 : informations de l'exploitation déjà remplies ; mode de collecte **« Kounouz vient
+      sur mon exploitation »** → **Continuer**.
+    - Étape 2 : Type de miel `Miel de thym` · Origine florale `Thym` · Quantité prévue `120` kg ·
+      Saison `Printemps 2026` · dates de récolte · Rucher d'origine (pré-rempli) · Gouvernorat
+      `Zaghouan` · Délégation `Zaghouan` · méthode et type de ruche au choix →
+      **Continuer vers la vérification**.
+    - Étape 3 : relisez → **Soumettre la demande**.
+
+   *Résultat :* la demande porte un numéro **VR-2026-…** et passe « en cours d'examen ».
+
+### Acte 2 — Équipe de vérification : étudier et planifier *(5 min)*
+
+3. **Revue des demandes** → ouvrez la demande → **Prendre en charge** → contrôlez le dossier →
+   **Accepter la demande**.
+4. Sur la demande acceptée, panneau *Visite de collecte* → **Assigner un agent** : Agent terrain
+   `Démo — Agent terrain` · Date de visite (aujourd'hui) · créneau · quantité et nombre
+   d'échantillons · consignes → **Assigner la visite**.
+
+   *Résultat :* la mission apparaît dans l'espace de l'agent ; le producteur est notifié.
+
+### Acte 3 — Agent terrain : prélever et sceller *(5 min)*
+
+5. **Mes missions** → ouvrez la mission du jour → cochez le matériel emporté →
+   **Démarrer la collecte**.
+6. Assistant de collecte :
+
+    - **Collecte** : type de miel, quantité prélevée, nombre d'échantillons, méthode, date et
+      heure, **position GPS** (automatique sur téléphone ; sur ordinateur, saisissez celle du
+      rucher de test : latitude `36.4029`, longitude `10.1429`), une photo (n'importe quelle image
+      JPG ou PNG convient pour le test).
+    - **Scellé** : numéro du scellé (ou **Générer un numéro**), photo du scellé posé, intégrité
+      confirmée.
+    - **Confirmation** : le producteur confirme la collecte → **Confirmer et clôturer**.
+
+7. *(facultatif)* **Chaîne de possession** : remise au transport, en transit, livraison.
+
+   *Résultat :* l'échantillon **SM-2026-…** est scellé (**KS-2026-…**) et part vers Kounouz.
+
+### Acte 4 — Équipe de vérification : laboratoire et décision *(8 min)*
+
+8. **Gestion des échantillons** → l'échantillon → **Marquer comme réceptionné**, puis
+   **Enregistrer l'échantillon de référence** (lieu, conditions et durée de conservation).
+9. **Envoyer au laboratoire** → menu **Laboratoire** → **Ouvrir l'analyse** (laboratoire
+   partenaire, échéance).
+10. Saisissez le bulletin, puis **Enregistrer les résultats** et **Clôturer l'analyse** :
+
+    | Paramètre | Valeur à saisir | Norme appliquée |
+    |---|---|---|
+    | Humidité | `17,2` | ≤ 20 % |
+    | HMF (hydroxyméthylfurfural) | `9,5` | ≤ 40 mg/kg |
+    | Indice diastasique | `14` | ≥ 8 DN |
+    | Conductivité électrique | `0,42` | ≤ 0,8 mS/cm |
+    | pH | `3,9` | 3,4 à 4,5 |
+    | Acidité libre | `21` | ≤ 50 meq/kg |
+    | Profil des sucres | `Fructose 39 %, glucose 31 %` | descriptif |
+    | Analyse pollinique | `Thym dominant` | descriptif |
+    | Résidus d'antibiotiques | **Non détecté** (liste) | absence |
+
+    *Résultat :* **« Conforme aux normes qualité »**, calculé automatiquement.
+    *(Pour voir un refus, saisissez une HMF de `45` : le bulletin devient « Non conforme » et
+    l'approbation devient impossible.)*
+
+11. **Décision de vérification** → **Examiner** → évaluation (*Valide, Conforme, Confirmée,
+    Conforme, Approuvé*) → **Approuver** → un commentaire → **Confirmer la décision**.
+
+    *Résultat :* le miel est **VÉRIFIÉ** ; le producteur est notifié.
+
+### Acte 5 — Équipe de vérification : mettre le miel en vente *(8 min)*
+
+12. **Lots vérifiés** → **Créer un lot vérifié** → choisissez la vérification **VT-2026-…**
+    (quantité, origine et saison sont pré-remplies) → date de péremption → **Enregistrer**,
+    puis **Lancer l'emballage**.
+13. **Emballage** : type `Pot en verre`, format `500 g`, nombre d'unités `200`, date →
+    **Ouvrir l'emballage** → **Ajouter une unité** (format `500 g`, quantité `200`, statut
+    **Terminée**) → **Enregistrer** → **Finaliser l'emballage** →
+    **Passer à la création du produit**.
+14. **Création du produit** : nom `Miel de thym de Zaghouan (test)`, description, poids net `500`
+    g, prix `45` DT, catégorie `Miel de thym`, stock `200`, ingrédients → **Créer le produit**.
+    Ajoutez une photo dans *Images produit* (JPG, PNG ou WebP, 10 Mo au plus).
+15. **Générer les QR codes** : le nombre de codes est proposé d'office (les 200 pots) →
+    **Générer des QR codes** → **Exporter les codes (CSV)** pour l'impression des étiquettes.
+    Notez le code affiché sous l'aperçu, par exemple `KZ-QR-2026-…001`.
+16. Retour à **Produits** → **Mettre en marché**.
+
+    *Résultat :* **« Produit publié au catalogue »** ; le lien **Voir dans la boutique** ouvre la
+    fiche publique du miel, avec ses résultats de laboratoire.
+
+### Acte 6 — Client : acheter et vérifier *(5 min)*
+
+17. **Boutique** → filtre **Miel de thym** → ouvrez la fiche → format `500 g`, quantité `2` →
+    **Ajouter au panier**.
+18. **Panier** → **Commander · paiement à la livraison** → téléphone, ville, adresse (nom et e-mail
+    pré-remplis) → **Confirmer la commande**. Un numéro **KZ…** s'affiche.
+19. **Mon compte** → **Historique de mes commandes** : la commande est *En attente*.
+20. **Vérifier votre produit** → saisissez le code noté à l'étape 15 → **Produit vérifié** :
+    producteur, lot, date de mise en pot, résultats du laboratoire.
+
+### Acte 7 — Administrateur et producteur : suivre la vente *(4 min)*
+
+21. Administrateur : **Ventes → Commandes** → la commande → **Confirmer**, **Marquer expédiée**,
+    **Marquer livrée**. Le client voit chaque changement dans *Mon compte*.
+22. Producteur : **Ventes & gains** affiche la vente livrée, la commission Kounouz et son net ;
+    **Demandes de vérification** montre sa demande vérifiée ; **Notifications** retrace chaque
+    étape.
+23. Administrateur : **Journal d'audit** — chaque action du scénario y figure (qui, quand, quoi).
+
+---
+
+## 5. Ajouter un miel à vendre : l'essentiel
+
+**Un produit ne se crée pas « à la main ».** C'est la garantie Kounouz : un miel ne devient
+produit en vente qu'à partir d'un **lot vérifié et emballé** (étapes 12 à 16 du scénario). Il
+est donc impossible de vendre un miel qui n'a pas été prélevé, scellé, analysé et approuvé.
+
+| Je veux… | Qui | Où |
 |---|---|---|
-| **Produit vérifié** ✅ | Analysé en laboratoire et approuvé par Kounouz | Consulter l'origine, le rucher, le lot et les résultats d'analyse |
-| **Produit suspendu** ⏸️ | Momentanément retiré de la vente | Contacter le point de vente ou Kounouz |
+| Créer la catégorie du nouveau miel | Administrateur | **Catégories** → **Nouvelle catégorie** |
+| Créer la fiche produit | Équipe de vérification | **Produits** → lot emballé → **Créer le produit** |
+| Vendre plusieurs formats (250 g, 1 kg…) | Équipe de vérification | Fiche produit → *Formats vendus (SKU)* → **Ajouter un format** (prix et stock propres) |
+| Ajouter des photos | Équipe de vérification | Fiche produit → *Images produit* |
+| Changer le prix ou le stock d'un format | Équipe de vérification | Fiche produit → *Formats vendus (SKU)* |
+| Imprimer les étiquettes QR | Équipe de vérification | **Gestion des QR** → **Exporter les codes (CSV)** |
+| Mettre en rupture, suspendre ou republier | Administrateur | **Produits** → la fiche → **Marquer en rupture** / **Suspendre** / **Republier** |
+
+Le nombre de QR codes ne peut pas dépasser le nombre de pots réellement emballés : un code sans
+pot serait exploitable par un contrefacteur.
+
+---
+
+## 6. Gérer les catégories de la boutique
+
+Console d'administration → **Catégories** :
+
+- **Nouvelle catégorie** : nom, description, image (adresse web, facultative), **catégorie
+  parente** (ex. « Miel de thym » sous « Miels »), ordre d'affichage, *Catégorie active*.
+- Le crayon modifie une catégorie ; la corbeille la supprime.
+- Une catégorie **inactive** disparaît de la boutique sans être supprimée.
+- Les changements apparaissent dans la boutique **en moins d'une minute** (aussitôt pour
+  l'administrateur qui les fait).
+
+---
+
+## 7. Accueillir un nouveau producteur ou un membre de l'équipe
+
+**Un apiculteur qui veut vendre avec Kounouz**
+
+1. Il crée son compte sur **https://kounouzalafia.io/inscription/producteur** (nom, rucher,
+   emplacement).
+2. Dans **Mon profil**, il complète ses informations et ses **Ruchers**, puis dépose ses deux
+   pièces obligatoires dans **Documents** : carte d'identité et enregistrement du rucher.
+3. L'administrateur examine le dossier dans **Producteurs** et le valide. Le producteur peut
+   alors envoyer sa première demande de vérification (scénario, acte 1).
+
+**Un membre de l'équipe Kounouz** (vérification, agent terrain, administrateur)
+
+- Administrateur → **Utilisateurs & rôles** → **Ajouter un utilisateur**, choix du rôle.
+  Un compte peut être désactivé à tout moment.
+
+**Un laboratoire partenaire**
+
+- Administrateur → **Laboratoires** : ajoutez-le puis approuvez-le. Seul un laboratoire
+  **actif** peut recevoir des analyses. Le « Laboratoire National de Contrôle des Produits
+  Apicoles » est déjà actif.
+
+---
+
+## 8. Vérifier un pot de miel
+
+C'est la fonction que verra le grand public. Trois façons :
+
+1. **Scanner le QR** du pot avec l'appareil photo du téléphone : la page s'ouvre directement.
+2. **Saisir le code** imprimé sous le QR dans **Vérifier votre produit**.
+3. Ouvrir l'adresse **https://kounouzalafia.io/verify/** suivie du code.
+
+| Résultat | Signification | Ce que doit faire le client |
+|---|---|---|
+| **Produit vérifié** ✅ | Analysé en laboratoire et approuvé par Kounouz | Consulter l'origine, le lot et les résultats |
+| **Produit temporairement suspendu** ⏸️ | Momentanément retiré de la vente | Contacter le point de vente ou Kounouz |
 | **Produit rappelé** ⚠️ | Le lot a été rappelé | **Ne pas consommer** ; contacter le point de vente |
-| **Produit introuvable** ❌ | Code inconnu ou désactivé | Vérifier le code ; en cas de doute, signaler une possible contrefaçon |
+| **Ce produit est introuvable** ❌ | Code inconnu ou désactivé | Vérifier le code ; signaler une possible contrefaçon |
 
-### Signaler une étiquette suspecte
-
-Sur chaque page de vérification, le lien **« Étiquette abîmée ou douteuse ? Signalez-la »**
-permet au consommateur d'alerter Kounouz : opercule abîmé, étiquette qui ne correspond pas,
-aspect ou goût inhabituel. Le signalement crée immédiatement une alerte pour l'équipe
-anti-contrefaçon, avec le lieu d'achat.
-
-**Le consommateur devient ainsi un capteur sur le terrain.**
+Sur chaque page de vérification, **« Étiquette abîmée ou douteuse ? Signalez-la »** crée une
+alerte pour l'équipe Kounouz (**Analyses → Alertes anti-contrefaçon**).
 
 ---
 
-## 5. Les cinq espaces de travail
+## 9. Après le test : retirer les données d'essai
 
-### Producteur — l'apiculteur
+**kounouzalafia.io est le site réel** : le miel mis en vente pendant le test est visible par tous
+les visiteurs. À la fin du test :
 
-Il dépose ses documents, demande la vérification d'un lot de miel, suit l'avancement de son
-dossier, consulte ses lots et ses produits en vente, et suit ses gains et ses règlements.
+| Pour… | Faire |
+|---|---|
+| Retirer le miel de test de la boutique | Administrateur → **Produits** → la fiche → **Suspendre** (ou Équipe de vérification → **Lots vérifiés** → le lot → **Suspendre / rappeler**) |
+| Annuler une commande de test | Administrateur → **Ventes → Commandes** → **Annuler** (le stock est restitué) |
+| Masquer une catégorie de test | Administrateur → **Catégories** → décocher *Catégorie active* (ou supprimer) |
+| Fermer les comptes de test | Administrateur → **Utilisateurs & rôles** → désactiver les comptes `@demo.kounouzalafia.io` |
 
-### Agent terrain — la collecte
-
-Conçu pour le téléphone. L'agent voit ses missions du jour et sa tournée sur une carte. Sur
-place, un assistant en cinq étapes le guide : prélèvement, photos, pose du scellé numéroté,
-confirmation par le producteur, remise au transport. La **chaîne de possession** enregistre
-ensuite chaque changement de main de l'échantillon.
-
-### Équipe de vérification — le cœur du métier
-
-Elle instruit les demandes, réceptionne et scelle les échantillons, les envoie au laboratoire,
-saisit les résultats, prononce la décision, puis crée les lots vérifiés, l'emballage, les
-produits, leurs formats et les codes QR. Un fil de commentaires interne, **jamais visible par le
-producteur**, permet à l'équipe d'échanger sur un dossier.
-
-### Administrateur — le pilotage
-
-Utilisateurs et rôles, producteurs, laboratoires partenaires, catalogue, analyses des scans,
-alertes anti-contrefaçon, commandes, règlements aux producteurs, taux de commission, blog,
-rapports et journal d'audit.
-Une recherche globale retrouve n'importe quel producteur, lot, produit, code QR ou alerte.
-
-### Client — la boutique et la vérification
-
-Le grand public parcourt le catalogue, choisit un format, commande (paiement à la livraison), lit
-le blog et vérifie un pot par son code QR. Tous les prix sont en dinars tunisiens. Un compte
-client, facultatif, donne accès à l'historique des commandes.
+Rien n'est effacé de l'historique : toutes ces actions restent visibles dans le **Journal
+d'audit**.
 
 ---
 
-## 6. Le parcours d'un miel, du rucher au pot
+## 10. Bon à savoir
 
-```
-  APICULTEUR              Dépose ses documents, demande une vérification
-        │
-        ▼
-  ÉQUIPE KOUNOUZ          Examine le dossier : accepte, demande un
-        │                 complément, ou refuse
-        ▼
-  AGENT TERRAIN           Prélève l'échantillon chez l'apiculteur, le scelle,
-        │                 le fait confirmer, le remet au transport
-        ▼
-  LABORATOIRE AGRÉÉ       Analyse l'échantillon.
-        │                 Une part est conservée comme référence
-        ▼
-  ÉQUIPE KOUNOUZ          Prononce la décision au vu des résultats
-        │
-        ├─── VÉRIFIÉ ──►  Lot vérifié → Emballage → Produit et formats
-        │                 → Génération des codes QR → Mise en vente
-        │                          │
-        │                          ▼
-        │                 CONSOMMATEUR : scanne, vérifie, signale
-        │                          │
-        │                          ▼
-        │                 KOUNOUZ : analyse les scans, détecte les anomalies
-        │
-        └─── NON VÉRIFIÉ ─► Fin du parcours. L'apiculteur est informé du
-                            motif. Le miel n'est jamais mis en vente.
-```
-
-Chaque flèche de ce schéma correspond à un écran de la plateforme, et chaque passage d'une étape
-à la suivante est inscrit au journal d'audit.
+- **N'utilisez pas de données personnelles réelles** dans les commandes de test (téléphone,
+  adresse).
+- **Chaque étape débloque la suivante.** Si un bouton manque, l'écran indique ce qu'il reste à
+  faire (pièces du producteur, scellé, portion de référence, bulletin…).
+- **Saisie du laboratoire** : nombres avec virgule ou point (`17,2` ou `17.2`) ; les
+  antibiotiques se choisissent dans une liste (*Non détecté* / *Détecté*). Une valeur illisible
+  empêche la clôture du bulletin, avec un message explicite.
+- **Position de l'agent** : si elle est à plus de 2 km du rucher déclaré, l'application le
+  signale avant l'enregistrement.
+- **Sécurité des connexions** : après 10 tentatives en une minute, le site demande de patienter
+  une minute.
+- **Commission** : 20 % par défaut sur chaque vente, modifiable par l'administrateur dans
+  **Ventes → Commission** (le nouveau taux vaut pour les commandes suivantes).
 
 ---
 
-## 7. Bon à savoir pendant la démonstration
-
-**Les données sont fictives mais complètes.** La démonstration contient 45 comptes, 7 produits,
-1 002 codes QR, 133 demandes de vérification, 71 commandes et plus de 3 000 scans. Les volumes
-sont réalistes : les tableaux de bord et les statistiques ont du sens.
-
-**Vous pouvez tout essayer.** Créez une demande, prononcez une décision, générez des codes QR :
-rien n'est définitif. Les données peuvent être remises à zéro à tout moment.
-
-**Le premier chargement de la journée est lent** — jusqu'à une minute, le temps que le serveur de
-démonstration se réveille. Une seule fois.
-
-**Les fichiers envoyés ne sont pas conservés** dans cette version de démonstration. Les photos et
-documents que vous téléverserez disparaîtront à la prochaine mise à jour. Les données saisies,
-elles, restent — tout comme les photos de couverture du blog, enregistrées avec les articles.
-
-**Les comptes de démonstration sont publics.** Toute personne disposant du lien peut s'y
-connecter. N'y saisissez aucune donnée réelle ou confidentielle.
-
----
-
-## 8. Questions fréquentes
+## 11. Questions fréquentes
 
 **Faut-il installer quelque chose ?**
-Non. Un navigateur suffit, sur ordinateur comme sur téléphone.
-
-**Le site fonctionne-t-il sur mobile ?**
-Oui, entièrement. L'espace de l'agent terrain a même été conçu d'abord pour le téléphone, puisque
-c'est sur le terrain qu'il est utilisé.
+Non. Un navigateur suffit, sur ordinateur comme sur téléphone. L'espace de l'agent terrain est
+conçu d'abord pour le téléphone.
 
 **Dans quelles langues ?**
-Arabe (par défaut, de droite à gauche), français et anglais. Le bouton 🌐 change de langue à tout
-moment.
+Arabe (par défaut, de droite à gauche), français et anglais, au choix à tout moment (bouton 🌐).
 
-**Que se passe-t-il si un miel n'est pas vérifié ?**
-Il ne peut pas être mis en vente. L'apiculteur est informé du motif du refus. La plateforme ne
-permet pas de contourner cette règle : un produit ne peut exister sans un lot vérifié.
-
-**Comment sont détectées les contrefaçons ?**
-De deux manières. Automatiquement, en analysant les scans : un même code scanné un nombre anormal
-de fois, ou depuis des lieux géographiquement incohérents, déclenche une alerte. Et manuellement,
-par les signalements des consommateurs depuis la page de vérification.
-
-**Que devient l'échantillon après l'analyse ?**
-Une part est conservée par Kounouz comme échantillon de référence. Elle permet une contre-analyse
-en cas de contestation, parfois des mois plus tard.
+**Que se passe-t-il si un miel n'est pas conforme ?**
+Il ne peut pas être approuvé, quel que soit l'opérateur, et donc jamais mis en vente. Le
+producteur est informé du motif.
 
 **Peut-on retirer un produit déjà en vente ?**
-Oui. Un produit peut être suspendu, ou un lot rappelé. Les consommateurs qui scannent un pot de ce
-lot voient immédiatement le changement — même sur les pots déjà vendus.
+Oui : suspendre le produit ou rappeler son lot. Les clients qui scannent un pot de ce lot voient
+immédiatement le changement, même sur les pots déjà vendus.
 
-**Comment est calculée la commission de Kounouz ?**
-Chaque vente est partagée entre Kounouz et le producteur : 20 % pour Kounouz par défaut, le reste
-pour le producteur. L'administrateur change ce taux dans **Ventes → Commission**. Le nouveau taux
-vaut pour les commandes suivantes ; chaque vente passée garde le taux en vigueur ce jour-là, si
-bien qu'aucun règlement déjà calculé ne change.
+**Que devient l'échantillon après l'analyse ?**
+Une portion est conservée par Kounouz comme échantillon de référence, pour une contre-analyse en
+cas de contestation.
+
+**Comment le producteur est-il payé ?**
+Chaque vente livrée est partagée entre Kounouz (commission) et le producteur. Les montants dus
+sont regroupés par mois dans **Ventes → Règlements producteurs**, où l'administrateur enregistre
+les versements ; le producteur les retrouve dans **Ventes & gains**.
 
 **Qui peut écrire sur le blog ?**
-L'administrateur, depuis **Blog** dans la console. Un article peut être rédigé en arabe, en
-français et en anglais ; une langue laissée vide affiche la version d'une autre langue. Un
-brouillon reste invisible tant qu'il n'est pas publié.
-
-**Les données peuvent-elles être exportées ?**
-Oui, les rapports sont exportables depuis les espaces de vérification et d'administration.
+L'administrateur, depuis **Blog** : un article peut être rédigé en arabe, en français et en
+anglais, avec une photo, puis publié ou retiré.
 
 ---
 

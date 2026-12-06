@@ -328,6 +328,7 @@ model User {
   resolvedAlerts         CounterfeitAlert[]     @relation("AlertResolvedBy")
   storedReferenceSamples ReferenceSample[]      @relation("ReferenceSampleStoredBy")
   blogPosts              BlogPost[]             @relation("BlogPostAuthor")
+  customerOrders         Order[]                @relation("CustomerOrders")
 
   @@map("users")
 }
@@ -1057,12 +1058,17 @@ model Order {
   total           Decimal      @db.Decimal(10, 2)
   // Date de livraison : détermine la période de règlement (mois) du producteur.
   deliveredAt     DateTime?    @map("delivered_at")
+  // Compte client qui a passé la commande (« Mes commandes »). Vide pour une
+  // commande sans compte ou saisie par l'équipe.
+  customerUserId  String?      @map("customer_user_id")
   createdAt       DateTime     @default(now()) @map("created_at")
   updatedAt       DateTime     @updatedAt @map("updated_at")
 
-  items OrderItem[]
+  customer User?       @relation("CustomerOrders", fields: [customerUserId], references: [id], onDelete: SetNull)
+  items    OrderItem[]
 
   @@index([status])
+  @@index([customerUserId])
   @@map("orders")
 }
 

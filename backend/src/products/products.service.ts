@@ -259,12 +259,35 @@ export class ProductsService {
   // Catalogue public : chaque visiteur de la vitrine le demande, alors qu'il
   // change rarement. Gardé 30 s en mémoire ; la commande revérifie de toute
   // façon le stock au moment de l'achat.
-  private readonly catalogCache = new Map<string, { at: number; data: unknown }>();
+  private readonly catalogCache = new Map<string, { at: number; version: string; data: unknown }>();
+
+  /**
+   * Empreinte légère du catalogue : nombre de produits publiés et dernières
+   * modifications (produits, catégories). Le cache n'est servi que si elle
+   * n'a pas bougé : un miel mis en vente, retiré ou modifié apparaît aussitôt,
+   * au lieu de 30 s plus tard (« je l'ai publié mais il n'est pas en boutique »).
+   */
+  private async catalogVersion(): Promise<string> {
+    const [products, categories] = await Promise.all([
+      this.prisma.product.aggregate({
+        where: { statut: ProductStatus.PUBLIE },
+        _count: { _all: true },
+        _max: { updatedAt: true },
+      }),
+      this.prisma.categorie.aggregate({ _max: { updatedAt: true } }),
+    ]);
+    return [
+      products._count._all,
+      products._max.updatedAt?.getTime() ?? 0,
+      categories._max.updatedAt?.getTime() ?? 0,
+    ].join('|');
+  }
 
   async findPublicCatalog(categorieSlug?: string) {
     const key = categorieSlug ?? '*';
+    const version = await this.catalogVersion();
     const cached = this.catalogCache.get(key);
-    if (cached && Date.now() - cached.at < CATALOG_CACHE_MS) return cached.data;
+    if (cached && cached.version === version && Date.now() - cached.at < CATALOG_CACHE_MS) return cached.data;
     const products = await this.prisma.product.findMany({
       where: {
         statut: ProductStatus.PUBLIE,
@@ -275,7 +298,7 @@ export class ProductsService {
     });
     const data = withPrimaryQrAll(products).map(toPublicProduct);
     if (this.catalogCache.size > 50) this.catalogCache.clear();
-    this.catalogCache.set(key, { at: Date.now(), data });
+    this.catalogCache.set(key, { at: Date.now(), version, data });
     return data;
   }
 

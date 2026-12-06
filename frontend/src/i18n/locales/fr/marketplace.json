@@ -47,7 +47,7 @@
     "total": "Total :",
     "guarantee": "Tous les produits incluent un certificat d'analyse en laboratoire et une garantie de retour.",
     "processing": "Traitement et confirmation de la commande...",
-    "checkout": "Finaliser la commande et payer",
+    "checkout": "Commander · paiement à la livraison",
     "form": {
       "title": "Informations de livraison",
       "name": "Nom complet",
@@ -699,5 +699,17 @@
     },
     "related": "Vous aimerez aussi",
     "questionEmail": "Une question ? Écrivez-nous"
+  },
+  "bee": {
+    "hint": "Cliquez pour une surprise !",
+    "close": "Fermer",
+    "facts": [
+      "🐝 Le miel naturel est le seul aliment au monde qui ne se gâte jamais !",
+      "🍯 Il faut butiner 2 millions de fleurs pour produire un demi-kilo de miel pur !",
+      "🌸 L’abeille vole à 24 km/h et bat des ailes 200 fois par seconde !",
+      "✨ La propolis contient plus de 300 composés naturels antibactériens !",
+      "👑 Grâce à la gelée royale, la reine vit 40 fois plus longtemps qu’une abeille ouvrière !",
+      "🌼 Le pollen d’abeille contient toutes les vitamines et protéines essentielles à l’organisme !"
+    ]
   }
 }

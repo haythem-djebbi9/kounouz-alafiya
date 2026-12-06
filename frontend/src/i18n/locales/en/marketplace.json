@@ -47,7 +47,7 @@
     "total": "Total:",
     "guarantee": "All products include a certified lab analysis certificate and a return guarantee.",
     "processing": "Processing and confirming your order...",
-    "checkout": "Complete order and pay",
+    "checkout": "Order · pay on delivery",
     "form": {
       "title": "Delivery details",
       "name": "Full name",
@@ -699,5 +699,17 @@
     },
     "related": "You may also like",
     "questionEmail": "A question? Write to us"
+  },
+  "bee": {
+    "hint": "Click for a surprise!",
+    "close": "Close",
+    "facts": [
+      "🐝 Natural honey is the only food in the world that never spoils!",
+      "🍯 Bees must visit 2 million flowers to make just half a kilo of pure honey!",
+      "🌸 A bee flies at 24 km/h and beats its wings 200 times a second!",
+      "✨ Propolis contains more than 300 natural antibacterial compounds!",
+      "👑 Thanks to royal jelly, the queen lives 40 times longer than a worker bee!",
+      "🌼 Bee pollen contains all the vitamins and proteins the body needs!"
+    ]
   }
 }

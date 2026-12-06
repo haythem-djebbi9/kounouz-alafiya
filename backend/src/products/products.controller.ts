@@ -22,7 +22,10 @@ export class ProductsController {
 
   @Public()
   @Get('catalog')
-  @Header('Cache-Control', 'public, max-age=30, stale-while-revalidate=120')
+  // Cache navigateur court : le serveur garde déjà le catalogue en mémoire et
+  // l'invalide dès qu'un produit change ; un miel mis en vente doit se voir
+  // au rechargement suivant (avant : jusqu'à 2 min 30 de décalage).
+  @Header('Cache-Control', 'public, max-age=5, stale-while-revalidate=25')
   findPublicCatalog(@Query('categorie') categorieSlug?: string) {
     return this.service.findPublicCatalog(categorieSlug);
   }

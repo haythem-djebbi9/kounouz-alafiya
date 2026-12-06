@@ -1,18 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { Sparkles, Heart } from 'lucide-react';
 
-const HONEY_FACTS = [
-  '🐝 العسل الطبيعي هو الغذاء الوحيد في العالم الذي لا يفسد أبداً!',
-  '🍯 تحتاج النحلة لزيارة 2 مليون زهرة لإنتاج نصف كيلو فقط من العسل النقي!',
-  '🌸 تطير النحلة بسرعة 24 كم/ساعة وترفرف بأجنحتها 200 مرة بالثانية!',
-  '✨ يحتوي العكبر (البروبوليس) على أكثر من 300 مركب طبيعي مضاد للبكتيريا!',
-  '👑 غذاء الملكات يمنح ملكة النحل عمراً أطول بـ 40 ضعفاً مقارنة بالنحل العادي!',
-  '🌼 حبوب لقاح النحل تحتوي على جميع الفيتامينات والبروتينات الحيوية للجسم!'
-];
-
 export const InteractiveBee: React.FC = () => {
+  // Anecdotes et infobulle dans la langue choisie (elles restaient en arabe
+  // sur les versions française et anglaise).
+  const { t, i18n } = useTranslation('marketplace');
   const [beePos, setBeePos] = useState({ x: 80, y: 150 });
   const [targetPos, setTargetPos] = useState({ x: 120, y: 180 });
   const [isHovered, setIsHovered] = useState(false);
@@ -79,8 +74,9 @@ export const InteractiveBee: React.FC = () => {
     setTimeout(() => setShowSparkles(false), 1500);
 
     // Show fun educational fact or cute greeting
-    const randomFact = HONEY_FACTS[Math.floor(Math.random() * HONEY_FACTS.length)];
-    setSpeechBubble(randomFact);
+    const facts = t('bee.facts', { returnObjects: true }) as unknown;
+    const list = Array.isArray(facts) ? (facts as string[]) : [];
+    if (list.length > 0) setSpeechBubble(list[Math.floor(Math.random() * list.length)]);
 
     if (bubbleTimerRef.current) clearTimeout(bubbleTimerRef.current);
     bubbleTimerRef.current = setTimeout(() => {
@@ -105,14 +101,15 @@ export const InteractiveBee: React.FC = () => {
               left: Math.min(window.innerWidth - 280, Math.max(20, beePos.x - 100)),
               top: Math.max(20, beePos.y - 80),
             }}
-            className="absolute pointer-events-auto bg-white/95 backdrop-blur-md text-[#0C261B] text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-[#D49B37] max-w-xs text-right leading-relaxed z-50"
-            dir="rtl"
+            className="absolute pointer-events-auto bg-white/95 backdrop-blur-md text-[#0C261B] text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-[#D49B37] max-w-xs text-start leading-relaxed z-50"
+            dir={i18n.dir()}
           >
             <div className="flex items-start gap-2">
               <span className="text-sm">✨</span>
               <p className="flex-1 text-[11px] sm:text-xs text-[#0C261B]">{speechBubble}</p>
-              <button 
+              <button
                 onClick={() => setSpeechBubble(null)}
+                aria-label={t('bee.close')}
                 className="text-[#8C9E97] hover:text-[#0C261B] text-xs p-0.5 cursor-pointer"
               >
                 ✕
@@ -212,7 +209,7 @@ export const InteractiveBee: React.FC = () => {
 
           {/* Interactive Hint Tooltip on Hover */}
           <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap bg-[#0C261B]/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-xs flex items-center gap-1">
-            <span>انقر للمفاجأة!</span>
+            <span>{t('bee.hint')}</span>
             <Heart className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
           </div>
 

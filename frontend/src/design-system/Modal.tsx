@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -10,6 +11,7 @@ interface ModalProps {
 }
 
 export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, maxWidth = 'max-w-lg' }) => {
+  const { t } = useTranslation('common');
   if (!isOpen) return null;
 
   return (
@@ -23,7 +25,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
           <button
             onClick={onClose}
             className="p-2 rounded-lg text-gray-400 hover:bg-[#FAF6EE] hover:text-[#0C261B] min-w-[40px] min-h-[40px] flex items-center justify-center"
-            aria-label="إغلاق"
+            aria-label={t('actions.close')}
           >
             <X className="w-5 h-5" />
           </button>

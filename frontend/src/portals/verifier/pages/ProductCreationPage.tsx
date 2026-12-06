@@ -64,7 +64,14 @@ export const ProductCreationPage: React.FC = () => {
     setParams({ batch: id }, { replace: true });
   };
 
-  const batch = queue.data?.find((item) => item.id === batchId) ?? null;
+  // Après « Mettre en marché », le lot publié quitte la file : on garde sa
+  // fiche à l'écran pour afficher la confirmation plutôt qu'une page vide.
+  const [lastBatch, setLastBatch] = useState<ProductQueueItem | null>(null);
+  const queued = queue.data?.find((item) => item.id === batchId) ?? null;
+  useEffect(() => {
+    if (queued) setLastBatch(queued);
+  }, [queued]);
+  const batch = queued ?? (lastBatch?.id === batchId ? lastBatch : null);
   const product = products.data?.[0] ?? null;
 
   return (
@@ -492,10 +499,19 @@ const ProductWorkbench: React.FC<{ batch: ProductQueueItem; product: BatchProduc
                 </Btn>
               )}
 
-              {published && (
-                <p className="text-xs font-semibold text-[#17693F] bg-[#E8F5EC] rounded-lg px-3 py-2 text-center">
-                  {t('verifier:product.published')}
-                </p>
+              {published && product && (
+                <div className="text-xs font-semibold text-[#17693F] bg-[#E8F5EC] rounded-lg px-3 py-2 text-center space-y-1">
+                  <p>{t('verifier:product.published')}</p>
+                  <a
+                    href={`/produit/${product.id}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-[#0C261B]"
+                  >
+                    {t('verifier:product.viewInShop')}
+                    <ArrowRight className="w-3 h-3 rtl:rotate-180" />
+                  </a>
+                </div>
               )}
             </div>
           </Panel>

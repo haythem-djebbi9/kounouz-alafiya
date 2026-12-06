@@ -22,7 +22,11 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
 
+# 127.0.0.1 et non « localhost » : dans l'image alpine, localhost se résout
+# d'abord en ::1 (IPv6) alors que nginx n'écoute qu'en IPv4. La sonde échouait
+# donc toujours et le conteneur restait « unhealthy » alors que le site
+# répondait normalement.
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget -qO- http://localhost/ >/dev/null 2>&1 || exit 1
+  CMD wget -qO- http://127.0.0.1/ >/dev/null 2>&1 || exit 1
 
 CMD ["nginx", "-g", "daemon off;"]

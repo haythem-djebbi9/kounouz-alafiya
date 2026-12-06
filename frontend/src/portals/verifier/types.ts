@@ -693,6 +693,8 @@ export interface QrQueueItem {
     productionDate: string;
     expiryDate: string | null;
     packaging: { packageType: string; size: string } | null;
+    /** Pots conditionnés (somme des unités d'emballage) : plafond des QR. */
+    unitsPackaged?: number;
   } | null;
   _count: { qrCodes: number };
 }

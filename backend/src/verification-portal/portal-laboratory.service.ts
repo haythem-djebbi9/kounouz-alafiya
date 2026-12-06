@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import {
   LabAnalysisStatus,
+  LabTestStatus,
   LabWorkflowStatus,
   NotificationType,
   Prisma,
@@ -284,6 +285,17 @@ export class PortalLaboratoryService {
     if (missing.length > 0) {
       throw new BadRequestException(
         `Paramètres non renseignés : ${missing.join(', ')}. Complétez le bulletin avant de le clôturer.`,
+      );
+    }
+    // Une mesure sans nombre lisible (« abc ») restait « non applicable » et ne
+    // pouvait donc jamais rendre le bulletin non conforme : un miel hors norme
+    // aurait pu être déclaré vérifié. Elle est refusée à la clôture.
+    const unreadable = measured.filter(
+      (r) => requiredKeys.includes(r.parameterKey) && r.status === LabTestStatus.NOT_APPLICABLE,
+    );
+    if (unreadable.length > 0) {
+      throw new BadRequestException(
+        `Valeurs illisibles : ${unreadable.map((r) => r.parameterKey).join(', ')}. Saisissez un nombre (ex. 17,2).`,
       );
     }
 

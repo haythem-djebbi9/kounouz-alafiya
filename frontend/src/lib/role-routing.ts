@@ -1,5 +1,19 @@
 import type { Role } from './api-types';
 
+// Fiche du guide intégré propre à chaque rôle (/guide?profil=…), ouverte
+// depuis la page « Aide » de chaque espace. Mêmes valeurs que GuidePage.
+const GUIDE_PROFILE: Record<Role, string> = {
+  CONSUMER: 'client',
+  PRODUCER: 'producteur',
+  FIELD_AGENT: 'agent',
+  VERIFICATION_TEAM: 'verification',
+  ADMIN: 'admin',
+};
+
+export function guidePathForRole(role?: Role | null): string {
+  return `/guide?profil=${role ? GUIDE_PROFILE[role] : 'parcours'}`;
+}
+
 // Redirige chaque rôle vers son espace une fois connecté.
 // L'équipe de vérification arrive sur son portail dédié ; l'ADMIN garde
 // /admin, d'où il pilote aussi le catalogue et les ventes (le portail

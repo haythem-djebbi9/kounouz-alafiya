@@ -39,9 +39,13 @@ export class PortalQrService {
     return process.env.PUBLIC_APP_URL ?? 'http://localhost:5173';
   }
 
-  /** Produits rattachés à un lot emballé : la file de l'écran Q01. */
-  generationQueue() {
-    return this.prisma.product.findMany({
+  /**
+   * Produits rattachés à un lot emballé : la file de l'écran Q01.
+   * `unitsPackaged` (pots conditionnés) permet à l'écran de proposer d'office
+   * le nombre de codes restant à tirer, plafond appliqué par `generate`.
+   */
+  async generationQueue() {
+    const products = await this.prisma.product.findMany({
       where: { batchId: { not: null } },
       select: {
         id: true,
@@ -56,12 +60,26 @@ export class PortalQrService {
             status: true,
             productionDate: true,
             expiryDate: true,
-            packaging: { select: { packageType: true, size: true } },
+            packaging: {
+              select: { packageType: true, size: true, units: { select: { quantity: true } } },
+            },
           },
         },
         _count: { select: { qrCodes: true } },
       },
       orderBy: { createdAt: 'desc' },
+    });
+    return products.map(({ batch, ...product }) => {
+      if (!batch) return { ...product, batch };
+      const { packaging, ...batchFields } = batch;
+      return {
+        ...product,
+        batch: {
+          ...batchFields,
+          packaging: packaging ? { packageType: packaging.packageType, size: packaging.size } : null,
+          unitsPackaged: (packaging?.units ?? []).reduce((sum, unit) => sum + unit.quantity, 0),
+        },
+      };
     });
   }
 

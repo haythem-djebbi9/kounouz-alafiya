@@ -89,7 +89,11 @@ export class SalesService {
 
   // --- Commandes ----------------------------------------------------------------
 
-  async createOrder(dto: CreateOrderDto, channel: SalesChannel, actorUserId?: string) {
+  /**
+   * @param actorUserId  membre de l'équipe qui saisit une vente partenaire (journal d'audit)
+   * @param customerUserId  compte client qui commande depuis la boutique (« Mes commandes »)
+   */
+  async createOrder(dto: CreateOrderDto, channel: SalesChannel, actorUserId?: string, customerUserId?: string) {
     const productIds = [...new Set(dto.items.map((item) => item.productId))];
     const products = await this.prisma.product.findMany({
       where: { id: { in: productIds } },
@@ -176,6 +180,7 @@ export class SalesService {
               customerEmail: dto.customerEmail,
               shippingAddress: dto.shippingAddress.trim(),
               city: dto.city.trim(),
+              customerUserId,
               channel,
               subtotal,
               shippingFee,
@@ -219,6 +224,32 @@ export class SalesService {
       where: status ? { status } : undefined,
       include: { items: { include: { producer: { select: { id: true, name: true, farmName: true } } } } },
       orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  /**
+   * « Mes commandes » du client connecté. Seules les informations utiles au
+   * client sont renvoyées : ni commission ni montant reversé au producteur.
+   */
+  findCustomerOrders(userId: string) {
+    return this.prisma.order.findMany({
+      where: { customerUserId: userId },
+      select: {
+        id: true,
+        orderNumber: true,
+        status: true,
+        subtotal: true,
+        shippingFee: true,
+        total: true,
+        city: true,
+        createdAt: true,
+        deliveredAt: true,
+        items: {
+          select: { id: true, productId: true, productName: true, packageSize: true, quantity: true, unitPrice: true, lineTotal: true },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 50,
     });
   }
 

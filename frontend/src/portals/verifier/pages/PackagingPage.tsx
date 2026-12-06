@@ -300,7 +300,9 @@ const PackagingWorkbench: React.FC<{
           <span className="ms-auto text-xs text-gray-500 tabular-nums">
             {t('verifier:packaging.progress', {
               done: packaging.progress.unitsCompleted,
-              total: packaging.progress.unitsTotal,
+              // Cible annoncée à l'ouverture : « 0 / 200 » plutôt que « 0 / 0 »
+              // tant qu'aucune unité n'est saisie.
+              total: Math.max(packaging.progress.unitsPlanned, packaging.progress.unitsTotal),
             })}
           </span>
         </div>

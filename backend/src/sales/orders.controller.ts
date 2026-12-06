@@ -21,6 +21,24 @@ export class OrdersController {
     return this.service.createOrder(dto, SalesChannel.ONLINE_STORE);
   }
 
+  // Même commande, passée par un client connecté : elle est rattachée à son
+  // compte et apparaît dans « Mes commandes ».
+  @ApiBearerAuth()
+  @Roles(Role.CONSUMER)
+  @Post('mine')
+  @ApiOperation({ summary: 'Passer une commande depuis son compte client' })
+  createMine(@CurrentUser() user: JwtPayload, @Body() dto: CreateOrderDto) {
+    return this.service.createOrder(dto, SalesChannel.ONLINE_STORE, undefined, user.sub);
+  }
+
+  @ApiBearerAuth()
+  @Roles(Role.CONSUMER)
+  @Get('mine')
+  @ApiOperation({ summary: 'Commandes du client connecté' })
+  findMine(@CurrentUser() user: JwtPayload) {
+    return this.service.findCustomerOrders(user.sub);
+  }
+
   @ApiBearerAuth()
   @Roles(Role.ADMIN, Role.VERIFICATION_TEAM)
   @Post('staff')

@@ -394,15 +394,41 @@ const AnalysisWorkbench: React.FC<{ analysis: PortalAnalysisDetail; locale: stri
                           {t(`verifier:parameters.${result.parameterKey}`)}
                         </Td>
                         <Td>
-                          <TextInput
-                            value={values[result.parameterKey] ?? ''}
-                            onChange={(e) =>
-                              setValues((v) => ({ ...v, [result.parameterKey]: e.target.value }))
-                            }
-                            disabled={locked}
-                            className="py-1 min-h-[30px] text-xs w-28"
-                            placeholder={locked ? '—' : t('verifier:laboratory.valuePlaceholder')}
-                          />
+                          {parameter?.kind === 'ABSENCE' ? (
+                            // Recherche de résidus : un choix, pas un texte libre.
+                            // Une saisie libre (« غير مكتشف », « absent »…) pouvait
+                            // être mal lue et rendre le bulletin non conforme.
+                            <SelectInput
+                              value={values[result.parameterKey] ?? ''}
+                              onChange={(e) =>
+                                setValues((v) => ({ ...v, [result.parameterKey]: e.target.value }))
+                              }
+                              disabled={locked}
+                              className="py-1 min-h-[30px] text-xs w-36"
+                              aria-label={t(`verifier:parameters.${result.parameterKey}`)}
+                            >
+                              <option value="">—</option>
+                              <option value="NOT_DETECTED">{t('verifier:testStatus.NOT_DETECTED')}</option>
+                              <option value="DETECTED">{t('verifier:testStatus.DETECTED')}</option>
+                              {(() => {
+                                // Valeur saisie avant la liste : conservée telle quelle.
+                                const current = values[result.parameterKey] ?? '';
+                                return current && current !== 'NOT_DETECTED' && current !== 'DETECTED' ? (
+                                  <option value={current}>{current}</option>
+                                ) : null;
+                              })()}
+                            </SelectInput>
+                          ) : (
+                            <TextInput
+                              value={values[result.parameterKey] ?? ''}
+                              onChange={(e) =>
+                                setValues((v) => ({ ...v, [result.parameterKey]: e.target.value }))
+                              }
+                              disabled={locked}
+                              className="py-1 min-h-[30px] text-xs w-28"
+                              placeholder={locked ? '—' : t('verifier:laboratory.valuePlaceholder')}
+                            />
+                          )}
                         </Td>
                         <Td className="text-xs text-gray-500">{result.unit ?? '—'}</Td>
                         <Td className="text-xs text-gray-500 whitespace-nowrap">

@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { BookOpen } from 'lucide-react';
+import { guidePathForRole } from '../../lib/role-routing';
 import { Card, CardHeader, CardTitle, Accordion, Input, Textarea, Button, Alert, StatusBadge, EmptyState } from '../../design-system';
 import { useAuth } from '../../lib/auth-context';
 import { ApiError } from '../../lib/api';
@@ -23,7 +26,7 @@ interface HelpSupportPanelProps {
 
 export const HelpSupportPanel: React.FC<HelpSupportPanelProps> = ({ initialTab = 'help' }) => {
   const { t } = useTranslation(['support', 'common']);
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const [tab, setTab] = useState<Tab>(initialTab);
   const [selectedTicketId, setSelectedTicketId] = useState<string | null>(null);
 
@@ -58,6 +61,20 @@ export const HelpSupportPanel: React.FC<HelpSupportPanelProps> = ({ initialTab =
 
       {tab === 'help' && (
         <div className="space-y-4">
+          {/* Guide intégré, ouvert sur la fiche du rôle connecté. */}
+          <Link
+            to={guidePathForRole(user?.role)}
+            className="flex items-center gap-4 rounded-xl border border-[#D49B37]/50 bg-[#FAF0DC] p-4 hover:bg-[#F6E6C4] transition-colors"
+          >
+            <BookOpen className="w-8 h-8 shrink-0 text-[#96661A]" aria-hidden="true" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold text-[#0C261B]">{t('support:helpCenter.guideTitle')}</span>
+              <span className="block text-sm text-[#3F524B]">{t('support:helpCenter.guideBody')}</span>
+            </span>
+            <span className="shrink-0 rounded-lg bg-[#0C261B] px-3 py-2 text-xs font-bold text-white">
+              {t('support:helpCenter.guideCta')}
+            </span>
+          </Link>
           <p className="text-sm text-gray-600">{t('support:helpCenter.intro')}</p>
           {topics.map((topic, i) => (
             <Card key={i}>

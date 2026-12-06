@@ -8,7 +8,10 @@
       { "title": "Comment savoir si un produit est authentique ?", "body": "Scannez le code QR présent sur le produit, ou saisissez le code imprimé sur la page de vérification publique pour voir toute la chaîne de traçabilité." },
       { "title": "Comment créer une nouvelle demande de vérification ?", "body": "Depuis le tableau de bord producteur, cliquez sur \"Vérifier mon miel\" et suivez les trois étapes." },
       { "title": "Qui répond aux tickets de support ?", "body": "L'équipe Admin et l'équipe de vérification suivent et répondent à tous les tickets de support depuis l'application." }
-    ]
+    ],
+    "guideTitle": "Guide d'utilisation pas à pas",
+    "guideBody": "Le parcours complet d'un miel et, pour votre rôle, chaque étape avec les menus et les boutons à utiliser.",
+    "guideCta": "Ouvrir le guide"
   },
   "faq": {
     "heading": "Questions fréquentes",

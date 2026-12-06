@@ -1,53 +1,290 @@
 {
   "title": "Guide d'utilisation",
-  "intro": "Comment utiliser Kounouz Alafiya, étape par étape, selon votre profil.",
+  "intro": "Comment utiliser Kounouz Alafiya pas à pas : le parcours complet d'un miel, puis le rôle de chacun.",
   "backHome": "Retour à l'accueil",
   "loginCta": "Se connecter",
-  "tabs": {
-    "consumer": "Consommateur",
+  "mySpace": "Aller à mon espace",
+  "whereLabel": "Où :",
+  "tipsTitle": "Bon à savoir",
+  "roles": {
+    "consumer": "Client",
     "producer": "Producteur",
     "agent": "Agent terrain",
-    "admin": "Admin / Équipe de vérification"
+    "verifier": "Équipe de vérification",
+    "admin": "Administrateur"
+  },
+  "tabs": {
+    "journey": "Parcours complet",
+    "consumer": "Client",
+    "producer": "Producteur",
+    "agent": "Agent terrain",
+    "verifier": "Équipe de vérification",
+    "admin": "Administrateur"
+  },
+  "journey": {
+    "heading": "Du rucher au client : le parcours d'un miel",
+    "where": "Chaque rôle a son espace : la boutique (client), /producteur, /agent, /verificateur et /admin. Après connexion, vous arrivez directement dans le vôtre.",
+    "steps": [
+      {
+        "role": "producer",
+        "title": "Le producteur dépose une demande de vérification",
+        "body": "Il décrit son miel (type, origine florale, quantité, période de récolte, rucher) et l'envoie à Kounouz. Ses deux pièces obligatoires — carte d'identité et enregistrement du rucher — doivent être déposées et validées."
+      },
+      {
+        "role": "verifier",
+        "title": "L'équipe étudie le dossier et planifie la collecte",
+        "body": "« Prendre en charge », puis accepter, demander un complément ou refuser. Sur une demande acceptée, elle choisit l'agent terrain, la date et le créneau de la visite."
+      },
+      {
+        "role": "agent",
+        "title": "L'agent prélève l'échantillon sur place",
+        "body": "Il démarre la collecte, enregistre l'échantillon (quantité, position GPS, photos), pose le scellé Kounouz devant le producteur et clôture la visite."
+      },
+      {
+        "role": "verifier",
+        "title": "Réception et analyse en laboratoire",
+        "body": "L'équipe réceptionne l'échantillon, conserve une portion de référence, l'envoie au laboratoire, saisit le bulletin d'analyse et le clôture : la conformité est calculée automatiquement."
+      },
+      {
+        "role": "verifier",
+        "title": "La décision : miel vérifié",
+        "body": "Si toutes les preuves sont réunies (scellé intact, portion de référence, bulletin conforme), l'équipe approuve : le miel est VÉRIFIÉ et le producteur est notifié."
+      },
+      {
+        "role": "verifier",
+        "title": "Du lot au miel en vente",
+        "body": "Création du lot vérifié, emballage (pots conditionnés), fiche produit (catégorie, prix, photos), génération des QR codes à coller sur les pots, puis « Mettre en marché » : le miel apparaît aussitôt dans la boutique."
+      },
+      {
+        "role": "consumer",
+        "title": "Le client achète et vérifie son pot",
+        "body": "Il commande dans la boutique (paiement à la livraison) et scanne le QR du pot : producteur, lot, date de mise en pot et résultats du laboratoire."
+      },
+      {
+        "role": "admin",
+        "title": "Suivi des commandes et des paiements",
+        "body": "L'administrateur fait avancer la commande (confirmée, expédiée, livrée) ; le producteur voit sa vente, la commission Kounouz et son net dans « Ventes & gains »."
+      }
+    ],
+    "tips": [
+      "Chaque étape débloque la suivante : l'application affiche toujours ce qu'il reste à faire et refuse une étape faite dans le désordre (par exemple une analyse sans scellé).",
+      "Pour une démonstration, ouvrez chaque rôle dans une fenêtre de navigation privée différente : vous restez connecté à plusieurs comptes en même temps.",
+      "Toutes les actions sont tracées (qui, quand, quoi) dans le journal d'audit de la console d'administration."
+    ]
   },
   "consumer": {
-    "heading": "En tant que consommateur",
+    "heading": "Client : acheter et vérifier un miel",
+    "where": "La boutique (page d'accueil) · « Vérification » dans le menu · votre compte : bouton « Mon compte » en haut de page",
     "steps": [
-      { "title": "Scannez le QR code", "body": "Scannez le code imprimé sur le produit avec l'appareil photo de votre téléphone, ou saisissez le code manuellement sur la page \"Vérifier un produit\"." },
-      { "title": "Consultez la traçabilité", "body": "Vous voyez l'origine du miel, le producteur, le lot, et les résultats du laboratoire." },
-      { "title": "Achetez en confiance", "body": "Parcourez la boutique en ligne et ajoutez les produits vérifiés à votre panier." },
-      { "title": "Créez un compte (facultatif)", "body": "Créez un compte client pour retrouver votre historique de commandes." }
+      {
+        "title": "Créez votre compte (facultatif)",
+        "body": "« Se connecter » puis « Créer un compte ». Vous pouvez commander sans compte ; avec un compte, vous retrouvez l'historique et le suivi de vos commandes."
+      },
+      {
+        "title": "Choisissez votre miel",
+        "body": "Dans la boutique, filtrez par catégorie et ouvrez une fiche : origine, producteur, formats disponibles et prix en dinars."
+      },
+      {
+        "title": "Ajoutez au panier",
+        "body": "Choisissez le format et la quantité. La livraison coûte 25 DT et devient gratuite dès 200 DT d'achat."
+      },
+      {
+        "title": "Passez commande",
+        "body": "Ouvrez le panier, « Commander · paiement à la livraison », indiquez téléphone, ville et adresse (nom et e-mail sont pré-remplis si vous êtes connecté), puis « Confirmer la commande ». Un numéro de commande (KZ…) s'affiche."
+      },
+      {
+        "title": "Suivez votre commande",
+        "body": "« Mon compte » → « Historique de mes commandes » : en attente, confirmée, expédiée, livrée."
+      },
+      {
+        "title": "Vérifiez un pot",
+        "body": "Scannez le QR code du pot avec l'appareil photo de votre téléphone, ou saisissez son code dans « Vérification ». La page affiche le producteur, le lot, la date de mise en pot et les résultats du laboratoire."
+      },
+      {
+        "title": "Signalez un doute",
+        "body": "Étiquette abîmée, pot suspect ? Sur la page de vérification, « Signalez-la » : l'équipe Kounouz reçoit une alerte."
+      }
+    ],
+    "tips": [
+      "Un QR code scanné de nombreuses fois, ou dans des lieux éloignés, déclenche une alerte anti-contrefaçon chez Kounouz.",
+      "Le site est disponible en arabe, en français et en anglais (choix de la langue en haut de page)."
     ]
   },
   "producer": {
-    "heading": "En tant que producteur",
+    "heading": "Producteur : faire vérifier et vendre son miel",
+    "where": "Espace producteur, /producteur (menu : Tableau de bord, Mon profil, Demandes de vérification, Mes échantillons, Mes lots, Mes produits, Ventes & gains)",
     "steps": [
-      { "title": "Créez votre compte producteur", "body": "Inscrivez-vous avec le nom de votre rucher/ferme et votre emplacement." },
-      { "title": "Connectez-vous", "body": "Accédez à votre tableau de bord producteur pour suivre vos demandes et produits." },
-      { "title": "Envoyez une demande de vérification", "body": "Décrivez votre miel (type, quantité) pour lancer le processus de vérification." },
-      { "title": "Suivez le statut", "body": "Suivez l'avancement : demande reçue, échantillon collecté, en laboratoire, vérifiée." },
-      { "title": "Produit publié", "body": "Une fois le lot vérifié, votre produit apparaît sur la marketplace avec son propre code QR." }
+      {
+        "title": "Créez votre compte producteur",
+        "body": "Sur la page d'inscription, choisissez « producteur » : nom, nom du rucher, emplacement. Kounouz examine ensuite votre profil."
+      },
+      {
+        "title": "Complétez votre profil",
+        "body": "« Mon profil » : informations personnelles, exploitation et « Ruchers » (gouvernorat, nombre de ruches, flore principale, position)."
+      },
+      {
+        "title": "Déposez vos pièces obligatoires",
+        "body": "« Mon profil » → « Documents » : carte d'identité et enregistrement du rucher (PDF ou photo). Tant que ces deux pièces ne sont pas validées, aucune demande ne peut être envoyée."
+      },
+      {
+        "title": "Créez une demande de vérification",
+        "body": "« Demandes de vérification » → « Nouvelle demande de vérification » : type de miel, origine florale (monoflorale ou multiflorale), quantité, saison et dates de récolte, rucher, méthode, mode de collecte (visite d'un agent Kounouz ou dépôt). Enregistrez un brouillon ou envoyez."
+      },
+      {
+        "title": "Répondez aux demandes de complément",
+        "body": "Si Kounouz a besoin d'une précision, la demande l'indique : répondez directement depuis sa fiche, elle repart en étude."
+      },
+      {
+        "title": "Recevez l'agent terrain",
+        "body": "À la date prévue, l'agent prélève l'échantillon et pose un scellé devant vous ; vous confirmez la collecte. Suivez-le dans « Mes échantillons »."
+      },
+      {
+        "title": "Suivez l'analyse et la décision",
+        "body": "Le statut évolue (en laboratoire, vérifié ou non conforme) ; chaque étape vous est notifiée (« Notifications »)."
+      },
+      {
+        "title": "Vos lots, produits et ventes",
+        "body": "Une fois votre miel vérifié : « Mes lots », puis « Mes produits » quand il est mis en vente. « Ventes & gains » détaille chaque vente, la commission Kounouz, votre net et vos règlements mensuels avec leur reçu."
+      }
+    ],
+    "tips": [
+      "Une demande peut rester en brouillon : reprenez-la quand vous voulez, ou supprimez-la.",
+      "Vos documents sont conservés de façon privée : seule l'équipe Kounouz y a accès."
     ]
   },
   "agent": {
-    "heading": "En tant qu'agent terrain",
+    "heading": "Agent terrain : prélever et sceller un échantillon",
+    "where": "Espace agent, /agent (menu : Tableau de bord, Mes missions, Collecte d'échantillon, Enregistrement des scellés, Chaîne de possession, Mes visites)",
     "steps": [
-      { "title": "Connectez-vous à votre espace", "body": "Votre tableau de bord liste vos tâches du jour." },
-      { "title": "Consultez les demandes de collecte", "body": "Voyez les demandes de vérification en attente d'un prélèvement d'échantillon." },
-      { "title": "Rendez-vous chez le producteur", "body": "Prélevez l'échantillon de miel sur place." },
-      { "title": "Enregistrez l'échantillon", "body": "Renseignez les détails (poids, photos) directement depuis l'application mobile." },
-      { "title": "Envoi au laboratoire", "body": "L'échantillon enregistré est automatiquement mis en file pour l'analyse en laboratoire." }
+      {
+        "title": "Consultez vos missions",
+        "body": "« Mes missions » liste les collectes qui vous sont confiées : producteur, adresse sur la carte, date et créneau. Une collecte acceptée mais pas encore planifiée peut aussi être prise : « Planifier la visite »."
+      },
+      {
+        "title": "Préparez votre matériel",
+        "body": "Dans la fiche de la mission, cochez le matériel emporté : kit de prélèvement, flacons stériles, scellés, étiquettes, appareil photo, GPS."
+      },
+      {
+        "title": "Démarrez la collecte",
+        "body": "Sur place : « Démarrer la collecte »."
+      },
+      {
+        "title": "Enregistrez l'échantillon",
+        "body": "Type de miel, quantité et unité, nombre de flacons, provenance (ruches, stockage, extraction…), date et heure, position GPS (automatique sur téléphone ; sur ordinateur, saisissez latitude et longitude), photos."
+      },
+      {
+        "title": "Posez le scellé",
+        "body": "Numéro du scellé (ou « Générer un numéro »), photo du scellé posé, intégrité confirmée."
+      },
+      {
+        "title": "Clôturez avec le producteur",
+        "body": "Le producteur confirme la collecte devant vous : « Confirmer et clôturer »."
+      },
+      {
+        "title": "Tracez le transport",
+        "body": "« Chaîne de possession » : remise au transport, en transit, position, incident éventuel, jusqu'à la réception chez Kounouz."
+      }
+    ],
+    "tips": [
+      "Si votre position est à plus de 2 km du rucher, l'application vous le signale : vérifiez l'adresse avant de prélever.",
+      "Une mission peut être reprogrammée, avec un motif, tant qu'aucun échantillon n'a été prélevé."
+    ]
+  },
+  "verifier": {
+    "heading": "Équipe de vérification : du dossier au miel en vente",
+    "where": "Portail de vérification, /verificateur (menu : Revue des demandes, Gestion des échantillons, Laboratoire, Décision de vérification, Lots vérifiés, Emballage, Produits, Gestion des QR)",
+    "steps": [
+      {
+        "title": "Étudiez la demande",
+        "body": "« Revue des demandes » : ouvrez la demande, « Prendre en charge », contrôlez le dossier et les pièces du producteur. Puis « Accepter la demande », « Demander un complément » ou « Refuser » (motif obligatoire)."
+      },
+      {
+        "title": "Planifiez la collecte",
+        "body": "Sur la demande acceptée : agent terrain, date, créneau, quantité attendue, nombre de flacons et consignes. L'agent la retrouve dans ses missions."
+      },
+      {
+        "title": "Réceptionnez l'échantillon",
+        "body": "« Gestion des échantillons » : à l'arrivée, « Marquer comme réceptionné », puis enregistrez la portion de référence conservée par Kounouz (lieu, conditions, durée)."
+      },
+      {
+        "title": "Envoyez au laboratoire",
+        "body": "« Envoyer au laboratoire », puis dans « Laboratoire » : « Ouvrir l'analyse » (laboratoire partenaire, échéance)."
+      },
+      {
+        "title": "Saisissez le bulletin",
+        "body": "Humidité, HMF, diastase, conductivité, pH et acidité libre en chiffres (ex. 17,2) ; antibiotiques : « Non détecté » ou « Détecté » ; profils des sucres et des pollens en texte. Joignez le bulletin PDF, « Enregistrer les résultats », puis « Clôturer l'analyse » : la conformité est calculée."
+      },
+      {
+        "title": "Décidez",
+        "body": "« Décision de vérification » : ouvrez le dossier, contrôlez la liste des preuves, choisissez « Approuver », « Refuser » ou « Demander une analyse complémentaire » (commentaire obligatoire), puis « Confirmer la décision »."
+      },
+      {
+        "title": "Créez le lot vérifié",
+        "body": "« Lots vérifiés » → « Créer un lot vérifié » depuis la vérification approuvée : quantité en kg, date de production, origine, saison, date limite."
+      },
+      {
+        "title": "Emballez",
+        "body": "Dans « Lots vérifiés », « Lancer l'emballage ». Puis « Emballage » : type de pot, format et nombre de pots, « Ouvrir l'emballage » ; « Ajouter une unité » (quantité de pots, statut « Terminée ») et « Finaliser l'emballage »."
+      },
+      {
+        "title": "Ajoutez le miel à vendre",
+        "body": "« Produits » → choisissez le lot emballé → « Créer le produit » : nom, catégorie, description, prix en DT, poids net, ingrédients, conservation, photos ; ajoutez au besoin d'autres formats avec leur prix et leur stock."
+      },
+      {
+        "title": "Générez les QR codes",
+        "body": "« Gestion des QR » : le nombre de codes est proposé d'office (les pots restants) ; choisissez modèle et langue, « Générer des QR codes », puis « Exporter les codes (CSV) » pour imprimer les étiquettes à coller sur les pots."
+      },
+      {
+        "title": "Mettez en vente",
+        "body": "Dans la fiche produit, « Mettre en marché » : le miel apparaît aussitôt dans la boutique, dans sa catégorie ; « Voir dans la boutique » ouvre sa fiche publique."
+      }
+    ],
+    "tips": [
+      "Un miel dont le bulletin n'est pas conforme ne peut pas être approuvé, quel que soit l'opérateur.",
+      "« Suspendre / rappeler » un lot retire immédiatement ses produits de la vente ; « Lever la suspension » les remet en marché.",
+      "Un QR code peut être désactivé (pot perdu ou volé) : sa page de vérification l'indique alors au client."
     ]
   },
   "admin": {
-    "heading": "En tant qu'admin / équipe de vérification",
+    "heading": "Administrateur : piloter la plateforme",
+    "where": "Console d'administration, /admin",
     "steps": [
-      { "title": "Connectez-vous à l'espace admin", "body": "Votre tableau de bord donne une vue d'ensemble de l'activité en cours." },
-      { "title": "Traitez les demandes", "body": "Dans \"Traçabilité → Demandes\", acceptez ou refusez chaque demande de vérification." },
-      { "title": "Suivez les échantillons et scellés", "body": "Vérifiez que chaque échantillon collecté est bien scellé avant envoi au laboratoire." },
-      { "title": "Saisissez le résultat du laboratoire", "body": "Dans \"Laboratoire\", enregistrez les résultats d'analyse reçus." },
-      { "title": "Validez la vérification", "body": "Dans \"Vérification\", validez ou rejetez le lot selon les résultats." },
-      { "title": "Gérez le catalogue", "body": "Une fois le lot vérifié, gérez son emballage, ses produits, ses catégories et son code QR dans \"Catalogue\"." },
-      { "title": "Pilotez l'activité", "body": "Consultez les rapports, gérez l'équipe et les demandes de support dans \"Pilotage\"." }
+      {
+        "title": "Gérez les catégories de la boutique",
+        "body": "« Catégories » → « Nouvelle catégorie » : nom, description, image (adresse web, facultative), catégorie parente (ex. « Miel de thym » sous « Miels »), ordre d'affichage, active ou non. Elle apparaît dans les filtres de la boutique ; une catégorie inactive est masquée."
+      },
+      {
+        "title": "Gérez les comptes",
+        "body": "« Utilisateurs & rôles » → « Ajouter un utilisateur » : membre de l'équipe de vérification, agent terrain ou administrateur ; activez ou désactivez un compte."
+      },
+      {
+        "title": "Validez les producteurs",
+        "body": "« Producteurs » : profil, ruchers et pièces ; validez, suspendez ou refusez."
+      },
+      {
+        "title": "Gérez les laboratoires",
+        "body": "« Laboratoires » : ajoutez un laboratoire partenaire et approuvez-le ; seul un laboratoire actif reçoit des analyses."
+      },
+      {
+        "title": "Traitez les commandes",
+        "body": "« Ventes » → « Commandes » : confirmez, expédiez, marquez comme livrée ou annulez (le stock est restitué). Le client voit le statut dans son compte."
+      },
+      {
+        "title": "Commission et règlements",
+        "body": "« Commission » : taux prélevé sur chaque vente. « Règlements producteurs » : montants dus par mois et enregistrement des versements."
+      },
+      {
+        "title": "Surveillez",
+        "body": "« Analyse des scans QR » et « Alertes anti-contrefaçon » : scans suspects ; « Journal d'audit » : qui a fait quoi, et quand."
+      },
+      {
+        "title": "Contenus et support",
+        "body": "« Blog » : articles de la vitrine ; « Support » : demandes des utilisateurs."
+      }
+    ],
+    "tips": [
+      "Les étapes de vérification (réception, analyse, décision, lot, emballage, QR) reviennent à l'équipe de vérification. Un administrateur peut les faire depuis le « Portail vérification », mais doit alors indiquer un motif : l'action est tracée.",
+      "Pour mettre un nouveau miel en vente, l'administrateur crée d'abord sa catégorie si besoin ; l'équipe de vérification crée ensuite le produit depuis un lot vérifié (onglet « Équipe de vérification »)."
     ]
   }
 }

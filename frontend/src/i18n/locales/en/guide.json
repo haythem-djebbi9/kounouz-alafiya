@@ -1,53 +1,290 @@
 {
-  "title": "User Guide",
-  "intro": "How to use Kounouz Alafiya, step by step, based on your role.",
+  "title": "User guide",
+  "intro": "How to use Kounouz Alafiya step by step: the complete journey of a honey, then what each role does.",
   "backHome": "Back to home",
-  "loginCta": "Log in",
-  "tabs": {
-    "consumer": "Consumer",
+  "loginCta": "Sign in",
+  "mySpace": "Go to my workspace",
+  "whereLabel": "Where:",
+  "tipsTitle": "Good to know",
+  "roles": {
+    "consumer": "Customer",
     "producer": "Producer",
     "agent": "Field agent",
-    "admin": "Admin / Verification team"
+    "verifier": "Verification team",
+    "admin": "Administrator"
+  },
+  "tabs": {
+    "journey": "Complete journey",
+    "consumer": "Customer",
+    "producer": "Producer",
+    "agent": "Field agent",
+    "verifier": "Verification team",
+    "admin": "Administrator"
+  },
+  "journey": {
+    "heading": "From the apiary to the customer: the journey of a honey",
+    "where": "Each role has its own workspace: the shop (customer), /producteur, /agent, /verificateur and /admin. After signing in, you land directly in yours.",
+    "steps": [
+      {
+        "role": "producer",
+        "title": "The producer submits a verification request",
+        "body": "They describe their honey (type, floral origin, quantity, harvest period, apiary) and send it to Kounouz. Their two mandatory documents — national ID and apiary registration — must be uploaded and approved."
+      },
+      {
+        "role": "verifier",
+        "title": "The team reviews the file and schedules the collection",
+        "body": "\"Start review\", then accept, request more information or reject. On an accepted request, the team picks the field agent, the date and the time slot of the visit."
+      },
+      {
+        "role": "agent",
+        "title": "The agent collects the sample on site",
+        "body": "The agent starts the collection, records the sample (quantity, GPS position, photos), applies the Kounouz seal in front of the producer and closes the visit."
+      },
+      {
+        "role": "verifier",
+        "title": "Reception and laboratory analysis",
+        "body": "The team receives the sample, keeps a reference portion, sends it to the laboratory, enters the analysis report and closes it: compliance is calculated automatically."
+      },
+      {
+        "role": "verifier",
+        "title": "The decision: verified honey",
+        "body": "When all evidence is in place (intact seal, reference portion, compliant report), the team approves: the honey is VERIFIED and the producer is notified."
+      },
+      {
+        "role": "verifier",
+        "title": "From batch to honey on sale",
+        "body": "Verified batch, packaging (filled jars), product sheet (category, price, photos), QR codes to stick on the jars, then \"Activate on market\": the honey appears in the shop at once."
+      },
+      {
+        "role": "consumer",
+        "title": "The customer buys and checks the jar",
+        "body": "They order in the shop (pay on delivery) and scan the QR code on the jar: producer, batch, packaging date and laboratory results."
+      },
+      {
+        "role": "admin",
+        "title": "Order and payment follow-up",
+        "body": "The administrator moves the order forward (confirmed, shipped, delivered); the producer sees the sale, the Kounouz commission and their net amount in \"Sales & Earnings\"."
+      }
+    ],
+    "tips": [
+      "Each step unlocks the next one: the app always shows what is left to do and refuses a step done out of order (for example an analysis without a seal).",
+      "For a demonstration, open each role in a different private browsing window: you stay signed in to several accounts at the same time.",
+      "Every action is logged (who, when, what) in the audit log of the administration console."
+    ]
   },
   "consumer": {
-    "heading": "As a consumer",
+    "heading": "Customer: buy and verify a honey",
+    "where": "The shop (home page) · \"Verify\" in the menu · your account: \"My account\" button at the top of the page",
     "steps": [
-      { "title": "Scan the QR code", "body": "Scan the code printed on the product with your phone's camera, or type the code manually on the \"Verify a product\" page." },
-      { "title": "Check the traceability", "body": "See the honey's origin, the producer, the batch, and the lab results." },
-      { "title": "Shop with confidence", "body": "Browse the online store and add verified products to your cart." },
-      { "title": "Create an account (optional)", "body": "Create a customer account to keep track of your order history." }
+      {
+        "title": "Create your account (optional)",
+        "body": "\"Sign in\", then \"Create an account\". You can order without an account; with one, you keep the history and tracking of your orders."
+      },
+      {
+        "title": "Choose your honey",
+        "body": "In the shop, filter by category and open a product: origin, producer, available sizes and price in dinars."
+      },
+      {
+        "title": "Add to cart",
+        "body": "Choose the size and quantity. Delivery costs 25 TND and is free from 200 TND."
+      },
+      {
+        "title": "Place your order",
+        "body": "Open the cart, \"Order · pay on delivery\", enter your phone, city and address (name and e-mail are pre-filled when you are signed in), then \"Confirm order\". An order number (KZ…) is displayed."
+      },
+      {
+        "title": "Track your order",
+        "body": "\"My account\" → \"My order history\": pending, confirmed, shipped, delivered."
+      },
+      {
+        "title": "Verify a jar",
+        "body": "Scan the QR code on the jar with your phone camera, or type its code in \"Verify\". The page shows the producer, the batch, the packaging date and the laboratory results."
+      },
+      {
+        "title": "Report a doubt",
+        "body": "Damaged label, suspicious jar? On the verification page, \"Report it\": the Kounouz team receives an alert."
+      }
+    ],
+    "tips": [
+      "A QR code scanned many times, or in distant places, triggers an anti-counterfeit alert at Kounouz.",
+      "The site is available in Arabic, French and English (language selector at the top of the page)."
     ]
   },
   "producer": {
-    "heading": "As a producer",
+    "heading": "Producer: get your honey verified and sell it",
+    "where": "Producer workspace, /producteur (menu: Dashboard, My Profile, Verification Requests, My Samples, My Batches, My Products, Sales & Earnings)",
     "steps": [
-      { "title": "Create your producer account", "body": "Sign up with your apiary/farm name and location." },
-      { "title": "Log in", "body": "Access your producer dashboard to track your requests and products." },
-      { "title": "Submit a verification request", "body": "Describe your honey (type, quantity) to start the verification process." },
-      { "title": "Track the status", "body": "Follow progress: request received, sample collected, at the lab, verified." },
-      { "title": "Product published", "body": "Once the batch is verified, your product appears on the marketplace with its own QR code." }
+      {
+        "title": "Create your producer account",
+        "body": "On the sign-up page, choose \"producer\": name, apiary name, location. Kounouz then reviews your profile."
+      },
+      {
+        "title": "Complete your profile",
+        "body": "\"My Profile\": personal information, farm information and \"Apiaries\" (governorate, number of hives, main flora, position)."
+      },
+      {
+        "title": "Upload your mandatory documents",
+        "body": "\"My Profile\" → \"Documents\": national ID and apiary registration (PDF or photo). Until both are approved, no request can be sent."
+      },
+      {
+        "title": "Create a verification request",
+        "body": "\"Verification Requests\" → \"New Verification Request\": honey type, floral origin (monofloral or multifloral), quantity, harvest season and dates, apiary, method, collection mode (visit by a Kounouz agent or drop-off). Save a draft or send it."
+      },
+      {
+        "title": "Answer requests for information",
+        "body": "If Kounouz needs a clarification, the request shows it: answer directly from its page and it goes back to review."
+      },
+      {
+        "title": "Welcome the field agent",
+        "body": "On the planned date, the agent takes the sample and applies a seal in front of you; you confirm the collection. Follow it in \"My Samples\"."
+      },
+      {
+        "title": "Follow the analysis and the decision",
+        "body": "The status changes (in laboratory, verified or non-compliant); you are notified at each step (\"Notifications\")."
+      },
+      {
+        "title": "Your batches, products and sales",
+        "body": "Once your honey is verified: \"My Batches\", then \"My Products\" when it goes on sale. \"Sales & Earnings\" details each sale, the Kounouz commission, your net amount and your monthly settlements with their receipt."
+      }
+    ],
+    "tips": [
+      "A request can stay as a draft: resume it whenever you want, or delete it.",
+      "Your documents are stored privately: only the Kounouz team can access them."
     ]
   },
   "agent": {
-    "heading": "As a field agent",
+    "heading": "Field agent: collect and seal a sample",
+    "where": "Agent workspace, /agent (menu: Dashboard, My Assignments, Sample Collection, Secure Seal Registration, Chain of Custody, My Visits)",
     "steps": [
-      { "title": "Log in to your space", "body": "Your dashboard lists today's tasks." },
-      { "title": "Check collection requests", "body": "See verification requests waiting for a sample to be collected." },
-      { "title": "Visit the producer", "body": "Collect the honey sample on site." },
-      { "title": "Record the sample", "body": "Enter the details (weight, photos) directly from the mobile app." },
-      { "title": "Sent to the lab", "body": "The recorded sample is automatically queued for lab analysis." }
+      {
+        "title": "Check your assignments",
+        "body": "\"My Assignments\" lists the collections entrusted to you: producer, address on the map, date and time slot. An accepted collection that is not scheduled yet can also be taken: \"Plan the visit\"."
+      },
+      {
+        "title": "Prepare your equipment",
+        "body": "On the assignment page, tick the equipment you carry: sampling kit, sterile containers, seals, labels, camera, GPS."
+      },
+      {
+        "title": "Start the collection",
+        "body": "On site: \"Start Collection\"."
+      },
+      {
+        "title": "Record the sample",
+        "body": "Honey type, quantity and unit, number of containers, source (hives, storage, extraction…), date and time, GPS position (automatic on a phone; on a computer, type the latitude and longitude), photos."
+      },
+      {
+        "title": "Apply the seal",
+        "body": "Seal number (or \"Generate a number\"), photo of the applied seal, integrity confirmed."
+      },
+      {
+        "title": "Close with the producer",
+        "body": "The producer confirms the collection in front of you: \"Confirm & close visit\"."
+      },
+      {
+        "title": "Track the transport",
+        "body": "\"Chain of Custody\": released for transport, in transit, position, possible incident, until Kounouz receives it."
+      }
+    ],
+    "tips": [
+      "If your position is more than 2 km from the apiary, the app warns you: check the address before sampling.",
+      "An assignment can be rescheduled, with a reason, as long as no sample has been taken."
+    ]
+  },
+  "verifier": {
+    "heading": "Verification team: from the file to honey on sale",
+    "where": "Verification portal, /verificateur (menu: Request Review, Sample Management, Laboratory, Verification Decision, Verified Batches, Packaging, Products, QR Management)",
+    "steps": [
+      {
+        "title": "Review the request",
+        "body": "\"Request Review\": open the request, \"Start review\", check the file and the producer's documents. Then \"Accept the request\", \"Request more information\" or \"Reject\" (reason required)."
+      },
+      {
+        "title": "Schedule the collection",
+        "body": "On the accepted request: field agent, date, time slot, expected quantity, number of containers and instructions. The agent finds it in their assignments."
+      },
+      {
+        "title": "Receive the sample",
+        "body": "\"Sample Management\": on arrival, \"Mark as received\", then record the reference portion kept by Kounouz (location, conditions, duration)."
+      },
+      {
+        "title": "Send to the laboratory",
+        "body": "\"Move to laboratory\", then in \"Laboratory\": \"Open analysis\" (partner laboratory, due date)."
+      },
+      {
+        "title": "Enter the report",
+        "body": "Moisture, HMF, diastase, conductivity, pH and free acidity as numbers (e.g. 17.2); antibiotics: \"Not detected\" or \"Detected\"; sugar and pollen profiles as text. Attach the PDF report, \"Save results\", then \"Mark as completed\": compliance is calculated."
+      },
+      {
+        "title": "Decide",
+        "body": "\"Verification Decision\": open the file, check the evidence list, choose \"Approve\", \"Reject\" or \"Request additional analysis\" (comment required), then \"Confirm decision\"."
+      },
+      {
+        "title": "Create the verified batch",
+        "body": "\"Verified Batches\" → \"Create verified batch\" from the approved verification: quantity in kg, production date, origin, season, expiry date."
+      },
+      {
+        "title": "Package",
+        "body": "In \"Verified Batches\", \"Proceed to packaging\". Then \"Packaging\": jar type, size and number of jars, \"Open packaging\"; \"Add packaging unit\" (number of jars, status \"Completed\") and \"Complete packaging\"."
+      },
+      {
+        "title": "Add the honey for sale",
+        "body": "\"Products\" → choose the packaged batch → \"Create product\": name, category, description, price in TND, net weight, ingredients, storage, photos; add other sizes with their price and stock if needed."
+      },
+      {
+        "title": "Generate the QR codes",
+        "body": "\"QR Management\": the number of codes is suggested for you (the jars left); choose template and language, \"Generate QR codes\", then \"Export codes (CSV)\" to print the labels to stick on the jars."
+      },
+      {
+        "title": "Put it on sale",
+        "body": "On the product page, \"Activate on market\": the honey appears in the shop at once, in its category; \"View in the shop\" opens its public page."
+      }
+    ],
+    "tips": [
+      "A honey whose report is not compliant cannot be approved, whoever the operator is.",
+      "\"Suspend / recall\" a batch removes its products from sale immediately; \"Lift suspension\" puts them back on the market.",
+      "A QR code can be deactivated (lost or stolen jar): its verification page then tells the customer."
     ]
   },
   "admin": {
-    "heading": "As admin / verification team",
+    "heading": "Administrator: run the platform",
+    "where": "Administration console, /admin",
     "steps": [
-      { "title": "Log in to the admin space", "body": "Your dashboard gives an overview of current activity." },
-      { "title": "Process requests", "body": "Under \"Traceability → Requests\", accept or reject each verification request." },
-      { "title": "Track samples and seals", "body": "Make sure each collected sample is properly sealed before it's sent to the lab." },
-      { "title": "Enter the lab result", "body": "Under \"Laboratory\", record the analysis results you receive." },
-      { "title": "Validate the verification", "body": "Under \"Verification\", approve or reject the batch based on the results." },
-      { "title": "Manage the catalog", "body": "Once the batch is verified, manage its packaging, products, categories, and QR code under \"Catalog\"." },
-      { "title": "Steer the operation", "body": "Check reports, manage the team, and handle support requests under \"Steering\"." }
+      {
+        "title": "Manage the shop categories",
+        "body": "\"Categories\" → \"New category\": name, description, image (web address, optional), parent category (e.g. \"Thyme honey\" under \"Honeys\"), display order, active or not. It appears in the shop filters; an inactive category is hidden."
+      },
+      {
+        "title": "Manage accounts",
+        "body": "\"Users & Roles\" → \"Add User\": verification team member, field agent or administrator; activate or deactivate an account."
+      },
+      {
+        "title": "Approve producers",
+        "body": "\"Producers\": profile, apiaries and documents; approve, suspend or reject."
+      },
+      {
+        "title": "Manage laboratories",
+        "body": "\"Laboratories\": add a partner laboratory and approve it; only an active laboratory receives analyses."
+      },
+      {
+        "title": "Process orders",
+        "body": "\"Sales\" → \"Orders\": confirm, ship, mark as delivered or cancel (stock is restored). The customer sees the status in their account."
+      },
+      {
+        "title": "Commission and settlements",
+        "body": "\"Commission\": rate taken on each sale. \"Producer settlements\": amounts due per month and recording of payments."
+      },
+      {
+        "title": "Monitor",
+        "body": "\"QR Scan Analytics\" and \"Anti-Counterfeit Alerts\": suspicious scans; \"Audit Logs\": who did what, and when."
+      },
+      {
+        "title": "Content and support",
+        "body": "\"Blog\": articles of the showcase site; \"Support\": requests from users."
+      }
+    ],
+    "tips": [
+      "Verification steps (reception, analysis, decision, batch, packaging, QR) belong to the verification team. An administrator can perform them from the \"Verification portal\", but must then give a reason: the action is logged.",
+      "To put a new honey on sale, the administrator first creates its category if needed; the verification team then creates the product from a verified batch (\"Verification team\" tab)."
     ]
   }
 }

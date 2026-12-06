@@ -153,8 +153,13 @@ const GenerationWorkbench: React.FC<{ product: QrQueueItem; locale: string }> = 
   const [error, setError] = useState('');
   const [lastGeneration, setLastGeneration] = useState<QrGeneration | null>(null);
 
+  // Le tirage est plafonné au nombre de pots conditionnés : on propose
+  // d'office ce qui reste à générer (sans unités saisies, pas de plafond).
+  const unitsPackaged = product.batch?.unitsPackaged ?? 0;
+  const remaining = unitsPackaged > 0 ? Math.max(unitsPackaged - product._count.qrCodes, 0) : null;
+
   const [form, setForm] = useState({
-    quantity: '1000',
+    quantity: String(remaining ?? 100),
     qrType: QR_TYPES[0],
     qrFormat: QR_FORMATS[0],
     destinationUrl: '',
@@ -198,6 +203,9 @@ const GenerationWorkbench: React.FC<{ product: QrQueueItem; locale: string }> = 
         options,
       });
       setLastGeneration(result);
+      if (remaining !== null) {
+        setForm((f) => ({ ...f, quantity: String(Math.max(remaining - Number(f.quantity), 0)) }));
+      }
     } catch (err) {
       setError(err instanceof ApiError ? err.message : t('verifier:errors.generic'));
     }
@@ -264,10 +272,19 @@ const GenerationWorkbench: React.FC<{ product: QrQueueItem; locale: string }> = 
         {/* 2. Réglages */}
         <Panel className="lg:col-span-4" title={t('verifier:qr.settings')}>
           <form onSubmit={submit} className="space-y-3">
-            <Field label={t('verifier:qr.quantity')} required hint={t('verifier:qr.quantityHint')}>
+            <Field
+              label={t('verifier:qr.quantity')}
+              required
+              hint={
+                remaining === null
+                  ? t('verifier:qr.quantityHint')
+                  : `${t('verifier:qr.quantityHint')} ${t('verifier:qr.quantityRemaining', { n: remaining })}`
+              }
+            >
               <TextInput
                 type="number"
                 min="1"
+                max={remaining ?? undefined}
                 value={form.quantity}
                 onChange={(e) => setForm((f) => ({ ...f, quantity: e.target.value }))}
                 required
@@ -301,7 +318,7 @@ const GenerationWorkbench: React.FC<{ product: QrQueueItem; locale: string }> = 
               <TextInput
                 value={form.destinationUrl}
                 onChange={(e) => setForm((f) => ({ ...f, destinationUrl: e.target.value }))}
-                placeholder="https://kounouzalafiya.tn/verify"
+                placeholder={`${window.location.origin}/verify`}
               />
             </Field>
             <div className="grid gap-3 sm:grid-cols-2">

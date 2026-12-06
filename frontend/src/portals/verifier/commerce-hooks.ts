@@ -41,7 +41,12 @@ function qs(params: Record<string, unknown>): string {
 
 function useInvalidatePortal() {
   const queryClient = useQueryClient();
-  return () => queryClient.invalidateQueries({ queryKey: KEY });
+  return () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: KEY }),
+      // Boutique : un miel mis en vente ou modifié s'y voit sans recharger.
+      queryClient.invalidateQueries({ queryKey: ['public'] }),
+    ]);
 }
 
 // --- Lots vérifiés (B01 / B04) ------------------------------------------------

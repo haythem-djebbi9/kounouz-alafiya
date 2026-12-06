@@ -8,7 +8,10 @@
       { "title": "How do I know a product is authentic?", "body": "Scan the QR code on the product, or enter the printed code on the public verification page to see the full traceability chain." },
       { "title": "How do I create a new verification request?", "body": "From the producer dashboard, click \"Verify my honey\" and follow the three steps." },
       { "title": "Who answers support tickets?", "body": "The Admin team and the verification team track and reply to all support tickets from within the app." }
-    ]
+    ],
+    "guideTitle": "Step-by-step user guide",
+    "guideBody": "The complete journey of a honey and, for your role, every step with the menus and buttons to use.",
+    "guideCta": "Open the guide"
   },
   "faq": {
     "heading": "Frequently asked questions",

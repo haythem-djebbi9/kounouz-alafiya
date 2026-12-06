@@ -14,7 +14,10 @@ import {
 } from 'lucide-react';
 import { SHIPPING_FEE, isShippingFree } from '../lib/shop-rules';
 import confetti from 'canvas-confetti';
+import { useQueryClient } from '@tanstack/react-query';
 import { api, ApiError, NetworkError, newIdempotencyKey } from '../lib/api';
+import { useAuth } from '../lib/auth-context';
+import { CUSTOMER_ORDERS_KEY } from './AccountModal';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -36,6 +39,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 }) => {
   const { t } = useTranslation('marketplace');
   const formatPrice = usePriceFormatter();
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  // Client connecté : la commande est rattachée à son compte (« Mes commandes »).
+  const isCustomerAccount = user?.role === 'CONSUMER';
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [orderComplete, setOrderComplete] = useState(false);
   const [showForm, setShowForm] = useState(false);
@@ -64,6 +71,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const handleCheckout = async (e?: React.FormEvent) => {
     e?.preventDefault();
     if (!showForm) {
+      // Nom et e-mail du compte proposés d'office : le client n'a plus qu'à
+      // indiquer son téléphone et son adresse de livraison.
+      if (isCustomerAccount && user) {
+        setCustomer((c) => ({
+          ...c,
+          customerName: c.customerName || user.name,
+          customerEmail: c.customerEmail || user.email,
+        }));
+      }
       setShowForm(true);
       return;
     }
@@ -71,7 +87,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     setIsCheckingOut(true);
     try {
       const order = await api.post<{ orderNumber: string }>(
-        '/orders',
+        isCustomerAccount ? '/orders/mine' : '/orders',
         {
           customerName: customer.customerName,
           customerPhone: customer.customerPhone,
@@ -87,9 +103,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         },
         // Une commande envoyée deux fois (double clic, réseau lent) n'est
         // enregistrée qu'une seule fois.
-        { skipAuth: true, idempotencyKey: checkoutKey },
+        isCustomerAccount
+          ? { idempotencyKey: checkoutKey }
+          : { skipAuth: true, idempotencyKey: checkoutKey },
       );
       setOrderNumber(order.orderNumber);
+      if (isCustomerAccount) {
+        void queryClient.invalidateQueries({ queryKey: CUSTOMER_ORDERS_KEY });
+      }
     } catch (err) {
       setIsCheckingOut(false);
       setCheckoutError(
