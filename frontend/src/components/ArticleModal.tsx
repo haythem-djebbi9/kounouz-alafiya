@@ -41,7 +41,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({ slug, onClose, onVer
   const content = pickLocalized(post?.content, lang);
 
   const share = async () => {
-    const url = `${window.location.origin}/blog/${slug}`;
+    const url = `${window.location.origin}/${lang}/blog/${slug}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: title.text, url });

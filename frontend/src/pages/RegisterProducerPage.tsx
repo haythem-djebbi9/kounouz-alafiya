@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { usePageMeta } from '../lib/page-meta';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth-context';
@@ -8,6 +9,7 @@ import { Logo } from '../components/Logo';
 
 export const RegisterProducerPage: React.FC = () => {
   const { t } = useTranslation(['auth']);
+  usePageMeta();
   const { registerProducer } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', password: '', farmName: '', location: '' });

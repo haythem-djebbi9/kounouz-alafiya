@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Mail, Lock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { usePageMeta } from '../lib/page-meta';
 import { useAuth } from '../lib/auth-context';
 import { ApiError, NetworkError } from '../lib/api';
 import { postLoginPath } from '../lib/role-routing';
@@ -9,7 +10,8 @@ import { Button, Input, Alert } from '../design-system';
 import { Logo } from '../components/Logo';
 
 export const LoginPage: React.FC = () => {
-  const { t } = useTranslation(['auth']);
+  const { t } = useTranslation(['auth', 'marketplace']);
+  usePageMeta(t('marketplace:actions.login'));
   const { login, completeTwoFactorLogin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

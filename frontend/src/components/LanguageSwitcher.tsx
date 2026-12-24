@@ -1,8 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Globe, Check } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { SUPPORTED_LANGUAGES, persistLanguage, type SupportedLanguage } from '../i18n';
 import { useAuth } from '../lib/auth-context';
+
+// Chaque langue s'affiche dans sa propre écriture : on la reconnaît même quand
+// l'interface est dans une langue qu'on ne lit pas.
+const NAMES: Record<SupportedLanguage, string> = { ar: 'العربية', fr: 'Français', en: 'English' };
 
 interface LanguageSwitcherProps {
   compact?: boolean;
@@ -52,7 +56,6 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ compact, inl
         aria-label={t('language.label')}
         className={`flex items-center gap-2 w-full ${className ?? ''}`}
       >
-        <Globe className="w-4 h-4 text-[#0C261B] shrink-0" />
         <div className="flex flex-1 gap-1.5">
           {SUPPORTED_LANGUAGES.map((lang) => {
             const active = lang === currentLang;
@@ -67,7 +70,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ compact, inl
                     : 'bg-white text-[#0C261B] border-[#D5C7B0] hover:bg-[#FAF6EE]'
                 }`}
               >
-                {t(`language.${lang}`)}
+                <span lang={lang}>{NAMES[lang]}</span>
               </button>
             );
           })}
@@ -79,12 +82,14 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ compact, inl
   return (
     <div ref={containerRef} className={`relative ${className ?? ''}`}>
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-[#0C261B] hover:bg-[#FAF6EE] text-xs font-bold min-h-[40px]"
-        aria-label={t('language.label')}
+        className="flex items-center gap-1 px-2.5 rounded-full border border-current/25 text-[#0C261B] hover:bg-[#FAF6EE] text-xs font-extrabold min-h-[36px] whitespace-nowrap"
+        aria-label={`${t('language.label')} : ${NAMES[currentLang]}`}
+        aria-expanded={open}
       >
-        <Globe className="w-4 h-4" />
-        {!compact && <span>{t(`language.${currentLang}`)}</span>}
+        <span dir="ltr">{compact ? currentLang.toUpperCase() : NAMES[currentLang]}</span>
+        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
@@ -93,10 +98,16 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ compact, inl
             <button
               key={lang}
               onClick={() => handleSelect(lang)}
-              className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-sm font-bold text-[#0C261B] hover:bg-[#FAF6EE] text-start"
+              type="button"
+              className={`w-full flex items-center gap-2.5 px-3 py-2.5 text-sm font-bold !text-[#0C261B] hover:!bg-[#FAF6EE] text-start ${
+                lang === currentLang ? 'bg-[#FAF6EE]' : ''
+              }`}
             >
-              {t(`language.${lang}`)}
-              {lang === currentLang && <Check className="w-4 h-4 text-[#0C261B]" />}
+              <span className="w-8 text-center text-[11px] font-extrabold rounded-md bg-[#0C261B] text-[#E5AC44] py-0.5" dir="ltr">
+                {lang.toUpperCase()}
+              </span>
+              <span lang={lang}>{NAMES[lang]}</span>
+              {lang === currentLang && <Check className="ms-auto w-4 h-4 text-[#0C261B]" />}
             </button>
           ))}
         </div>

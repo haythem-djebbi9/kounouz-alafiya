@@ -4,6 +4,7 @@ import {
   LabWorkflowStatus,
   NotificationType,
   Prisma,
+  SampleEventType,
   VerificationRequestStatus,
   VerificationStatus,
 } from '@prisma/client';
@@ -14,6 +15,7 @@ import { allocateYearCode } from '../common/sequential-code.js';
 import { DecisionDto, DecisionOutcome } from './dto/decision.dto.js';
 import { DomainEventsService } from '../events/domain-events.service.js';
 import { EventType } from '../events/event-types.js';
+import { SampleEventsService } from './sample-events.service.js';
 import { evidenceChecklist, missingEvidenceFor } from './evidence.js';
 
 // Étapes du bandeau de la page Décision. Elles couvrent la vie du dossier
@@ -71,6 +73,7 @@ export class PortalDecisionsService {
     private readonly audit: AuditService,
     private readonly notifications: NotificationsService,
     private readonly domainEvents: DomainEventsService,
+    private readonly sampleEvents: SampleEventsService,
   ) {}
 
   /**
@@ -270,12 +273,16 @@ export class PortalDecisionsService {
       data: { status: REQUEST_STATUS_AFTER[status] },
     });
 
-    // Une contre-analyse renvoie le dossier au laboratoire : on rouvre le
-    // bulletin pour qu'une nouvelle analyse puisse être ouverte.
+    // Une contre-analyse renvoie le dossier au laboratoire : l'ancien bulletin
+    // est archivé et l'échantillon y retourne. Sans ce retour, il restait
+    // « Analyse terminée » et aucune nouvelle analyse ne pouvait être ouverte.
     if (status === VerificationStatus.ADDITIONAL_ANALYSIS) {
       await this.prisma.laboratoryAnalysis.update({
         where: { id: verification.analysisId },
         data: { workflowStatus: LabWorkflowStatus.REVIEWED },
+      });
+      await this.sampleEvents.record(verification.sampleId, SampleEventType.SENT_TO_LAB, userId, {
+        note: 'Analyse complémentaire demandée.',
       });
     }
 

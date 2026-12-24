@@ -426,6 +426,49 @@ async function main() {
     console.log(`\n${VERT}${GRAS}Arrêt demandé : analyse ouverte pour ${contexte.echantillon.sampleCode}.${FIN}`);
     return;
   }
+  // Un premier bulletin hors norme : l'approbation est refusée, puis la
+  // contre-analyse doit réellement permettre d'ouvrir un nouveau bulletin.
+  const valeurs = (hmf) => [
+    { parameterKey: 'moisture', value: '17.2' },
+    { parameterKey: 'hmf', value: hmf },
+    { parameterKey: 'diastase', value: '14.1' },
+    { parameterKey: 'conductivity', value: '0.42' },
+    { parameterKey: 'ph', value: '3.9' },
+    { parameterKey: 'freeAcidity', value: '21' },
+    { parameterKey: 'antibiotics', value: 'NOT_DETECTED' },
+    { parameterKey: 'sugarProfile', value: 'Fructose 39 %, glucose 31 %' },
+    { parameterKey: 'pollenAnalysis', value: 'Thymus capitatus dominant (52 %)' },
+  ];
+  await etape('bulletin non conforme (HMF 45) : approbation refusée', async () => {
+    const base = `/verification-portal/laboratory/analyses/${contexte.analyse.id}`;
+    const jeton = jetons.verification;
+    await exiger(`${base}/results`, { methode: 'PATCH', jeton, corps: { analysisDate: aujourdhui(), results: valeurs('45') } });
+    const r = await exiger(`${base}/complete`, { methode: 'POST', jeton });
+    controler(r.status === 'NON_COMPLIANT', `bulletin ${r.status}, attendu NON_COMPLIANT`);
+    contexte.refus = await exiger(`/verification-portal/decisions/open/${contexte.analyse.id}`, { methode: 'POST', jeton });
+    const refuse = await exiger(`/verification-portal/decisions/${contexte.refus.id}/confirm`, {
+      methode: 'POST',
+      jeton,
+      corps: { outcome: 'APPROVE', comments: 'Ne doit pas passer.' },
+    }).then(() => false, () => true);
+    controler(refuse, 'un miel non conforme a pu être approuvé');
+    return r.status;
+  });
+  await etape('contre-analyse : une nouvelle analyse s’ouvre', async () => {
+    const jeton = jetons.verification;
+    await exiger(`/verification-portal/decisions/${contexte.refus.id}/confirm`, {
+      methode: 'POST',
+      jeton,
+      corps: { outcome: 'REQUEST_ADDITIONAL_ANALYSIS', comments: 'HMF hors norme, analyse à refaire.' },
+    });
+    const labId = contexte.analyse.laboratory?.id ?? contexte.analyse.labId;
+    contexte.analyse = await exiger('/verification-portal/laboratory/analyses', {
+      methode: 'POST',
+      jeton,
+      corps: { sampleId: id(), labId },
+    });
+    return contexte.analyse.analysisCode;
+  });
   await etape('saisit le bulletin (conforme)', async () => {
     await exiger(`/verification-portal/laboratory/analyses/${contexte.analyse.id}/results`, {
       methode: 'PATCH',
@@ -433,17 +476,7 @@ async function main() {
       corps: {
         analysisDate: aujourdhui(),
         conclusion: 'Miel de thym conforme à la norme tunisienne et au Codex.',
-        results: [
-          { parameterKey: 'moisture', value: '17.2' },
-          { parameterKey: 'hmf', value: '9.5' },
-          { parameterKey: 'diastase', value: '14.1' },
-          { parameterKey: 'conductivity', value: '0.42' },
-          { parameterKey: 'ph', value: '3.9' },
-          { parameterKey: 'freeAcidity', value: '21' },
-          { parameterKey: 'antibiotics', value: 'NOT_DETECTED' },
-          { parameterKey: 'sugarProfile', value: 'Fructose 39 %, glucose 31 %' },
-          { parameterKey: 'pollenAnalysis', value: 'Thymus capitatus dominant (52 %)' },
-        ],
+        results: valeurs('9.5'),
       },
     });
   });

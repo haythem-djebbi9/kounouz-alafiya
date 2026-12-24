@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import i18n from '../i18n';
-import { isSupportedLanguage, persistLanguage, type SupportedLanguage } from '../i18n';
+import { isLanguageChosen, isSupportedLanguage, persistLanguage, type SupportedLanguage } from '../i18n';
 import { api, ApiError } from './api';
 import { tokenStorage } from './tokenStorage';
 import { queryClient } from './query-client';
@@ -89,15 +89,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     loadMe();
   }, [loadMe]);
 
-  // Synchronise la langue de l'interface avec le compte connecté ; à la
-  // déconnexion, revient à la préférence stockée localement (visiteur).
+  // Première visite, sans langue choisie ni indiquée par l'adresse : on prend
+  // celle du compte. Sinon l'adresse (/fr, /ar…) l'emporte toujours — se
+  // connecter depuis /fr ne doit pas rebasculer le site en arabe.
   useEffect(() => {
-    const target =
-      user && isSupportedLanguage(user.language)
-        ? user.language
-        : (window.localStorage.getItem('kz_lang') as SupportedLanguage | null) ?? 'ar';
-    if (i18n.language !== target) {
-      void i18n.changeLanguage(target);
+    if (user && isSupportedLanguage(user.language) && !isLanguageChosen() && i18n.language !== user.language) {
+      void i18n.changeLanguage(user.language);
     }
   }, [user]);
 

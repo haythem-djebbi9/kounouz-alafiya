@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { usePageMeta } from '../lib/page-meta';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ShieldCheck,
@@ -48,7 +49,8 @@ const STATUS_TONE: Record<PublicLabParameter['status'], string> = {
 };
 
 export const PublicVerifyPage: React.FC = () => {
-  const { t, i18n } = useTranslation(['auth']);
+  const { t, i18n } = useTranslation(['auth', 'marketplace']);
+  usePageMeta(t('marketplace:nav.verify'));
   const { identifier } = useParams<{ identifier: string }>();
   // Codes proposés en exemple sur la page d'accueil : tout le monde les
   // vérifie, leur compteur ne dit rien de l'authenticité d'un pot.

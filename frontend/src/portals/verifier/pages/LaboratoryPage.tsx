@@ -65,6 +65,10 @@ export const LaboratoryPage: React.FC = () => {
     }
   }, [queue.data, sampleId]);
 
+  const awaitingRetest =
+    analysis.data?.workflowStatus === 'REVIEWED' &&
+    queue.data?.find((item) => item.id === sampleId)?.status === 'RECEIVED_AT_LAB';
+
   const select = (id: string) => {
     setSampleId(id);
     setParams({ sample: id }, { replace: true });
@@ -140,6 +144,14 @@ export const LaboratoryPage: React.FC = () => {
 
           {sampleId && analysis.isError && <OpenAnalysisCard sampleId={sampleId} />}
 
+          {/* Analyse complémentaire demandée : l'échantillon est revenu au
+              laboratoire, l'ancien bulletin reste consultable en dessous. */}
+          {sampleId && awaitingRetest && (
+            <div className="mb-4">
+              <OpenAnalysisCard sampleId={sampleId} retest />
+            </div>
+          )}
+
           {analysis.data && <AnalysisWorkbench key={analysis.data.id} analysis={analysis.data} locale={locale} />}
         </div>
       </div>
@@ -149,7 +161,7 @@ export const LaboratoryPage: React.FC = () => {
 
 // --- Ouverture d'un dossier d'analyse -------------------------------------
 
-const OpenAnalysisCard: React.FC<{ sampleId: string }> = ({ sampleId }) => {
+const OpenAnalysisCard: React.FC<{ sampleId: string; retest?: boolean }> = ({ sampleId, retest }) => {
   const { t } = useTranslation(['verifier', 'common']);
   const { data: labs } = useLaboratories();
   const openAnalysis = useOpenAnalysis();
@@ -171,8 +183,8 @@ const OpenAnalysisCard: React.FC<{ sampleId: string }> = ({ sampleId }) => {
   };
 
   return (
-    <Panel title={t('verifier:laboratory.openTitle')}>
-      <p className="text-sm text-gray-600 mb-4">{t('verifier:laboratory.openHint')}</p>
+    <Panel title={t(retest ? 'verifier:laboratory.retestTitle' : 'verifier:laboratory.openTitle')}>
+      <p className="text-sm text-gray-600 mb-4">{t(retest ? 'verifier:laboratory.retestHint' : 'verifier:laboratory.openHint')}</p>
       {error && <InlineError message={error} />}
       <div className="grid gap-3 sm:grid-cols-2 mt-3">
         <Field label={t('verifier:fields.laboratory')} required>

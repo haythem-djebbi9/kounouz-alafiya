@@ -378,6 +378,8 @@
     "selectPrompt": "Select a sample from the queue.",
     "openTitle": "Open an analysis file",
     "openHint": "No analysis has been opened for this sample yet. Pick a laboratory to create the report.",
+    "retestTitle": "Additional analysis requested",
+    "retestHint": "The previous report is archived below. Pick a laboratory to open the new analysis.",
     "selectLab": "Select a laboratory",
     "sampleInfo": "Sample information",
     "assignment": "Laboratory assignment",

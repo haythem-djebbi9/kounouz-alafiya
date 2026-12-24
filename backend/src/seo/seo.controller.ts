@@ -9,6 +9,10 @@ import { Public } from '../auth/decorators/public.decorator.js';
 // connexion : ils n'ont rien à faire dans un plan du site.
 const STATIC_PATHS = ['/', '/blog', '/guide', '/confidentialite', '/conditions', '/retours'];
 
+// Chaque page existe en trois langues (/ar, /fr, /en) : le plan du site les
+// déclare toutes, reliées entre elles.
+const LANGUAGES = ['ar', 'fr', 'en'];
+
 const CACHE_MS = 10 * 60_000;
 
 function escapeXml(value: string): string {
@@ -48,18 +52,22 @@ export class SeoController {
     ]);
 
     const entries = [
-      ...STATIC_PATHS.map((path) => ({ loc: site + path, lastmod: null as Date | null })),
-      ...products.map((p) => ({ loc: `${site}/produit/${encodeURIComponent(p.id)}`, lastmod: p.updatedAt })),
-      ...posts.map((p) => ({ loc: `${site}/blog/${encodeURIComponent(p.slug)}`, lastmod: p.updatedAt })),
+      ...STATIC_PATHS.map((path) => ({ path, lastmod: null as Date | null })),
+      ...products.map((p) => ({ path: `/produit/${encodeURIComponent(p.id)}`, lastmod: p.updatedAt })),
+      ...posts.map((p) => ({ path: `/blog/${encodeURIComponent(p.slug)}`, lastmod: p.updatedAt })),
     ];
 
     const xml = [
       '<?xml version="1.0" encoding="UTF-8"?>',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-      ...entries.map(
-        (e) =>
-          `  <url><loc>${escapeXml(e.loc)}</loc>${e.lastmod ? `<lastmod>${e.lastmod.toISOString().slice(0, 10)}</lastmod>` : ''}</url>`,
-      ),
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+      ...entries.flatMap((e) => {
+        const url = (lang: string) => escapeXml(`${site}/${lang}${e.path === '/' ? '' : e.path}`);
+        const alternates = LANGUAGES.map(
+          (lang) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${url(lang)}"/>`,
+        ).join('');
+        const lastmod = e.lastmod ? `<lastmod>${e.lastmod.toISOString().slice(0, 10)}</lastmod>` : '';
+        return LANGUAGES.map((lang) => `  <url><loc>${url(lang)}</loc>${lastmod}${alternates}</url>`);
+      }),
       '</urlset>',
       '',
     ].join('\n');

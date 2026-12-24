@@ -378,6 +378,8 @@
     "selectPrompt": "Sélectionnez un échantillon dans la file.",
     "openTitle": "Ouvrir un dossier d'analyse",
     "openHint": "Aucune analyse n'est encore ouverte pour cet échantillon. Choisissez le laboratoire pour créer le bulletin.",
+    "retestTitle": "Analyse complémentaire demandée",
+    "retestHint": "Le bulletin précédent est archivé ci-dessous. Choisissez le laboratoire pour ouvrir la nouvelle analyse.",
     "selectLab": "Choisir un laboratoire",
     "sampleInfo": "Informations échantillon",
     "assignment": "Affectation laboratoire",

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SUPPORTED_LANGUAGES, splitLanguagePath, withLanguage } from '../i18n/url';
 
 // Le site est une application d'une seule page : sans ceci, chaque adresse
 // portait le titre de l'accueil, et les résultats de recherche ne
@@ -32,6 +33,19 @@ function upsertCanonical(href: string) {
   el.href = href;
 }
 
+/** Les versions de la même page dans les autres langues (hreflang). */
+function upsertAlternates(pathname: string) {
+  const { path } = splitLanguagePath(pathname);
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  for (const lang of [...SUPPORTED_LANGUAGES, 'x-default']) {
+    const el = document.createElement('link');
+    el.rel = 'alternate';
+    el.hreflang = lang;
+    el.href = SITE_URL + (lang === 'x-default' ? path : withLanguage(lang, path));
+    document.head.appendChild(el);
+  }
+}
+
 function shorten(text: string): string {
   const flat = text.replace(/\s+/g, ' ').trim();
   return flat.length <= DESCRIPTION_MAX ? flat : `${flat.slice(0, DESCRIPTION_MAX - 1).trimEnd()}…`;
@@ -59,6 +73,7 @@ export function usePageMeta(title?: string | null, description?: string | null) 
     const url = SITE_URL + window.location.pathname;
     upsertMeta('property', 'og:url', url);
     upsertCanonical(url);
+    upsertAlternates(window.location.pathname);
   }, [title, description, brand, homeTitle, homeDescription, i18n.language]);
 }
 

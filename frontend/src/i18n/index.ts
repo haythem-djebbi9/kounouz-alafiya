@@ -1,5 +1,14 @@
 import i18n, { type BackendModule } from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import {
+  SUPPORTED_LANGUAGES,
+  isSupportedLanguage,
+  splitLanguagePath,
+  withLanguage,
+  type SupportedLanguage,
+} from './url';
+
+export { SUPPORTED_LANGUAGES, isSupportedLanguage, type SupportedLanguage };
 
 // Traductions chargées à la demande : seule la langue active est téléchargée,
 // et chaque portail n'apporte ses textes (producer, agent, console…) qu'à sa
@@ -23,19 +32,33 @@ const lazyLocales: BackendModule = {
   },
 };
 
-export const SUPPORTED_LANGUAGES = ['ar', 'fr', 'en'] as const;
-export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 export const DEFAULT_LANGUAGE: SupportedLanguage = 'ar';
 export const LANGUAGE_STORAGE_KEY = 'kz_lang';
 
-export function isSupportedLanguage(value: string | null | undefined): value is SupportedLanguage {
-  return !!value && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
+let languageChosen = false;
+
+/** Vrai dès que la langue vient de l'adresse ou d'un choix du visiteur. */
+export function isLanguageChosen(): boolean {
+  return languageChosen;
 }
 
+// L'adresse l'emporte (/fr/…), puis la dernière langue choisie, puis l'arabe.
+// Une adresse sans langue (accueil, QR code imprimé, ancien lien) la reçoit
+// aussitôt, avant le premier affichage.
 function getInitialLanguage(): SupportedLanguage {
   if (typeof window === 'undefined') return DEFAULT_LANGUAGE;
+  const { pathname, search, hash } = window.location;
+  const fromUrl = splitLanguagePath(pathname);
+  if (fromUrl.lang) {
+    languageChosen = true;
+    persistLanguage(fromUrl.lang);
+    return fromUrl.lang;
+  }
   const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-  return isSupportedLanguage(stored) ? stored : DEFAULT_LANGUAGE;
+  languageChosen = isSupportedLanguage(stored);
+  const lang = isSupportedLanguage(stored) ? stored : DEFAULT_LANGUAGE;
+  window.history.replaceState(window.history.state, '', withLanguage(lang, fromUrl.path) + search + hash);
+  return lang;
 }
 
 export function persistLanguage(lang: SupportedLanguage): void {
@@ -87,6 +110,10 @@ export function applyDocumentDirection(lang: string): void {
 }
 
 applyDocumentDirection(i18n.language);
-i18n.on('languageChanged', applyDocumentDirection);
+i18n.on('languageChanged', (lang) => {
+  applyDocumentDirection(lang);
+  languageChosen = true;
+  if (isSupportedLanguage(lang)) persistLanguage(lang);
+});
 
 export default i18n;

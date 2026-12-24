@@ -50,7 +50,7 @@ import { SITE_URL, useJsonLd, usePageMeta } from './lib/page-meta';
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { t } = useTranslation('marketplace');
+  const { t, i18n } = useTranslation('marketplace');
   const { isAuthenticated } = useAuth();
   // Le blog a de vraies adresses (/blog, /blog/<article>) pour être partagé ;
   // les autres pages de la vitrine restent sur « / ».
@@ -127,7 +127,7 @@ export default function App() {
           brand: { '@type': 'Brand', name: 'Kounouz Alafiya' },
           offers: {
             '@type': 'Offer',
-            url: `${SITE_URL}/produit/${encodeURIComponent(selectedProduct.id)}`,
+            url: `${SITE_URL}/${i18n.language}/produit/${encodeURIComponent(selectedProduct.id)}`,
             priceCurrency: 'TND',
             price: selectedProduct.price,
             availability:
