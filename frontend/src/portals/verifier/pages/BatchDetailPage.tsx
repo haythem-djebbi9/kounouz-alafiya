@@ -34,6 +34,7 @@ import {
 import { dateLocale } from '../../../i18n';
 import type { BatchTimelineStep } from '../types';
 import { formatTnd } from '../../../lib/format-price';
+import { localizeSeason } from '../../../lib/tunisia-places';
 
 type DetailTab = 'overview' | 'traceability' | 'lab' | 'products' | 'notes';
 
@@ -102,7 +103,7 @@ export const BatchDetailPage: React.FC = () => {
           <div>
             <p className="text-xs text-gray-500">{t('verifier:fields.quantity')}</p>
             <p className="text-sm font-bold text-[#0C261B] tabular-nums">{batch.quantityKg} kg</p>
-            <p className="text-xs text-gray-500 mt-0.5">{batch.harvestSeason ?? '—'}</p>
+            <p className="text-xs text-gray-500 mt-0.5">{localizeSeason(batch.harvestSeason, i18n.language) || '—'}</p>
           </div>
           <div>
             <p className="text-xs text-gray-500">{t('verifier:fields.productionDate')}</p>

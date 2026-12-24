@@ -43,6 +43,7 @@ import {
 } from '../ui';
 import { Modal } from '../../../design-system';
 import { ApiError } from '../../../lib/api';
+import { localizeSeason } from '../../../lib/tunisia-places';
 import { dateLocale } from '../../../i18n';
 import type { BatchBucket, BatchListItem } from '../types';
 
@@ -271,7 +272,7 @@ const BatchSidePanel: React.FC<{
   batch: BatchListItem;
   formatDate: (value: string | null) => string;
 }> = ({ batch, formatDate }) => {
-  const { t } = useTranslation(['verifier', 'common']);
+  const { t, i18n } = useTranslation(['verifier', 'common']);
   const [error, setError] = useState('');
   const [holdOpen, setHoldOpen] = useState(false);
   const [holdReason, setHoldReason] = useState('');
@@ -321,7 +322,7 @@ const BatchSidePanel: React.FC<{
 
         <dl className="space-y-1.5 text-xs">
           <Row label={t('verifier:fields.origin')} value={batch.origin} />
-          <Row label={t('verifier:fields.harvestSeason')} value={batch.harvestSeason} />
+          <Row label={t('verifier:fields.harvestSeason')} value={localizeSeason(batch.harvestSeason, i18n.language)} />
           <Row label={t('verifier:fields.quantity')} value={`${batch.quantityKg} kg`} />
           <Row label={t('verifier:fields.productionDate')} value={formatDate(batch.productionDate)} />
           <Row label={t('verifier:fields.bestBefore')} value={formatDate(batch.bestBefore)} />
@@ -457,7 +458,8 @@ const CreateBatchModal: React.FC<{ onClose: () => void; onCreated: (id: string) 
       verificationId,
       quantityKg: verification ? String(verification.request.quantity) : f.quantityKg,
       origin: verification?.request.governorate ? `${verification.request.governorate}, Tunisie` : f.origin,
-      harvestSeason: verification?.request.productionSeason ?? f.harvestSeason,
+      // Enregistrée en clair (« Printemps 2026 ») : la fiche publique la traduit.
+      harvestSeason: localizeSeason(verification?.request.productionSeason, 'fr') || f.harvestSeason,
     }));
   };
 

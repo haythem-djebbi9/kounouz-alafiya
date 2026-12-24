@@ -46,6 +46,14 @@ const SEASONS: Record<string, Names> = {
   hiver: { ar: 'شتاء', en: 'Winter' },
 };
 
+/** Saison d'une demande (« SPRING_2026 ») : code enregistré par le formulaire producteur. */
+const SEASON_CODES: Record<string, string> = {
+  SPRING: 'Printemps',
+  SUMMER: 'Été',
+  AUTUMN: 'Automne',
+  WINTER: 'Hiver',
+};
+
 function normalize(text: string): string {
   return text
     .normalize('NFD')
@@ -69,9 +77,11 @@ export function localizePlace(text: string | null | undefined, lang: string): st
   return translated.join(lang === 'ar' ? '، ' : ', ');
 }
 
-/** « Printemps 2026 » → « ربيع 2026 » / « Spring 2026 ». */
+/** « Printemps 2026 » ou « SPRING_2026 » → « ربيع 2026 » / « Spring 2026 » / « Printemps 2026 ». */
 export function localizeSeason(text: string | null | undefined, lang: string): string {
   if (!text) return '';
+  const code = /^([A-Z]+)_(\d{4})$/.exec(text.trim());
+  if (code && SEASON_CODES[code[1]]) text = `${SEASON_CODES[code[1]]} ${code[2]}`;
   if (lang === 'fr') return text;
   return text.replace(/[A-Za-zÀ-ÿ]+/g, (word) => pick(SEASONS[normalize(word)], lang) ?? word);
 }

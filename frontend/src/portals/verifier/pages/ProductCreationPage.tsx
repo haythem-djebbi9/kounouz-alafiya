@@ -7,6 +7,7 @@ import {
   BadgeCheck,
   FileText,
   Images,
+  Loader2,
   Save,
   ShoppingBag,
   Trash2,
@@ -41,6 +42,7 @@ import {
   TextInput,
 } from '../ui';
 import { ApiError, resolveFileUrl } from '../../../lib/api';
+import { localizeSeason } from '../../../lib/tunisia-places';
 import { downloadProductDocument } from '../hooks';
 import { VariantsPanel } from '../VariantsPanel';
 import type { BatchProduct, ProductQueueItem, StepState } from '../types';
@@ -142,7 +144,7 @@ const ProductWorkbench: React.FC<{ batch: ProductQueueItem; product: BatchProduc
   batch,
   product,
 }) => {
-  const { t } = useTranslation(['verifier', 'common']);
+  const { t, i18n } = useTranslation(['verifier', 'common']);
   const { data: categories } = useAdminCategories();
   const save = useSaveProduct();
   const activate = useActivateProduct();
@@ -181,7 +183,7 @@ const ProductWorkbench: React.FC<{ batch: ProductQueueItem; product: BatchProduc
     description:
       product?.description ??
       t('verifier:product.defaultDescription', {
-        honeyType: batch.honeyType.toLowerCase(),
+        honeyType: batch.honeyType,
         origin: batch.origin ?? 'Tunisie',
       }),
     prix: product ? String(product.prix) : '',
@@ -243,12 +245,19 @@ const ProductWorkbench: React.FC<{ batch: ProductQueueItem; product: BatchProduc
     void run(() => save.mutateAsync({ id: product?.id, batchId: batch.id, input: buildInput() }));
   };
 
+  // Sur un produit déjà créé, la photo est enregistrée aussitôt : « Mettre en
+  // marché » ou « Générer les QR codes » quittaient la fiche en la perdant.
+  const changeImages = async (next: string[]) => {
+    setImages(next);
+    if (product) await save.mutateAsync({ id: product.id, input: { ...buildInput(), images: next } });
+  };
+
   const onImage = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
     await run(async () => {
       const { url } = await uploadImage.mutateAsync(file);
-      setImages((current) => [...current, url]);
+      await changeImages([...images, url]);
     });
     event.target.value = '';
   };
@@ -295,7 +304,7 @@ const ProductWorkbench: React.FC<{ batch: ProductQueueItem; product: BatchProduc
             <Row label={t('verifier:table.producer')} value={batch.verification.request.producer.name} />
             <Row label={t('verifier:fields.honeyType')} value={batch.honeyType} />
             <Row label={t('verifier:fields.origin')} value={batch.origin} />
-            <Row label={t('verifier:fields.harvestSeason')} value={batch.harvestSeason} />
+            <Row label={t('verifier:fields.harvestSeason')} value={localizeSeason(batch.harvestSeason, i18n.language)} />
             <Row label={t('verifier:fields.quantity')} value={`${batch.quantityKg} kg`} />
             <Row
               label={t('verifier:packaging.packageType')}
@@ -472,7 +481,7 @@ const ProductWorkbench: React.FC<{ batch: ProductQueueItem; product: BatchProduc
             </div>
 
             <div className="flex flex-col gap-2 mt-3">
-              <Btn type="submit" size="sm" isLoading={save.isPending} disabled={published}>
+              <Btn type="submit" size="sm" isLoading={save.isPending || uploadImage.isPending} disabled={published}>
                 <Save className="w-3.5 h-3.5" />
                 {product ? t('common:actions.save') : t('verifier:actions.createProduct')}
               </Btn>
@@ -536,7 +545,7 @@ const ProductWorkbench: React.FC<{ batch: ProductQueueItem; product: BatchProduc
                   {!published && (
                     <button
                       type="button"
-                      onClick={() => setImages((current) => current.filter((x) => x !== image))}
+                      onClick={() => void run(() => changeImages(images.filter((x) => x !== image)))}
                       className="absolute top-1 end-1 p-0.5 rounded-full bg-white/90 text-[#B42323]"
                       aria-label={t('common:actions.delete')}
                     >
@@ -547,8 +556,19 @@ const ProductWorkbench: React.FC<{ batch: ProductQueueItem; product: BatchProduc
               ))}
               {!published && (
                 <label className="aspect-square grid place-items-center rounded-lg border border-dashed border-[#EAE1D2] cursor-pointer hover:border-[#D49B37] text-[#9AA69F]">
-                  <Images className="w-5 h-5" />
-                  <input type="file" className="hidden" accept="image/*" onChange={onImage} />
+                  {uploadImage.isPending ? (
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : (
+                    <Images className="w-5 h-5" />
+                  )}
+                  <input
+                    type="file"
+                    className="hidden"
+                    accept="image/*"
+                    aria-label={t('verifier:product.images')}
+                    onChange={onImage}
+                    disabled={uploadImage.isPending || save.isPending}
+                  />
                 </label>
               )}
             </div>
