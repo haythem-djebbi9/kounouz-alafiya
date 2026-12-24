@@ -11,6 +11,7 @@ import {
   MinLength,
 } from 'class-validator';
 import { PageQueryDto } from '../admin-common.js';
+import { NormalizeEmail } from '../../common/normalize-email.js';
 
 // Rôles internes gérés depuis la console : producteurs et clients disposent
 // de leur propre parcours d'inscription.
@@ -49,6 +50,7 @@ export class CreateUserDto {
   name!: string;
 
   @ApiProperty()
+  @NormalizeEmail()
   @IsEmail()
   email!: string;
 

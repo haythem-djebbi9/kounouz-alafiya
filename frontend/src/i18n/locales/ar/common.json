@@ -2,6 +2,7 @@
   "appName": "كنوز العافية",
   "appTagline": "جودة يمكن التحقق منها",
   "actions": {
+    "openVerification": "فتح صفحة التحقق",
     "save": "حفظ",
     "cancel": "إلغاء",
     "next": "التالي",

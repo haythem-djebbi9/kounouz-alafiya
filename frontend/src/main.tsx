@@ -7,6 +7,7 @@ import {AuthProvider} from './lib/auth-context';
 import {OverrideReasonDialog} from './components/OverrideReasonDialog';
 import {queryClient} from './lib/query-client';
 import './i18n';
+import './fonts.css';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(

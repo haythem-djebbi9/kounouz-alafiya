@@ -1,9 +1,10 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import {
   NotificationType,
   OrderStatus,
   Prisma,
   ProductStatus,
+  Role,
   SalesChannel,
 } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -65,6 +66,23 @@ const PRODUCER_ITEM_SELECT = {
   // Pas de données personnelles du client côté producteur : ville uniquement.
   order: {
     select: { id: true, orderNumber: true, status: true, channel: true, city: true, createdAt: true, deliveredAt: true },
+  },
+} as const;
+
+// Ce qu'un client voit de sa commande : ni commission Kounouz, ni montant
+// reversé au producteur.
+const CUSTOMER_ORDER_SELECT = {
+  id: true,
+  orderNumber: true,
+  status: true,
+  subtotal: true,
+  shippingFee: true,
+  total: true,
+  city: true,
+  createdAt: true,
+  deliveredAt: true,
+  items: {
+    select: { id: true, productId: true, productName: true, packageSize: true, quantity: true, unitPrice: true, lineTotal: true },
   },
 } as const;
 
@@ -209,6 +227,18 @@ export class SalesService {
           'Order',
           order.id,
         );
+        // L'administrateur confirme et expédie : sans cet avis, une commande
+        // passée en boutique attendrait qu'il pense à ouvrir la page.
+        if (channel === SalesChannel.ONLINE_STORE) {
+          await this.notifications.notifyRole(
+            Role.ADMIN,
+            NotificationType.NEW_ORDER,
+            'Nouvelle commande',
+            `Commande ${order.orderNumber} de ${order.customerName} (${formatDt(Number(order.total))}) à confirmer.`,
+            'Order',
+            order.id,
+          );
+        }
         return order;
       } catch (err) {
         if (!(err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')) {
@@ -217,6 +247,12 @@ export class SalesService {
       }
     }
     throw new BadRequestException("Impossible d'enregistrer la commande, veuillez réessayer.");
+  }
+
+  /** Commande passée depuis la boutique : la réponse part vers le navigateur du client. */
+  async createShopOrder(dto: CreateOrderDto, customerUserId?: string) {
+    const order = await this.createOrder(dto, SalesChannel.ONLINE_STORE, undefined, customerUserId);
+    return this.prisma.order.findUniqueOrThrow({ where: { id: order.id }, select: CUSTOMER_ORDER_SELECT });
   }
 
   findAllOrders(status?: OrderStatus) {
@@ -234,20 +270,7 @@ export class SalesService {
   findCustomerOrders(userId: string) {
     return this.prisma.order.findMany({
       where: { customerUserId: userId },
-      select: {
-        id: true,
-        orderNumber: true,
-        status: true,
-        subtotal: true,
-        shippingFee: true,
-        total: true,
-        city: true,
-        createdAt: true,
-        deliveredAt: true,
-        items: {
-          select: { id: true, productId: true, productName: true, packageSize: true, quantity: true, unitPrice: true, lineTotal: true },
-        },
-      },
+      select: CUSTOMER_ORDER_SELECT,
       orderBy: { createdAt: 'desc' },
       take: 50,
     });
@@ -263,6 +286,12 @@ export class SalesService {
     }
 
     const updated = await this.prisma.$transaction(async (tx) => {
+      // Changement conditionnel : deux clics simultanés sur « Annuler » ne
+      // doivent pas remettre deux fois les pots en stock.
+      const { count } = await tx.order.updateMany({ where: { id, status: order.status }, data: { status } });
+      if (count === 0) {
+        throw new ConflictException('Cette commande vient d\'être modifiée : actualisez la page.');
+      }
       if (status === OrderStatus.CANCELLED) {
         for (const item of order.items) {
           if (item.variantId) {
@@ -282,7 +311,7 @@ export class SalesService {
       }
       return tx.order.update({
         where: { id },
-        data: { status, ...(status === OrderStatus.DELIVERED ? { deliveredAt: new Date() } : {}) },
+        data: status === OrderStatus.DELIVERED ? { deliveredAt: new Date() } : {},
         include: { items: { include: { producer: { select: { id: true, name: true, farmName: true } } } } },
       });
     });

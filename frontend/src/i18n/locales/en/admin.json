@@ -214,6 +214,7 @@
     "productionDate": "Packaging date"
   },
   "categories": {
+    "confirmDelete": "Delete the category “{{name}}”?",
     "saveError": "Could not save the category.",
     "deleteError": "Could not delete the category.",
     "new": "New category",

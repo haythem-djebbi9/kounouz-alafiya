@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsEnum, IsOptional, IsString, MinLength } from 'class-validator';
+import { NormalizeEmail } from '../../common/normalize-email.js';
 
 // Auto-inscription publique : réservée aux producteurs et consommateurs.
 // Les comptes internes (Admin, Équipe de vérification, Agent terrain) sont
@@ -15,6 +16,7 @@ export class RegisterDto {
   name!: string;
 
   @ApiProperty()
+  @NormalizeEmail()
   @IsEmail()
   email!: string;
 

@@ -26,8 +26,7 @@ export function productImageUrl(path: string): string {
 // Le template de vitrine (composants existants) attend la forme `Product` de
 // ../types.ts. Cet adaptateur relie les vraies données de l'API à cette forme
 // sans réécrire les composants d'affichage déjà en place. Les champs sans
-// équivalent réel (notes, avis) restent neutres plutôt que d'être inventés —
-// voir la note sur `purity` ci-dessous.
+// équivalent réel (notes, avis) restent neutres plutôt que d'être inventés.
 export function toMockProduct(p: PublicProduct): MockProduct {
   const producer = p.batch?.verification?.request.producer;
   const variants = (p.variants ?? []).map((v) => ({
@@ -65,10 +64,6 @@ export function toMockProduct(p: PublicProduct): MockProduct {
     honeyType: p.batch?.honeyType || undefined,
     batchCode: p.batch?.batchCode ?? '',
     benefits: [],
-    // Chaque produit du catalogue public a, par construction, déjà traversé
-    // tout le pipeline de vérification (seul un lot VERIFIED + READY permet
-    // la publication) — ce badge est donc toujours vrai, pas une estimation.
-    purity: 'منتج موثّق مخبرياً',
     qrId: p.qrCode?.qrId,
   };
 }

@@ -23,7 +23,6 @@ export interface Product {
   honeyType?: string;
   batchCode: string;
   benefits: string[];
-  purity: string;
   isBestSeller?: boolean;
   isNew?: boolean;
   // Identifiant réel du QR code (branché sur l'API) — absent pour les données

@@ -214,6 +214,7 @@
     "productionDate": "Date d'emballage"
   },
   "categories": {
+    "confirmDelete": "Supprimer la catégorie « {{name}} » ?",
     "saveError": "Impossible d'enregistrer la catégorie.",
     "deleteError": "Impossible de supprimer la catégorie.",
     "new": "Nouvelle catégorie",

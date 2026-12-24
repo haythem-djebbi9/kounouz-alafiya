@@ -2,6 +2,7 @@
   "appName": "Kounouz Alafiya",
   "appTagline": "Quality you can verify",
   "actions": {
+    "openVerification": "Open the verification page",
     "save": "Save",
     "cancel": "Cancel",
     "next": "Next",

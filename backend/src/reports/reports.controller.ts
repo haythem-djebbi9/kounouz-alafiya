@@ -29,18 +29,19 @@ export class ReportsController {
   }
 
   @Get('operations/export')
-  async exportOperations(@Query('format') format: string | undefined, @Res({ passthrough: true }) res: Response) {
+  async exportOperations(@Query('format') format: string | undefined, @Res() res: Response) {
     if (format === 'pdf') {
       const summary = await this.service.getOperationsSummary();
       const pdf = await buildOperationsPdf(summary);
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', 'attachment; filename="rapport-operations.pdf"');
-      return res.send(pdf);
+      res.send(pdf);
+      return;
     }
     const csv = await this.service.exportOperationsCsv();
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="rapport-operations.csv"');
-    return res.send(csv);
+    res.send(csv);
   }
 
   @Get('by-producer/export')

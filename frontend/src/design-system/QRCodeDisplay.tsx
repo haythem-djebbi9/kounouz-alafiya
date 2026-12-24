@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { API_URL } from '../lib/api';
 
 interface QRCodeDisplayProps {
@@ -9,6 +10,7 @@ interface QRCodeDisplayProps {
 }
 
 export const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({ qrId, code, size = 180, className = '' }) => {
+  const { t } = useTranslation('common');
   const verifyPath = `/verify/${qrId}`;
 
   return (
@@ -29,7 +31,7 @@ export const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({ qrId, code, size =
         rel="noreferrer"
         className="text-xs font-semibold text-[#D49B37] hover:text-[#C68A28] underline underline-offset-2"
       >
-        فتح صفحة التحقق
+        {t('actions.openVerification')}
       </a>
     </div>
   );

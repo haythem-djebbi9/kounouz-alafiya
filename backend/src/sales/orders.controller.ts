@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { OrderStatus, Role, SalesChannel } from '@prisma/client';
+import { OrderStatus, Role } from '@prisma/client';
 import { SalesService } from './sales.service.js';
 import { CreateOrderDto, CreateStaffOrderDto, UpdateOrderStatusDto } from './dto/sales.dto.js';
 import { Public } from '../auth/decorators/public.decorator.js';
@@ -18,7 +18,7 @@ export class OrdersController {
   @Post()
   @ApiOperation({ summary: 'Passer une commande depuis la boutique en ligne' })
   create(@Body() dto: CreateOrderDto) {
-    return this.service.createOrder(dto, SalesChannel.ONLINE_STORE);
+    return this.service.createShopOrder(dto);
   }
 
   // Même commande, passée par un client connecté : elle est rattachée à son
@@ -28,7 +28,7 @@ export class OrdersController {
   @Post('mine')
   @ApiOperation({ summary: 'Passer une commande depuis son compte client' })
   createMine(@CurrentUser() user: JwtPayload, @Body() dto: CreateOrderDto) {
-    return this.service.createOrder(dto, SalesChannel.ONLINE_STORE, undefined, user.sub);
+    return this.service.createShopOrder(dto, user.sub);
   }
 
   @ApiBearerAuth()

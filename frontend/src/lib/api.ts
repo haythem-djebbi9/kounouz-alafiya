@@ -38,15 +38,20 @@ async function refreshTokens(): Promise<boolean> {
       body: JSON.stringify({ refreshToken }),
     });
     if (!res.ok) {
-      tokenStorage.clear();
-      return false;
+      // Seul un refus explicite termine la session : un serveur qui redémarre
+      // ou une limite de débit ne doit pas déconnecter l'utilisateur.
+      if (res.status === 401 || res.status === 403) {
+        tokenStorage.clear();
+        return false;
+      }
+      throw new NetworkError();
     }
     const data = await res.json();
     tokenStorage.setTokens(data.accessToken, data.refreshToken);
     return true;
   } catch {
-    tokenStorage.clear();
-    return false;
+    // Coupure réseau : la session reste valable, l'action pourra être retentée.
+    throw new NetworkError();
   }
 }
 

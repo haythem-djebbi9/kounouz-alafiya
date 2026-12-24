@@ -263,7 +263,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </AnimatePresence>
               <span className="absolute top-4 start-4 inline-flex items-center gap-1.5 bg-[#0C261B] text-white text-xs font-bold px-3 py-1.5 rounded-full border border-[#D49B37]/50 shadow">
                 <ShieldCheck className="w-4 h-4 text-[#E5AC44]" />
-                {product.purity}
+                {t('marketplace:card.labVerified')}
               </span>
               {images.length > 1 && (
                 <span className="absolute bottom-4 end-4 bg-white/90 text-[#0C261B] text-xs font-bold px-2.5 py-1 rounded-full">

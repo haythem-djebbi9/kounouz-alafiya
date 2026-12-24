@@ -213,6 +213,7 @@
     "productionDate": "تاريخ التعبئة"
   },
   "categories": {
+    "confirmDelete": "هل تريد حذف الفئة «{{name}}»؟",
     "saveError": "تعذر حفظ الفئة.",
     "deleteError": "تعذر حذف الفئة.",
     "new": "فئة جديدة",

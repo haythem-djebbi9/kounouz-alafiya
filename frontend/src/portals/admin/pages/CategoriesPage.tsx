@@ -72,6 +72,7 @@ export const CategoriesPage: React.FC = () => {
   };
 
   const handleDelete = async (c: Categorie) => {
+    if (!window.confirm(t('admin:categories.confirmDelete', { name: c.nom }))) return;
     setError('');
     try {
       await deleteCategorie.mutateAsync(c.id);

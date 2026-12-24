@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { ProducerStatus } from '@prisma/client';
 import { IsEmail, IsEnum, IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 import { PageQueryDto } from '../admin-common.js';
+import { NormalizeEmail } from '../../common/normalize-email.js';
 
 export class ListProducersQueryDto extends PageQueryDto {
   @ApiProperty({ required: false })
@@ -35,6 +36,7 @@ export class CreateProducerDto {
   name!: string;
 
   @ApiProperty()
+  @NormalizeEmail()
   @IsEmail()
   email!: string;
 

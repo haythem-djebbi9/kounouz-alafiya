@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsEnum, IsString, MinLength } from 'class-validator';
+import { NormalizeEmail } from '../../common/normalize-email.js';
 
 // Rôles internes : créés uniquement par un Admin (jamais par auto-inscription).
 export enum StaffRole {
@@ -14,6 +15,7 @@ export class RegisterStaffDto {
   name!: string;
 
   @ApiProperty()
+  @NormalizeEmail()
   @IsEmail()
   email!: string;
 
