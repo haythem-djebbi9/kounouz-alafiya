@@ -1,8 +1,8 @@
 # Kounouz Alafiya — Scénario de test complet
 
-**Un miel, du rucher à la livraison, avec les cinq comptes de test · https://kounouzalafia.io**
+**Un miel, du rucher à la livraison, avec les cinq comptes de test · https://kounouzalafia.io/fr**
 
-Interface en arabe, français ou anglais (bouton 🌐) · Prix en dinars tunisiens · Mode d'emploi détaillé : *Guide de prise en main*, section 4, et **https://kounouzalafia.io/guide**. Ouvrez chaque compte dans une fenêtre de navigation privée différente. Durée : 40 minutes environ.
+Durée : 45 minutes environ. Suivez les étapes dans l'ordre : chacune débloque la suivante.
 
 <!-- ACCES:DEBUT -->
 
@@ -12,27 +12,112 @@ Interface en arabe, français ou anglais (bouton 🌐) · Prix en dinars tunisie
 
 ---
 
-| N° | Compte | Où | Action | Résultat attendu |
-|---|---|---|---|---|
-| 1 | Admin | Catégories | **Nouvelle catégorie** « Miel de thym », parente « Miels » → Enregistrer | Nouveau filtre dans la boutique |
-| 2 | Producteur | Demandes de vérification | **Nouvelle demande** : « Kounouz vient sur mon exploitation » · Miel de thym, 120 kg, Printemps 2026, Zaghouan → **Soumettre la demande** | Demande VR-2026-… en examen |
-| 3 | Vérification | Revue des demandes | La demande → **Prendre en charge** → **Accepter la demande** | Demande acceptée |
-| 4 | Vérification | La demande → Visite de collecte | **Assigner un agent** : Démo — Agent terrain, aujourd'hui → **Assigner la visite** | Mission chez l'agent |
-| 5 | Agent | Mes missions | La mission → cocher le matériel → **Démarrer la collecte** | Assistant de collecte |
-| 6 | Agent | Collecte d'échantillon | Échantillon (sur ordinateur, GPS `36.4029` / `10.1429` ; une photo) → Scellé (**Générer un numéro**, photo) → **Confirmer et clôturer** | SM-2026-… scellé KS-2026-… |
-| 7 | Vérification | Gestion des échantillons | **Marquer comme réceptionné** → **Enregistrer l'échantillon de référence** → **Envoyer au laboratoire** | Échantillon au laboratoire |
-| 8 | Vérification | Laboratoire | **Ouvrir l'analyse** → `17,2` · `9,5` · `14` · `0,42` · `3,9` · `21` · sucres · pollens · antibiotiques **Non détecté** → **Enregistrer les résultats** → **Clôturer l'analyse** | « Conforme aux normes qualité » |
-| 9 | Vérification | Décision de vérification | **Examiner** → évaluation → **Approuver** → commentaire → **Confirmer la décision** | Miel VÉRIFIÉ |
-| 10 | Vérification | Lots vérifiés | **Créer un lot vérifié** → Enregistrer → **Lancer l'emballage** | Lot KZ-BAT-2026-… |
-| 11 | Vérification | Emballage | Pot en verre, 500 g, 200 unités → **Ouvrir l'emballage** → **Ajouter une unité** (200, Terminée) → **Finaliser l'emballage** | Lot emballé |
-| 12 | Vérification | Produits | « Miel de thym de Zaghouan (test) », 45 DT, catégorie Miel de thym, stock 200 → **Créer le produit** | Produit en brouillon |
-| 13 | Vérification | Gestion des QR | **Générer des QR codes** (200 proposés) → **Exporter les codes (CSV)** ; noter un code `KZ-QR-…` | 200 codes uniques |
-| 14 | Vérification | Produits | **Mettre en marché** → **Voir dans la boutique** | Miel en vente, résultats affichés |
-| 15 | Client | Boutique | Filtre Miel de thym → 500 g × 2 → Panier → **Commander · paiement à la livraison** → **Confirmer la commande** | Commande KZ… |
-| 16 | Client | Mon compte | **Historique de mes commandes** | « En attente » |
-| 17 | Client | Vérifier votre produit | Saisir le code noté à l'étape 13 | « Produit vérifié ✅ » et bulletin |
-| 18 | Admin | Ventes → Commandes | **Confirmer** → **Marquer expédiée** → **Marquer livrée** | Le client voit « Livrée » |
-| 19 | Producteur | Ventes & gains · Notifications | Consulter la vente | Vente, commission Kounouz, net |
-| 20 | Admin | Journal d'audit | Parcourir les actions | Chaque étape tracée |
+## Avant de commencer
 
-> **Fin du test — le site est réel :** Admin → **Produits** → le miel de test → **Suspendre** ; **Ventes → Commandes** → **Annuler** les commandes de test. Pour voir un refus, saisissez une HMF de `45` à l'étape 8 : le bulletin devient « Non conforme » et l'approbation est impossible.
+1. Ouvrez **https://kounouzalafia.io/fr** (arabe : `/ar`, anglais : `/en`, ou le bouton **AR / FR / EN** en haut de page).
+2. Pour garder plusieurs comptes ouverts : Chrome, Chrome en navigation privée, Edge, Edge en navigation privée, et votre téléphone pour l'agent. Les fenêtres privées d'un même navigateur partagent la même connexion. Sinon, déconnectez-vous entre deux rôles.
+3. Gardez le dossier **kit-de-test** sous la main. Il contient tout ce que l'application demande de joindre :
+
+| Fichier du kit | Sert à l'étape |
+|---|---|
+| `1-Fiche-laboratoire-CONFORME.pdf` | 13 — résultats à recopier, puis fiche à joindre |
+| `2-Fiche-laboratoire-NON-CONFORME.pdf` | Variante « refus » seulement |
+| `3-Photo-prelevement.jpg` | 8 — photo de l'échantillon |
+| `4-Photo-scelle.jpg` | 9 — photo du scellé |
+| `5-Photo-produit.jpg` | 17 — photo de la boutique |
+
+> Les deux fiches de laboratoire sont des **spécimens fictifs**, réservés au test. Pour un vrai miel, l'équipe saisit et joint le bulletin reçu du laboratoire partenaire. L'application accepte aussi une analyse sans fichier joint : seuls les neuf résultats sont obligatoires.
+
+## Acte 1 — Administrateur : préparer le test
+
+| N° | Menu | À faire | Résultat attendu |
+|---|---|---|---|
+| 1 | Catégories | **Nouvelle catégorie** · Nom `Miel de thym (test)` · Catégorie parente `Miels` → **Enregistrer** | La catégorie est dans la liste |
+| 2 | Laboratoires | **Ajouter un laboratoire** · Nom `Laboratoire de démonstration` · Pays `Tunisie` · Statut **Actif** → **Enregistrer** | Le laboratoire est « Actif » |
+
+## Acte 2 — Producteur : demander la vérification
+
+| N° | Menu | À faire | Résultat attendu |
+|---|---|---|---|
+| 3 | Demandes de vérification | **Nouvelle demande** · **Kounouz vient sur mon exploitation** → **Continuer** · Type `Miel de thym` · Origine florale `Thym` · Quantité `120` · Saison `Printemps` `2026` · Récolte du `10/05/2026` au `05/06/2026` → **Continuer vers la vérification** | Récapitulatif, « 2 sur 2 documents prêts » |
+| 4 | Même écran | **Cochez « Je confirme l'exactitude… »** → **Soumettre la demande** | « Votre demande a été envoyée », numéro **VR-2026-…** |
+
+## Acte 3 — Équipe de vérification : accepter et planifier
+
+| N° | Menu | À faire | Résultat attendu |
+|---|---|---|---|
+| 5 | Revue des demandes | Ouvrez la demande → **Prendre en charge** → **Accepter la demande** | Le bouton « Assigner un agent » apparaît |
+| 6 | Même écran | **Assigner un agent** · Agent `Démo — Agent terrain` · **Date de visite : aujourd'hui** (demain est proposé) → **Assigner la visite** | Visite **CO-2026-…** planifiée |
+
+<div style="break-before: page"></div>
+
+## Acte 4 — Agent terrain : prélever et sceller
+
+| N° | Menu | À faire | Résultat attendu |
+|---|---|---|---|
+| 7 | Mes missions | Ouvrez la mission → **Tout cocher** → **Démarrer la collecte** (deux fois : fiche de mission, puis assistant) | L'étape « Collecte » s'ouvre |
+| 8 | Collecte | Position GPS : autorisez-la, ou saisissez Latitude `36.4029` et Longitude `10.1429` · ajoutez **3-Photo-prelevement.jpg** → **Enregistrer et continuer** | Échantillon **SM-2026-…** |
+| 9 | Scellé | **Générer un numéro** · ajoutez **4-Photo-scelle.jpg** · **cochez l'attestation** → **Enregistrer et continuer** | Scellé **KS-2026-…** |
+| 10 | Confirmation | **Cochez la confirmation du producteur** → **Confirmer et clôturer** | « Terminé », avec les deux numéros |
+
+## Acte 5 — Équipe de vérification : laboratoire et décision
+
+| N° | Menu | À faire | Résultat attendu |
+|---|---|---|---|
+| 11 | Gestion des échantillons | L'échantillon → **Marquer comme réceptionné** · onglet **Référence** : Lieu `Chambre froide B`, Conditions `4 °C`, Durée `24 mois` → **Enregistrer l'échantillon de référence** → **Envoyer au laboratoire** | Statut « Au laboratoire » |
+| 12 | Laboratoire | L'échantillon → `Laboratoire de démonstration` → **Ouvrir l'analyse** | Neuf paramètres à remplir |
+| 13 | Laboratoire | Recopiez les valeurs ci-dessous → **Enregistrer les résultats** → **Ajouter un fichier** : **1-Fiche-laboratoire-CONFORME.pdf** → **Clôturer l'analyse** | « Dans la plage » partout, puis « Conforme » |
+| 14 | Décision de vérification | **Examiner** · `Valide`, `Conforme`, `Confirmée`, `Conforme`, `Approuvé` · **Approuver** · un commentaire → **Confirmer la décision** | Le dossier quitte la file ; le producteur est notifié |
+
+**Les neuf valeurs de l'étape 13**, dans l'ordre de l'écran :
+
+| Paramètre | Valeur à saisir | Norme |
+|---|---|---|
+| Humidité | `17,2` | 20 % au plus |
+| HMF (hydroxyméthylfurfural) | `9,5` | 40 mg/kg au plus |
+| Indice diastasique | `14` | 8 DN au moins |
+| Conductivité électrique | `0,42` | 0,8 mS/cm au plus |
+| pH | `3,9` | 3,4 à 4,5 |
+| Acidité libre | `21` | 50 meq/kg au plus |
+| Profil des sucres | `Fructose 39 %, glucose 31 %` | descriptif |
+| Analyse pollinique | `Thym dominant (52 %)` | descriptif |
+| Résidus d'antibiotiques | **Non détecté** (liste) | absence |
+
+<div style="break-before: page"></div>
+
+## Acte 6 — Équipe de vérification : mettre en vente
+
+| N° | Menu | À faire | Résultat attendu |
+|---|---|---|---|
+| 15 | Lots vérifiés | **Créer un lot vérifié** · la vérification `Démo — Apiculteur` · Date de péremption `31/05/2028` → **Enregistrer** → **Lancer l'emballage** | Lot **KZ-BAT-2026-…** « En emballage » |
+| 16 | Emballage | `Pot en verre`, `500 g`, **`200` unités** → **Ouvrir l'emballage** → **Ajouter une unité** : `500 g`, `200`, Statut **Terminée** → **Enregistrer** → **Finaliser l'emballage** → **Passer à la création du produit** | « 200 / 200 unités conditionnées » |
+| 17 | Produits | Nom `Miel de thym de Zaghouan (test)` · Prix `45` · Catégorie `Miel de thym (test)` · Stock `200` · *Images produit* : **5-Photo-produit.jpg** → **Créer le produit** | Produit « Brouillon » |
+| 18 | Même écran | **Générer les QR codes** → 200 proposés → **Générer des QR codes** → **notez un code** `KZ-QR-2026-…` | 200 codes uniques |
+| 19 | Produits | Le lot → **Mettre en marché** → **Voir dans la boutique** | « Produit publié au catalogue » |
+
+## Acte 7 — Client : acheter et vérifier
+
+| N° | Menu | À faire | Résultat attendu |
+|---|---|---|---|
+| 20 | Boutique | Filtre **Miel de thym (test)** → **Ajouter au panier** → **Commander** · Téléphone `20 123 456`, Ville `Tunis`, une adresse → **Confirmer la commande** | Commande **KZ…** : 45 + 25 = 70 DT |
+| 21 | Compte → Historique de mes commandes | Consultez la commande | « En attente » |
+| 22 | Vérifier votre produit | Saisissez le code noté à l'étape 18 | « Produit vérifié », lot et résultats |
+
+## Acte 8 — Livrer et contrôler
+
+| N° | Compte · menu | À faire | Résultat attendu |
+|---|---|---|---|
+| 23 | Administrateur · Ventes → Commandes | **Confirmer** → **Marquer expédiée** → **Marquer livrée** | Le client voit « Livrée » |
+| 24 | Producteur · Ventes & gains | Consultez la vente | Vente 45 DT, commission 9 DT, gain 36 DT |
+| 25 | Administrateur · Journal d'audit | Parcourez la liste | Chaque étape : qui, quoi, quand |
+
+## Fin du test : à faire obligatoirement
+
+Le site est réel : le miel de test est visible par tous.
+
+- Administrateur → **Produits** → *Miel de thym de Zaghouan (test)* → **Suspendre** → motif `Fin du test` → **Confirmer l'override**. Il quitte aussitôt la boutique.
+- Administrateur → **Catégories** → *Miel de thym (test)* → décocher *Catégorie active*.
+
+## Variante : voir un miel refusé, sans bloquer le test
+
+À l'étape 13, utilisez d'abord la fiche **2-Fiche-laboratoire-NON-CONFORME.pdf** (HMF `45`) et clôturez : le bulletin devient « Non conforme ». À l'étape 14, **Approuver est grisé**. Choisissez **Demander une analyse complémentaire** avec un commentaire → **Confirmer la décision**. Revenez dans **Laboratoire** : ouvrez la nouvelle analyse, puis reprenez l'étape 13 avec la fiche conforme.

@@ -68,7 +68,7 @@ DÉCISION DE L'ÉQUIPE DE VÉRIFICATION
 
 ### Langues et devise
 
-- L'interface existe en **arabe** (par défaut, de droite à gauche), **français** et **anglais**. On change de langue avec l'icône 🌐 en haut de page, ou dans **Paramètres**.
+- L'interface existe en **arabe** (par défaut, de droite à gauche), **français** et **anglais**. On change de langue avec le bouton **AR / FR / EN** en haut de page (adresses `/ar`, `/fr`, `/en`), ou dans **Paramètres**.
 - Tous les prix sont en **dinars tunisiens** : « 35 د.ت » en arabe, « 35 DT » en français, « 35 TND » en anglais. Un prix non rond s'affiche avec ses millimes (89,900 DT).
 
 ---

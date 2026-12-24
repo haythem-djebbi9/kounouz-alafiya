@@ -52,8 +52,9 @@ client — et garde la trace de chaque action dans un journal d'audit.
 
 **https://kounouzalafia.io** — sur ordinateur comme sur téléphone, rien à installer.
 
-- L'interface s'ouvre en **arabe** ; le bouton 🌐 en haut de page passe en **français** ou en
-  **anglais**.
+- La langue est dans l'adresse : **https://kounouzalafia.io/ar** (arabe, par défaut),
+  **https://kounouzalafia.io/fr** (français), **https://kounouzalafia.io/en** (anglais). Le bouton
+  **AR / FR / EN** en haut de page change de langue sans quitter la page.
 - Les prix sont en **dinars tunisiens (DT)**. Livraison : 25 DT, **offerte dès 200 DT** d'achat.
   Paiement à la livraison.
 - Pour se connecter : icône **compte** en haut de page → **Se connecter** → e-mail et mot de
@@ -81,9 +82,9 @@ Le compte **Producteur** est prêt à l'emploi : profil validé, rucher déclar�
 démonstration », Zaghouan) et pièces obligatoires déjà vérifiées. Il peut envoyer une demande
 de vérification immédiatement.
 
-> **Astuce pour le test.** Ouvrez chaque rôle dans une **fenêtre de navigation privée
-> différente** (ou dans un autre navigateur) : vous restez connecté à plusieurs comptes en même
-> temps et passez de l'un à l'autre sans vous déconnecter.
+> **Astuce pour le test.** Pour garder plusieurs comptes ouverts : Chrome, Chrome en navigation
+> privée, Edge, Edge en navigation privée, et votre téléphone pour l'agent. Les fenêtres privées
+> d'un même navigateur partagent la même connexion.
 
 ### Le guide intégré à l'application
 
@@ -110,136 +111,32 @@ Le mode d'emploi est aussi disponible **dans l'application**, en arabe, françai
 
 ## 4. Scénario de test complet : un miel, du rucher à la livraison
 
-Ce scénario fait passer **un vrai miel** par toute l'application : vous créez chaque élément
-vous-même, avec les cinq comptes. Comptez **40 minutes environ**. Suivez les étapes dans l'ordre :
-chacune débloque la suivante, et l'application refuse une étape faite dans le désordre (par
-exemple une analyse sans scellé) en expliquant ce qui manque.
+Le document **« Scénario de test complet »**, remis avec ce guide, fait passer un miel par toute
+l'application en 25 étapes et 45 minutes environ. Le dossier **kit-de-test** fournit les pièces à
+joindre : deux fiches de laboratoire d'exemple et trois photos.
 
-> Dans ce scénario, nommez le miel **« Miel de thym de Zaghouan (test) »** pour le reconnaître
-> facilement, puis retirez-le de la boutique à la fin (section 9).
+| Acte | Compte | Étapes | Ce qui est vérifié |
+|---|---|---|---|
+| 1 | Administrateur | 1 à 2 | Créer une catégorie et un laboratoire |
+| 2 | Producteur | 3 à 4 | Demander la vérification d'un miel |
+| 3 | Équipe de vérification | 5 à 6 | Accepter la demande, envoyer un agent |
+| 4 | Agent terrain | 7 à 10 | Prélever, photographier, sceller |
+| 5 | Équipe de vérification | 11 à 14 | Laboratoire et décision |
+| 6 | Équipe de vérification | 15 à 19 | Lot, emballage, produit, QR codes, mise en vente |
+| 7 | Client | 20 à 22 | Acheter, suivre sa commande, vérifier un pot |
+| 8 | Administrateur, producteur | 23 à 25 | Livrer, voir ses gains, relire le journal |
 
-### Acte 0 — Administrateur : la catégorie du miel *(5 min)*
-
-1. **Catégories** → **Nouvelle catégorie**. Nom : `Miel de thym` · Catégorie parente : `Miels` ·
-   *Catégorie active* cochée → **Enregistrer**.
-   *Résultat :* la catégorie apparaît dans les filtres de la boutique.
-
-### Acte 1 — Producteur : demander la vérification *(5 min)*
-
-2. **Demandes de vérification** → **Nouvelle demande de vérification**.
-
-    - Étape 1 : informations de l'exploitation déjà remplies ; mode de collecte **« Kounouz vient
-      sur mon exploitation »** → **Continuer**.
-    - Étape 2 : Type de miel `Miel de thym` · Origine florale `Thym` · Quantité prévue `120` kg ·
-      Saison `Printemps 2026` · dates de récolte · Rucher d'origine (pré-rempli) · Gouvernorat
-      `Zaghouan` · Délégation `Zaghouan` · méthode et type de ruche au choix →
-      **Continuer vers la vérification**.
-    - Étape 3 : relisez → **Soumettre la demande**.
-
-   *Résultat :* la demande porte un numéro **VR-2026-…** et passe « en cours d'examen ».
-
-### Acte 2 — Équipe de vérification : étudier et planifier *(5 min)*
-
-3. **Revue des demandes** → ouvrez la demande → **Prendre en charge** → contrôlez le dossier →
-   **Accepter la demande**.
-4. Sur la demande acceptée, panneau *Visite de collecte* → **Assigner un agent** : Agent terrain
-   `Démo — Agent terrain` · Date de visite (aujourd'hui) · créneau · quantité et nombre
-   d'échantillons · consignes → **Assigner la visite**.
-
-   *Résultat :* la mission apparaît dans l'espace de l'agent ; le producteur est notifié.
-
-### Acte 3 — Agent terrain : prélever et sceller *(5 min)*
-
-5. **Mes missions** → ouvrez la mission du jour → cochez le matériel emporté →
-   **Démarrer la collecte**.
-6. Assistant de collecte :
-
-    - **Collecte** : type de miel, quantité prélevée, nombre d'échantillons, méthode, date et
-      heure, **position GPS** (automatique sur téléphone ; sur ordinateur, saisissez celle du
-      rucher de test : latitude `36.4029`, longitude `10.1429`), une photo (n'importe quelle image
-      JPG ou PNG convient pour le test).
-    - **Scellé** : numéro du scellé (ou **Générer un numéro**), photo du scellé posé, intégrité
-      confirmée.
-    - **Confirmation** : le producteur confirme la collecte → **Confirmer et clôturer**.
-
-7. *(facultatif)* **Chaîne de possession** : remise au transport, en transit, livraison.
-
-   *Résultat :* l'échantillon **SM-2026-…** est scellé (**KS-2026-…**) et part vers Kounouz.
-
-### Acte 4 — Équipe de vérification : laboratoire et décision *(8 min)*
-
-8. **Gestion des échantillons** → l'échantillon → **Marquer comme réceptionné**, puis
-   **Enregistrer l'échantillon de référence** (lieu, conditions et durée de conservation).
-9. **Envoyer au laboratoire** → menu **Laboratoire** → **Ouvrir l'analyse** (laboratoire
-   partenaire, échéance).
-10. Saisissez le bulletin, puis **Enregistrer les résultats** et **Clôturer l'analyse** :
-
-    | Paramètre | Valeur à saisir | Norme appliquée |
-    |---|---|---|
-    | Humidité | `17,2` | ≤ 20 % |
-    | HMF (hydroxyméthylfurfural) | `9,5` | ≤ 40 mg/kg |
-    | Indice diastasique | `14` | ≥ 8 DN |
-    | Conductivité électrique | `0,42` | ≤ 0,8 mS/cm |
-    | pH | `3,9` | 3,4 à 4,5 |
-    | Acidité libre | `21` | ≤ 50 meq/kg |
-    | Profil des sucres | `Fructose 39 %, glucose 31 %` | descriptif |
-    | Analyse pollinique | `Thym dominant` | descriptif |
-    | Résidus d'antibiotiques | **Non détecté** (liste) | absence |
-
-    *Résultat :* **« Conforme aux normes qualité »**, calculé automatiquement.
-    *(Pour voir un refus, saisissez une HMF de `45` : le bulletin devient « Non conforme » et
-    l'approbation devient impossible.)*
-
-11. **Décision de vérification** → **Examiner** → évaluation (*Valide, Conforme, Confirmée,
-    Conforme, Approuvé*) → **Approuver** → un commentaire → **Confirmer la décision**.
-
-    *Résultat :* le miel est **VÉRIFIÉ** ; le producteur est notifié.
-
-### Acte 5 — Équipe de vérification : mettre le miel en vente *(8 min)*
-
-12. **Lots vérifiés** → **Créer un lot vérifié** → choisissez la vérification **VT-2026-…**
-    (quantité, origine et saison sont pré-remplies) → date de péremption → **Enregistrer**,
-    puis **Lancer l'emballage**.
-13. **Emballage** : type `Pot en verre`, format `500 g`, nombre d'unités `200`, date →
-    **Ouvrir l'emballage** → **Ajouter une unité** (format `500 g`, quantité `200`, statut
-    **Terminée**) → **Enregistrer** → **Finaliser l'emballage** →
-    **Passer à la création du produit**.
-14. **Création du produit** : nom `Miel de thym de Zaghouan (test)`, description, poids net `500`
-    g, prix `45` DT, catégorie `Miel de thym`, stock `200`, ingrédients → **Créer le produit**.
-    Ajoutez une photo dans *Images produit* (JPG, PNG ou WebP, 10 Mo au plus).
-15. **Générer les QR codes** : le nombre de codes est proposé d'office (les 200 pots) →
-    **Générer des QR codes** → **Exporter les codes (CSV)** pour l'impression des étiquettes.
-    Notez le code affiché sous l'aperçu, par exemple `KZ-QR-2026-…001`.
-16. Retour à **Produits** → **Mettre en marché**.
-
-    *Résultat :* **« Produit publié au catalogue »** ; le lien **Voir dans la boutique** ouvre la
-    fiche publique du miel, avec ses résultats de laboratoire.
-
-### Acte 6 — Client : acheter et vérifier *(5 min)*
-
-17. **Boutique** → filtre **Miel de thym** → ouvrez la fiche → format `500 g`, quantité `2` →
-    **Ajouter au panier**.
-18. **Panier** → **Commander · paiement à la livraison** → téléphone, ville, adresse (nom et e-mail
-    pré-remplis) → **Confirmer la commande**. Un numéro **KZ…** s'affiche.
-19. **Mon compte** → **Historique de mes commandes** : la commande est *En attente*.
-20. **Vérifier votre produit** → saisissez le code noté à l'étape 15 → **Produit vérifié** :
-    producteur, lot, date de mise en pot, résultats du laboratoire.
-
-### Acte 7 — Administrateur et producteur : suivre la vente *(4 min)*
-
-21. Administrateur : **Ventes → Commandes** → la commande → **Confirmer**, **Marquer expédiée**,
-    **Marquer livrée**. Le client voit chaque changement dans *Mon compte*.
-22. Producteur : **Ventes & gains** affiche la vente livrée, la commission Kounouz et son net ;
-    **Demandes de vérification** montre sa demande vérifiée ; **Notifications** retrace chaque
-    étape.
-23. Administrateur : **Journal d'audit** — chaque action du scénario y figure (qui, quand, quoi).
+**La fiche de laboratoire.** Pour un vrai miel, l'équipe reçoit le bulletin du laboratoire
+partenaire, saisit les neuf résultats dans **Laboratoire** et joint le document (**Ajouter un
+fichier**, PDF ou image). L'application compare chaque valeur à la norme et calcule la conformité.
+Pendant le test, la fiche d'exemple du kit remplace ce bulletin.
 
 ---
 
 ## 5. Ajouter un miel à vendre : l'essentiel
 
 **Un produit ne se crée pas « à la main ».** C'est la garantie Kounouz : un miel ne devient
-produit en vente qu'à partir d'un **lot vérifié et emballé** (étapes 12 à 16 du scénario). Il
+produit en vente qu'à partir d'un **lot vérifié et emballé** (étapes 15 à 19 du scénario). Il
 est donc impossible de vendre un miel qui n'a pas été prélevé, scellé, analysé et approuvé.
 
 | Je veux… | Qui | Où |
@@ -356,11 +253,13 @@ Non. Un navigateur suffit, sur ordinateur comme sur téléphone. L'espace de l'a
 conçu d'abord pour le téléphone.
 
 **Dans quelles langues ?**
-Arabe (par défaut, de droite à gauche), français et anglais, au choix à tout moment (bouton 🌐).
+Arabe (par défaut, de droite à gauche), français et anglais, au choix à tout moment (bouton **AR / FR / EN**, ou
+adresses `/ar`, `/fr`, `/en`).
 
 **Que se passe-t-il si un miel n'est pas conforme ?**
 Il ne peut pas être approuvé, quel que soit l'opérateur, et donc jamais mis en vente. Le
-producteur est informé du motif.
+producteur est informé. L'équipe peut aussi **demander une analyse complémentaire** : l'échantillon
+retourne au laboratoire et une nouvelle analyse s'ouvre.
 
 **Peut-on retirer un produit déjà en vente ?**
 Oui : suspendre le produit ou rappeler son lot. Les clients qui scannent un pot de ce lot voient

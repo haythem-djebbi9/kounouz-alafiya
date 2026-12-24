@@ -27,6 +27,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -70,7 +71,7 @@ def fiche(mots_de_passe: dict[str, str]) -> str:
 
 **Comptes de test de la version en ligne — document confidentiel, à ne pas publier**
 
-Site : **{SITE}** · Guide intégré : **{SITE}/guide**
+Site : **{SITE}/fr** (arabe : **/ar**, anglais : **/en**) · Guide intégré : **{SITE}/fr/guide**
 
 ---
 
@@ -84,8 +85,9 @@ directement dans son espace.
 
 ## À savoir
 
-- Ouvrez chaque compte dans une **fenêtre de navigation privée différente** pour rester
-  connecté à plusieurs rôles en même temps.
+- Pour garder plusieurs comptes ouverts : Chrome, Chrome en navigation privée, Edge, Edge en
+  navigation privée, et le téléphone pour l'agent. Les fenêtres privées d'un même navigateur
+  partagent la même connexion.
 - Après **10 tentatives de connexion en une minute**, le site demande de patienter une minute.
 - Le compte **Producteur** (« Démo — Apiculteur », rucher de démonstration à Zaghouan) a son
   profil et ses pièces déjà validés : il peut demander une vérification tout de suite.
@@ -145,6 +147,10 @@ def main() -> None:
     sortie = LIVRAISON / "Kounouz-Alafiya-Dossier-client.pdf"
     with open(sortie, "wb") as fh:
         dossier.write(fh)
+
+    # Pièces à joindre pendant le scénario.
+    kit = LIVRAISON / "kit-de-test"
+    shutil.copytree(RACINE / "docs" / "kit-de-test", kit, dirs_exist_ok=True)
 
     # Les Markdown complétés contiennent les mots de passe : seuls les PDF restent.
     for nom in ("FICHE_ACCES.md", "GUIDE_CLIENT.md", "SCENARIO_DEMONSTRATION.md"):

@@ -373,7 +373,7 @@ Ouvrez l'adresse du site Vercel dans le navigateur. Si l'API dormait, la premiè
 | La connexion | `/connexion`, compte administrateur (section 11) | Arrivée sur le tableau de bord admin |
 | Aucune erreur cachée | Touche **F12**, onglet **Console** | Aucun message rouge « CORS » ou « blocked » |
 
-Changez la langue avec l'icône 🌐 en haut de page : l'application existe en arabe (par défaut), français et anglais.
+Changez la langue avec le bouton AR / FR / EN en haut de page : l'application existe en arabe (par défaut), français et anglais.
 
 Si un point échoue, la section 14 donne la cause la plus probable.
 
