@@ -100,7 +100,7 @@ Durée : 45 minutes environ. Suivez les étapes dans l'ordre : chacune débloque
 | N° | Menu | À faire | Résultat attendu |
 |---|---|---|---|
 | 20 | Boutique | Filtre **Miel de thym (test)** → **Ajouter au panier** → **Commander** · Téléphone `20 123 456`, Ville `Tunis`, une adresse → **Confirmer la commande** | Commande **KZ…** : 45 + 25 = 70 DT |
-| 21 | Compte → Historique de mes commandes | Consultez la commande | « En attente » |
+| 21 | Icône du compte, en haut de page | Sous *Historique de mes commandes*, consultez la commande | « En attente » |
 | 22 | Vérifier votre produit | Saisissez le code noté à l'étape 18 | « Produit vérifié », lot et résultats |
 
 ## Acte 8 — Livrer et contrôler
@@ -116,7 +116,7 @@ Durée : 45 minutes environ. Suivez les étapes dans l'ordre : chacune débloque
 Le site est réel : le miel de test est visible par tous.
 
 - Administrateur → **Produits** → *Miel de thym de Zaghouan (test)* → **Suspendre** → motif `Fin du test` → **Confirmer l'override**. Il quitte aussitôt la boutique.
-- Administrateur → **Catégories** → *Miel de thym (test)* → décocher *Catégorie active*.
+- Administrateur → **Catégories** → *Miel de thym (test)* → crayon **Modifier** → décocher *Catégorie active* → **Enregistrer**. Elle disparaît de la boutique en une à deux minutes.
 
 ## Variante : voir un miel refusé, sans bloquer le test
 
