@@ -186,7 +186,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     normedParameters.length > 0 &&
       t('marketplace:productPage.why.params', { passed: passedCount, total: normedParameters.length }),
     farmName && location && t('marketplace:productPage.why.farm', { farm: farmName, location }),
-    product.batchCode && t('marketplace:productPage.why.batch', { code: product.batchCode }),
+    analysis && t('marketplace:productPage.why.batch'),
     t('marketplace:productPage.why.natural'),
   ].filter(Boolean) as string[];
 
@@ -195,7 +195,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     harvestSeason && { icon: Leaf, text: t('marketplace:productPage.chips.harvest', { season: harvestSeason }) },
     honeyType && { icon: Warehouse, text: honeyType },
     analysis && { icon: FlaskConical, text: analysis.laboratory.name },
-    product.batchCode && { icon: QrCode, text: product.batchCode, ltr: true },
   ].filter(Boolean) as { icon: React.ComponentType<{ className?: string }>; text: string; ltr?: boolean }[];
 
   const handleAdd = () => {
@@ -572,11 +571,6 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   {analysis.laboratory.accreditationNo && ` · ${t('marketplace:productPage.lab.accreditation', { number: analysis.laboratory.accreditationNo })}`}
                   {` · ${formatDate(analysis.analysisDate)}`}
                 </p>
-                {product.batchCode && (
-                  <p className="mt-1 text-sm text-[#5E6F68]">
-                    {t('marketplace:productPage.lab.batch')} <span dir="ltr" className="font-mono font-bold text-[#0C261B]">{product.batchCode}</span>
-                  </p>
-                )}
               </div>
               <button
                 onClick={() => onVerifyBatch(product)}

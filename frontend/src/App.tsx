@@ -123,7 +123,6 @@ export default function App() {
           name: selectedProduct.name,
           description: selectedProduct.description,
           image: selectedProduct.images.map((src) => (src.startsWith('http') ? src : SITE_URL + src)),
-          sku: selectedProduct.batchCode,
           brand: { '@type': 'Brand', name: 'Kounouz Alafiya' },
           offers: {
             '@type': 'Offer',
@@ -256,15 +255,6 @@ export default function App() {
   // interne "verify") ; seul le RÉSULTAT (identifiant connu) quitte la SPA
   // pour la vraie page /verify/:identifier — voir PublicVerifyPage.
   const handleOpenVerify = () => handleNavigate('verify');
-  const handleVerifyProduct = (product: Product) => {
-    if (product.qrId) {
-      navigate(`/verify/${product.qrId}`);
-    } else {
-      // « /verify » seul n'est pas une adresse : la page de vérification
-      // de la vitrine vit sur « / ».
-      handleOpenVerify();
-    }
-  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF6EE] text-[#0C261B] selection:bg-[#D49B37] selection:text-white">
@@ -300,7 +290,7 @@ export default function App() {
                 <HeroSection
                   onDiscover={() => handleNavigate('products')}
                   onVerify={handleOpenVerify}
-                  featured={products.find((p) => p.batchCode)}
+                  featured={products.find((p) => p.producerLocation)}
                 />
 
                 {/* 2. Quatre garanties concrètes */}
@@ -377,7 +367,7 @@ export default function App() {
                 onBack={closeProduct}
                 onAddToCart={handleAddToCart}
                 onSelectProduct={openProduct}
-                onVerifyBatch={handleVerifyProduct}
+                onVerifyBatch={handleOpenVerify}
               />
             </motion.div>
           )}

@@ -12,11 +12,9 @@ export interface PublicProduct {
   images: string[];
   gamme: string | null;
   categorie: Categorie;
-  qrCode: { qrId: string; qrCode: string } | null;
   packaging: { size: string } | null;
   variants?: {
     id: string;
-    sku: string;
     packageSize: string;
     netWeightG: number | null;
     price: string;
@@ -24,7 +22,6 @@ export interface PublicProduct {
     isDefault: boolean;
   }[];
   batch: {
-    batchCode: string;
     honeyType: string;
     verification: { request: { producer: { name: string; farmName: string; location: string } } } | null;
   } | null;
@@ -49,23 +46,8 @@ export function usePublicProducts(categorieSlug?: string) {
   });
 }
 
-/**
- * Codes QR proposés en essai sur la vitrine, pris parmi les produits
- * réellement en vente. Écrits en dur, ils divergeaient d'un environnement à
- * l'autre : ceux du jeu de démonstration (…000001) n'existent pas en
- * production, et le visiteur qui les essayait tombait sur « introuvable ».
- */
-export function useSampleQrCodes(limit = 2): string[] {
-  const { data } = usePublicProducts();
-  return (data ?? [])
-    .map((product) => product.qrCode?.qrCode)
-    .filter((code): code is string => !!code)
-    .slice(0, limit);
-}
-
 /** Provenance du lot et analyse publiée, jointes à la fiche produit. */
 export interface PublicLabReport {
-  batchCode: string;
   honeyType: string;
   origin: string | null;
   harvestSeason: string | null;

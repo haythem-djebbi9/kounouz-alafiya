@@ -28,7 +28,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, index = 0, on
   const keyPoints = [
     { icon: FlaskConical, text: t('marketplace:card.points.lab') },
     place && { icon: MapPin, text: t('marketplace:card.points.origin', { origin: place }) },
-    product.batchCode && { icon: QrCode, text: t('marketplace:card.points.batch', { code: product.batchCode }) },
+    { icon: QrCode, text: t('marketplace:card.points.batch') },
   ].filter(Boolean) as { icon: typeof MapPin; text: string }[];
 
   const handleAdd = (e: React.MouseEvent) => {

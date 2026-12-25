@@ -190,7 +190,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onDiscover, onVerify, 
       </div>
 
       {/* Carte « lot vérifié » flottante, à côté du pot (grands écrans) */}
-      {featured?.batchCode && (
+      {featured && (
         <motion.div
           className="hidden xl:block absolute z-10"
           style={{ right: '25%', bottom: '13%' }}
@@ -216,10 +216,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onDiscover, onVerify, 
               </div>
             </div>
             <div className="mt-3 pt-3 border-t border-[#EAE1D2] space-y-1.5 text-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[#6F827B]">{t('marketplace:home.hero.card.batch')}</span>
-                <span dir="ltr" className="font-mono font-bold text-[#0C261B]">{featured.batchCode}</span>
-              </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[#6F827B]">{t('marketplace:home.hero.card.origin')}</span>
                 <span className="inline-flex items-center gap-1 font-bold text-[#0C261B] truncate">

@@ -21,20 +21,15 @@ export interface Product {
   // Exploitation d'origine (ex: « Rucher de Zaghouan ») et miel du lot.
   farmName?: string;
   honeyType?: string;
-  batchCode: string;
   benefits: string[];
   isBestSeller?: boolean;
   isNew?: boolean;
-  // Identifiant réel du QR code (branché sur l'API) — absent pour les données
-  // d'exemple restantes du template.
-  qrId?: string;
   // Formats en vente (SKU) : chacun a son prix et son stock.
   variants?: MarketVariant[];
 }
 
 export interface MarketVariant {
   id: string;
-  sku: string;
   packageSize: string;
   price: number;
   stock: number;

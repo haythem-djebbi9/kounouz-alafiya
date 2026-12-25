@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useSampleQrCodes } from '../lib/marketplace-hooks';
 import {
   ShieldCheck,
   Smartphone,
@@ -21,19 +20,15 @@ export const VerificationPage: React.FC = () => {
   const [inputCode, setInputCode] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const guideRef = useRef<HTMLDivElement>(null);
-  // Codes de produits réellement en vente : jamais un code introuvable.
-  const demoCodes = useSampleQrCodes();
 
-  const handleVerify = (codeToVerify?: string) => {
-    const code = (codeToVerify || inputCode).trim().toUpperCase();
+  const handleVerify = () => {
+    const code = inputCode.trim().toUpperCase();
     if (!code) {
       setErrorMsg(t('marketplace:verifyPage.errorEmpty'));
       return;
     }
     setErrorMsg('');
-    // Un code d'exemple est vérifié par tous les visiteurs : la page de
-    // résultat le sait et n'en tire pas d'alerte.
-    navigate(`/verify/${encodeURIComponent(code)}${codeToVerify ? '?exemple=1' : ''}`);
+    navigate(`/verify/${encodeURIComponent(code)}`);
   };
 
   const scrollToGuide = () => {
@@ -120,25 +115,6 @@ export const VerificationPage: React.FC = () => {
                 <span>{t('marketplace:verifyPage.verifyCta')}</span>
               </button>
             </form>
-
-            {demoCodes.length > 0 && (
-            <div className="flex flex-wrap items-center justify-start gap-1.5 mt-4 text-[11px]">
-              <span className="font-bold text-[#0C261B] flex items-center gap-1 text-[11px]">
-                <Sparkles className="w-3 h-3 text-[#C68A28]" />
-                {t('marketplace:verifyPage.demoCodesLabel')}
-              </span>
-              {demoCodes.map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => handleVerify(code)}
-                  className="px-2 py-0.5 bg-white border border-[#D5C7B0] hover:border-[#C68A28] hover:text-[#C68A28] text-[#0C261B] rounded-md font-mono text-[10px] font-semibold transition-colors cursor-pointer shadow-2xs"
-                >
-                  {code}
-                </button>
-              ))}
-            </div>
-            )}
 
             <button
               type="button"

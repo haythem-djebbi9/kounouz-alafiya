@@ -37,7 +37,6 @@
     "itemsCount": "({{count}} items added)",
     "orderSuccessTitle": "Your order has been received!",
     "orderSuccessMessage": "Thank you for trusting Kounouz Alafiya. Your order will be prepared and delivered with certified lab analysis certificates.",
-    "orderNumber": "Order number: #KZ-2025-9481",
     "emptyTitle": "Your cart is empty",
     "emptyMessage": "Browse our products and add your favorite honey to enjoy its authentic taste.",
     "sizeLabel": "Size: {{weight}}",
@@ -257,10 +256,9 @@
     "subtitle": "We guarantee that every drop of Kounouz Alafiya is 100% pure and from a verified source",
     "scanHint": "Scan the QR code on the product directly with your phone's camera — the verification page will open automatically, no need to visit this site.",
     "orEnterManually": "Or enter the code manually",
-    "inputPlaceholder": "Enter the code printed under the QR (KZ-QR-…)",
+    "inputPlaceholder": "Enter the code printed under the QR",
     "errorEmpty": "Please enter the verification code printed on the packaging",
     "verifyCta": "Verify now",
-    "demoCodesLabel": "Demo codes:",
     "findCodeLink": "Where can I find the verification code on the packaging?",
     "trust": {
       "authentic": {
@@ -313,7 +311,6 @@
     "chooseSizeLabel": "Choose the size:",
     "descriptionTitle": "Product description:",
     "benefitsTitle": "Key benefits and properties:",
-    "batchCodeLabel": "Current batch code: {{code}}",
     "batchVerifiedNote": "Tested and registered in the quality and apiary records",
     "viewCertificate": "View certificate",
     "addedToCart": "Added to cart!",
@@ -327,9 +324,7 @@
     "headingPart1": "Don't just trust.",
     "headingPart2": "Verify.",
     "description": "Scan the QR code on your product or enter the verification code to see its information, origin, and test results.",
-    "inputPlaceholder": "Enter the code printed under the QR (KZ-QR-…)",
-    "scanTitle": "More verification methods",
-    "tryCodesLabel": "Try ready-made codes:"
+    "scanTitle": "More verification methods"
   },
   "home": {
     "hero": {
@@ -342,7 +337,6 @@
       },
       "card": {
         "status": "Verified batch",
-        "batch": "Batch no.",
         "origin": "Origin"
       },
       "scroll": "Discover more"
@@ -458,7 +452,7 @@
         },
         "whereQr": {
           "q": "Where do I find the verification code?",
-          "a": "On the jar label: a QR code with a written code underneath, starting with KZ-QR-. Scan the QR with your phone camera, or type the code into the verification field above."
+          "a": "On the jar label: a QR code with a written code underneath. Scan the QR with your phone camera, or type the code into the verification field above."
         },
         "problem": {
           "q": "What if the product shows “suspended” or the code isn’t found?",
@@ -608,7 +602,7 @@
     "points": {
       "lab": "Every batch is lab-tested before sale",
       "origin": "From an apiary in {{origin}}",
-      "batch": "Batch {{code}}, traceable by QR code"
+      "batch": "Batch traceable by QR code"
     }
   },
   "productPage": {
@@ -639,7 +633,7 @@
       "lab": "Tested by {{lab}} on {{date}}",
       "params": "{{passed}} of {{total}} indicators within reference standards",
       "farm": "From {{farm}} in {{location}}, a named producer",
-      "batch": "Batch {{code}}, traceable with the QR code on the jar",
+      "batch": "Batch traceable thanks to the QR code on the jar",
       "natural": "Natural honey, nothing added, never heated"
     },
     "tabs": {
@@ -663,7 +657,6 @@
     "lab": {
       "title": "Lab results with real numbers",
       "accreditation": "accreditation no. {{number}}",
-      "batch": "Batch:",
       "verify": "Verify by QR code",
       "reference": "Reference:",
       "status": {

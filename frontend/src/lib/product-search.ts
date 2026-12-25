@@ -92,7 +92,7 @@ export function searchProducts(products: Product[], query: string): Product[] {
 
   return products.filter((p) => {
     const haystack = normalizeSearch(
-      [p.name, p.subtitle, p.description, p.categoryLabel, p.origin, p.producerLocation, p.batchCode]
+      [p.name, p.subtitle, p.description, p.categoryLabel, p.origin, p.producerLocation]
         .filter(Boolean)
         .join(' '),
     );

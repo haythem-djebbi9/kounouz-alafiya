@@ -31,7 +31,6 @@ export function toMockProduct(p: PublicProduct): MockProduct {
   const producer = p.batch?.verification?.request.producer;
   const variants = (p.variants ?? []).map((v) => ({
     id: v.id,
-    sku: v.sku,
     packageSize: v.packageSize,
     price: Number(v.price),
     stock: v.stock,
@@ -62,8 +61,6 @@ export function toMockProduct(p: PublicProduct): MockProduct {
     producerLocation: producer?.location || undefined,
     farmName: producer?.farmName || undefined,
     honeyType: p.batch?.honeyType || undefined,
-    batchCode: p.batch?.batchCode ?? '',
     benefits: [],
-    qrId: p.qrCode?.qrId,
   };
 }

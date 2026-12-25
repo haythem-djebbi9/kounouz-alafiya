@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { usePageMeta } from '../lib/page-meta';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import {
   ShieldCheck,
   PauseCircle,
@@ -52,10 +52,6 @@ export const PublicVerifyPage: React.FC = () => {
   const { t, i18n } = useTranslation(['auth', 'marketplace']);
   usePageMeta(t('marketplace:nav.verify'));
   const { identifier } = useParams<{ identifier: string }>();
-  // Codes proposés en exemple sur la page d'accueil : tout le monde les
-  // vérifie, leur compteur ne dit rien de l'authenticité d'un pot.
-  const [searchParams] = useSearchParams();
-  const isExample = searchParams.get('exemple') === '1';
   const { data, isLoading, isError } = useVerify(identifier);
   const [showDetails, setShowDetails] = useState(false);
   const lang = i18n.language;
@@ -118,7 +114,7 @@ export const PublicVerifyPage: React.FC = () => {
               </div>
             )}
 
-            <ScanHistory scans={data.scans} isExample={isExample} formatDate={formatDate} />
+            <ScanHistory scans={data.scans} formatDate={formatDate} />
 
             {/* Informations essentielles */}
             <div className="bg-white rounded-2xl border border-[#EAE1D2] overflow-hidden">
@@ -271,19 +267,9 @@ export const PublicVerifyPage: React.FC = () => {
 // personnes différentes — l'analyse anti-fraude du serveur en juge.
 const ScanHistory: React.FC<{
   scans: VerifyResult['scans'];
-  isExample: boolean;
   formatDate: (value: string) => string;
-}> = ({ scans, isExample, formatDate }) => {
+}> = ({ scans, formatDate }) => {
   const { t } = useTranslation(['auth']);
-
-  if (isExample) {
-    return (
-      <p className="flex items-start gap-2 text-xs text-gray-500 bg-white border border-[#EAE1D2] rounded-xl px-4 py-3">
-        <ScanLine className="w-4 h-4 text-[#D49B37] shrink-0 mt-px" aria-hidden="true" />
-        {t('auth:publicVerify.scans.example')}
-      </p>
-    );
-  }
 
   if (scans.suspicious) {
     return (

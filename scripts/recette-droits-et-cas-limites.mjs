@@ -208,6 +208,10 @@ console.log('Commandes');
   verifier('file des produits lisible', Array.isArray(complets));
   const produit = (await appel('GET', `/products/catalog/${catalogue[0].id}`)).d;
   const variante = produit.variants.find((v) => v.stock > 3) ?? produit.variants[0];
+  // Codes de sécurité (QR, lot, SKU…) : jamais publiés, un contrefacteur les recopierait.
+  const codes = /\b(KZ|SM|KS|LAB|VR|FRM)-[A-Z0-9]|qrId|qrCode|batchCode|batchId|productCode|"sku"/;
+  verifier('catalogue sans code de sécurité', !codes.test(brut), brut.match(codes)?.[0]);
+  verifier('fiche publique sans code de sécurité', !codes.test(JSON.stringify(produit)), JSON.stringify(produit).match(codes)?.[0]);
   const base = { customerName: 'Client Essai', customerPhone: '+216 22 123 456', shippingAddress: '12 rue des Essais', city: 'Tunis' };
   const ligne = (quantity) => [{ productId: produit.id, variantId: variante.id, quantity }];
   const stock = async () => (await appel('GET', `/products/${produit.id}`, J.verification)).d.variants.find((v) => v.id === variante.id).stock;

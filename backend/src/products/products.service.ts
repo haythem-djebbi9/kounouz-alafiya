@@ -41,9 +41,22 @@ function capStock(stock: number): number {
   return Math.max(0, Math.min(stock, PUBLIC_STOCK_CAP));
 }
 
-function toPublicProduct<T extends { stock: number; variants?: { stock: number }[] }>(product: T): T {
+/**
+ * Fiche publique. Les codes de sécurité (QR, numéro de lot, SKU, codes et
+ * identifiants internes) n'en font jamais partie : un contrefacteur les
+ * recopierait sur de fausses étiquettes. Seul le pot en main donne son code.
+ */
+function toPublicProduct<T extends { stock: number; variants?: { stock: number }[] }>(product: T) {
+  const {
+    batchId: _batchId,
+    packagingId: _packagingId,
+    productCode: _productCode,
+    qrCode: _qrCode,
+    qrCodes: _qrCodes,
+    ...rest
+  } = product as T & Record<'batchId' | 'packagingId' | 'productCode' | 'qrCode' | 'qrCodes', unknown>;
   return {
-    ...product,
+    ...rest,
     stock: capStock(product.stock),
     ...(product.variants ? { variants: product.variants.map((v) => ({ ...v, stock: capStock(v.stock) })) } : {}),
   };
@@ -51,17 +64,15 @@ function toPublicProduct<T extends { stock: number; variants?: { stock: number }
 
 const PUBLIC_PRODUCT_INCLUDE = {
   categorie: true,
-  qrCodes: PRIMARY_QR_SELECT,
   packaging: { select: { size: true } },
   // Formats en vente (SKU actifs) : le client choisit son format.
   variants: {
     where: { status: 'ACTIVE' },
     orderBy: { netWeightG: 'asc' },
-    select: { id: true, sku: true, packageSize: true, netWeightG: true, price: true, stock: true, isDefault: true },
+    select: { id: true, packageSize: true, netWeightG: true, price: true, stock: true, isDefault: true },
   },
   batch: {
     select: {
-      batchCode: true,
       honeyType: true,
       verification: {
         select: {
@@ -296,7 +307,7 @@ export class ProductsService {
       include: PUBLIC_PRODUCT_INCLUDE,
       orderBy: { createdAt: 'desc' },
     });
-    const data = withPrimaryQrAll(products).map(toPublicProduct);
+    const data = products.map((product) => toPublicProduct(product));
     if (this.catalogCache.size > 50) this.catalogCache.clear();
     this.catalogCache.set(key, { at: Date.now(), version, data });
     return data;
@@ -310,7 +321,7 @@ export class ProductsService {
     if (!product) {
       throw new NotFoundException('Produit introuvable.');
     }
-    return { ...toPublicProduct(withPrimaryQr(product)), labReport: await this.publicLabReport(product.batchId) };
+    return { ...toPublicProduct(product), labReport: await this.publicLabReport(product.batchId) };
   }
 
   // Fiche produit : provenance du lot et résultats d'analyse publiés, lus
@@ -320,7 +331,6 @@ export class ProductsService {
     const batch = await this.prisma.batch.findUnique({
       where: { id: batchId },
       select: {
-        batchCode: true,
         honeyType: true,
         origin: true,
         harvestSeason: true,
@@ -346,7 +356,6 @@ export class ProductsService {
     const { verification } = batch;
     const analysis = verification?.analysis;
     return {
-      batchCode: batch.batchCode,
       honeyType: batch.honeyType,
       origin: batch.origin,
       harvestSeason: batch.harvestSeason,

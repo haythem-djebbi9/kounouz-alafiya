@@ -37,7 +37,6 @@
     "itemsCount": "({{count}} produits ajoutés)",
     "orderSuccessTitle": "Votre commande a bien été reçue !",
     "orderSuccessMessage": "Merci pour votre confiance envers Kounouz Alafiya. Votre commande sera préparée et livrée avec les certificats d'analyse en laboratoire.",
-    "orderNumber": "Numéro de commande : #KZ-2025-9481",
     "emptyTitle": "Votre panier est vide",
     "emptyMessage": "Parcourez nos produits et ajoutez votre miel préféré pour savourer son goût authentique.",
     "sizeLabel": "Taille : {{weight}}",
@@ -257,10 +256,9 @@
     "subtitle": "Nous vous garantissons que chaque goutte de Kounouz Alafiya est 100% pure et d'origine vérifiée",
     "scanHint": "Scannez le code QR présent sur le produit directement avec la caméra de votre téléphone — la page de vérification s'ouvrira automatiquement, sans besoin de ce site.",
     "orEnterManually": "Ou saisissez le code manuellement",
-    "inputPlaceholder": "Entrez le code imprimé sous le QR (KZ-QR-…)",
+    "inputPlaceholder": "Entrez le code imprimé sous le QR",
     "errorEmpty": "Veuillez saisir le code de vérification imprimé sur l'emballage",
     "verifyCta": "Vérifier maintenant",
-    "demoCodesLabel": "Codes de démonstration :",
     "findCodeLink": "Où trouver le code de vérification sur l'emballage ?",
     "trust": {
       "authentic": {
@@ -313,7 +311,6 @@
     "chooseSizeLabel": "Choisissez la taille :",
     "descriptionTitle": "Description du produit :",
     "benefitsTitle": "Principaux bienfaits et propriétés :",
-    "batchCodeLabel": "Code du lot actuel : {{code}}",
     "batchVerifiedNote": "Contrôlé et enregistré dans les registres qualité et ruchers",
     "viewCertificate": "Voir le certificat",
     "addedToCart": "Ajouté au panier !",
@@ -327,9 +324,7 @@
     "headingPart1": "Ne vous contentez pas de faire confiance.",
     "headingPart2": "Vérifiez.",
     "description": "Scannez le code QR présent sur votre produit ou saisissez le code de vérification pour connaître ses informations, son origine et les résultats des analyses.",
-    "inputPlaceholder": "Entrez le code imprimé sous le QR (KZ-QR-…)",
-    "scanTitle": "Autres méthodes de vérification",
-    "tryCodesLabel": "Essayez des codes prêts à l'emploi :"
+    "scanTitle": "Autres méthodes de vérification"
   },
   "home": {
     "hero": {
@@ -342,7 +337,6 @@
       },
       "card": {
         "status": "Lot vérifié",
-        "batch": "N° de lot",
         "origin": "Origine"
       },
       "scroll": "Découvrir"
@@ -458,7 +452,7 @@
         },
         "whereQr": {
           "q": "Où trouver le code de vérification ?",
-          "a": "Sur l’étiquette du pot : un QR code et, en dessous, un code écrit qui commence par KZ-QR-. Scannez le QR avec l’appareil photo de votre téléphone, ou saisissez le code dans le champ de vérification ci-dessus."
+          "a": "Sur l’étiquette du pot : un QR code et, en dessous, un code écrit. Scannez le QR avec l’appareil photo de votre téléphone, ou saisissez le code dans le champ de vérification ci-dessus."
         },
         "problem": {
           "q": "Que faire si le produit est « suspendu » ou si le code est introuvable ?",
@@ -608,7 +602,7 @@
     "points": {
       "lab": "Chaque lot est analysé en laboratoire avant la vente",
       "origin": "D’un rucher à {{origin}}",
-      "batch": "Lot {{code}} traçable par QR code"
+      "batch": "Lot traçable par QR code"
     }
   },
   "productPage": {
@@ -639,7 +633,7 @@
       "lab": "Analysé par {{lab}} le {{date}}",
       "params": "{{passed}} indicateurs sur {{total}} dans les normes de référence",
       "farm": "De {{farm}} à {{location}}, un producteur identifié",
-      "batch": "Lot {{code}} traçable grâce au QR code du pot",
+      "batch": "Lot traçable grâce au QR code du pot",
       "natural": "Miel naturel, sans ajout ni chauffage"
     },
     "tabs": {
@@ -663,7 +657,6 @@
     "lab": {
       "title": "Des résultats de laboratoire chiffrés",
       "accreditation": "accréditation n° {{number}}",
-      "batch": "Lot :",
       "verify": "Vérifier par QR code",
       "reference": "Référence :",
       "status": {
