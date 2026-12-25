@@ -1,6 +1,6 @@
 # Kounouz Alafiya — Guide de prise en main
 
-**Version en ligne https://kounouzalafia.io : comptes de test, scénario complet et mode d'emploi de chaque espace.**
+**Version en ligne https://kounouzalafia.io : comptes de travail, scénario complet et mode d'emploi de chaque espace.**
 
 Version 2.0 · Décembre 2026
 
@@ -60,11 +60,11 @@ client — et garde la trace de chaque action dans un journal d'audit.
 - Pour se connecter : icône **compte** en haut de page → **Se connecter** → e-mail et mot de
   passe. Chaque compte arrive directement dans son espace.
 
-### Les comptes de test
+### Vos cinq comptes
 
 <!-- ACCES:DEBUT -->
 
-Cinq comptes de test ont été créés sur la version en ligne, un par rôle. Leurs identifiants et
+Cinq comptes permanents sont ouverts sur la version en ligne, un par rôle. Leurs identifiants et
 mots de passe figurent sur la **fiche d'accès** remise avec ce guide (document confidentiel, à
 ne pas publier).
 
@@ -77,6 +77,9 @@ ne pas publier).
 | **Client** | Boutique et « Mon compte » | `/` |
 
 <!-- ACCES:FIN -->
+
+Ces comptes sont **permanents** : ils n'expirent pas et servent au travail de tous les jours.
+Chacun peut changer son mot de passe dans **Paramètres → Sécurité et mot de passe**.
 
 Le compte **Producteur** est prêt à l'emploi : profil validé, rucher déclaré (« Rucher de
 démonstration », Zaghouan) et pièces obligatoires déjà vérifiées. Il peut envoyer une demande
@@ -162,7 +165,7 @@ Console d'administration → **Catégories** :
   parente** (ex. « Miel de thym » sous « Miels »), ordre d'affichage, *Catégorie active*.
 - Le crayon modifie une catégorie ; la corbeille la supprime.
 - Une catégorie **inactive** disparaît de la boutique sans être supprimée.
-- Les changements apparaissent dans la boutique **en moins d'une minute** (aussitôt pour
+- Les changements apparaissent dans la boutique **en une à deux minutes** (aussitôt pour
   l'administrateur qui les fait).
 
 ---
@@ -176,7 +179,7 @@ Console d'administration → **Catégories** :
 2. Dans **Mon profil**, il complète ses informations et ses **Ruchers**, puis dépose ses deux
    pièces obligatoires dans **Documents** : carte d'identité et enregistrement du rucher.
 3. L'administrateur examine le dossier dans **Producteurs** et le valide. Le producteur peut
-   alors envoyer sa première demande de vérification (scénario, acte 1).
+   alors envoyer sa première demande de vérification (scénario, acte 2).
 
 **Un membre de l'équipe Kounouz** (vérification, agent terrain, administrateur)
 
@@ -206,6 +209,11 @@ C'est la fonction que verra le grand public. Trois façons :
 | **Produit rappelé** ⚠️ | Le lot a été rappelé | **Ne pas consommer** ; contacter le point de vente |
 | **Ce produit est introuvable** ❌ | Code inconnu ou désactivé | Vérifier le code ; signaler une possible contrefaçon |
 
+**Les codes des pots sont confidentiels.** Le site ne les affiche nulle part : ni sur l'accueil, ni
+dans la boutique, ni sur les fiches produit. Seuls l'équipe Kounouz et l'acheteur qui a le pot en
+main les connaissent. Ne les publiez pas (photos d'étiquettes, réseaux sociaux) : un contrefacteur
+pourrait les recopier.
+
 Sur chaque page de vérification, **« Étiquette abîmée ou douteuse ? Signalez-la »** crée une
 alerte pour l'équipe Kounouz (**Analyses → Alertes anti-contrefaçon**).
 
@@ -221,9 +229,8 @@ les visiteurs. À la fin du test :
 | Retirer le miel de test de la boutique | Administrateur → **Produits** → la fiche → **Suspendre** (ou Équipe de vérification → **Lots vérifiés** → le lot → **Suspendre / rappeler**) |
 | Annuler une commande de test | Administrateur → **Ventes → Commandes** → **Annuler** (le stock est restitué) |
 | Masquer une catégorie de test | Administrateur → **Catégories** → décocher *Catégorie active* (ou supprimer) |
-| Fermer les comptes de test | Administrateur → **Utilisateurs & rôles** → désactiver les comptes `@demo.kounouzalafia.io` |
 
-Rien n'est effacé de l'historique : toutes ces actions restent visibles dans le **Journal
+Gardez les cinq comptes : ils restent les vôtres. Rien n'est effacé de l'historique : toutes ces actions restent visibles dans le **Journal
 d'audit**.
 
 ---

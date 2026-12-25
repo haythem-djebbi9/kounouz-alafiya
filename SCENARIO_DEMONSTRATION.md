@@ -1,6 +1,6 @@
 # Kounouz Alafiya — Scénario de test complet
 
-**Un miel, du rucher à la livraison, avec les cinq comptes de test · https://kounouzalafia.io/fr**
+**Un miel, du rucher à la livraison, avec vos cinq comptes · https://kounouzalafia.io/fr**
 
 Durée : 45 minutes environ. Suivez les étapes dans l'ordre : chacune débloque la suivante.
 
@@ -92,7 +92,7 @@ Durée : 45 minutes environ. Suivez les étapes dans l'ordre : chacune débloque
 | 15 | Lots vérifiés | **Créer un lot vérifié** · la vérification `Démo — Apiculteur` · Date de péremption `31/05/2028` → **Enregistrer** → **Lancer l'emballage** | Lot **KZ-BAT-2026-…** « En emballage » |
 | 16 | Emballage | `Pot en verre`, `500 g`, **`200` unités** → **Ouvrir l'emballage** → **Ajouter une unité** : `500 g`, `200`, Statut **Terminée** → **Enregistrer** → **Finaliser l'emballage** → **Passer à la création du produit** | « 200 / 200 unités conditionnées » |
 | 17 | Produits | Nom `Miel de thym de Zaghouan (test)` · Prix `45` · Catégorie `Miel de thym (test)` · Stock `200` · *Images produit* : **5-Photo-produit.jpg** → **Créer le produit** | Produit « Brouillon » |
-| 18 | Même écran | **Générer les QR codes** → 200 proposés → **Générer des QR codes** → **notez un code** `KZ-QR-2026-…` | 200 codes uniques |
+| 18 | Même écran | **Générer les QR codes** → 200 proposés → **Générer des QR codes** → **notez un code** `KZ-QR-2026-…` | 200 codes uniques, à garder confidentiels |
 | 19 | Produits | Le lot → **Mettre en marché** → **Voir dans la boutique** | « Produit publié au catalogue » |
 
 ## Acte 7 — Client : acheter et vérifier
@@ -113,7 +113,7 @@ Durée : 45 minutes environ. Suivez les étapes dans l'ordre : chacune débloque
 
 ## Fin du test : à faire obligatoirement
 
-Le site est réel : le miel de test est visible par tous.
+Le site est réel : le miel de test est visible par tous. Les cinq comptes, eux, restent ouverts.
 
 - Administrateur → **Produits** → *Miel de thym de Zaghouan (test)* → **Suspendre** → motif `Fin du test` → **Confirmer l'override**. Il quitte aussitôt la boutique.
 - Administrateur → **Catégories** → *Miel de thym (test)* → crayon **Modifier** → décocher *Catégorie active* → **Enregistrer**. Elle disparaît de la boutique en une à deux minutes.

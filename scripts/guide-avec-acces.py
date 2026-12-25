@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Prépare le dossier remis au client, AVEC les accès aux comptes de test, dans
+Prépare le dossier remis au client, AVEC les accès aux cinq comptes, dans
 livraison/ (dossier ignoré par Git).
 
     python scripts/guide-avec-acces.py livraison/comptes-demo.json
@@ -69,13 +69,13 @@ def tableau(mots_de_passe: dict[str, str]) -> str:
 def fiche(mots_de_passe: dict[str, str]) -> str:
     return f"""# Kounouz Alafiya — Fiche d'accès
 
-**Comptes de test de la version en ligne — document confidentiel, à ne pas publier**
+**Vos comptes sur la version en ligne — document confidentiel, à ne pas publier**
 
 Site : **{SITE}/fr** (arabe : **/ar**, anglais : **/en**) · Guide intégré : **{SITE}/fr/guide**
 
 ---
 
-## Les cinq comptes de test
+## Vos cinq comptes
 
 {tableau(mots_de_passe)}
 
@@ -85,6 +85,9 @@ directement dans son espace.
 
 ## À savoir
 
+- Ces comptes sont **permanents** : ils n'expirent pas et servent au travail de tous les jours.
+  Le mot de passe se change dans **Paramètres → Sécurité et mot de passe**.
+- L'administrateur peut ouvrir d'autres comptes d'équipe dans **Utilisateurs & rôles**.
 - Pour garder plusieurs comptes ouverts : Chrome, Chrome en navigation privée, Edge, Edge en
   navigation privée, et le téléphone pour l'agent. Les fenêtres privées d'un même navigateur
   partagent la même connexion.
@@ -93,7 +96,6 @@ directement dans son espace.
   profil et ses pièces déjà validés : il peut demander une vérification tout de suite.
 - **Le site est réel** : ce que vous mettez en vente pendant le test est visible par tous.
   Nommez vos essais « (test) » et retirez-les à la fin (guide, section 9).
-- En fin de test, l'administrateur peut désactiver ces comptes dans **Utilisateurs & rôles**.
 
 Le **scénario de test** (page suivante) fait passer un miel par toute l'application ; le
 **guide de prise en main** détaille chaque écran.
